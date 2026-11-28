@@ -1,0 +1,86 @@
+---
+title: "Custom clinic management software: what to build first"
+description: "Custom clinic management software for clinics: the pain points, when ready-made systems are enough, what to build, and the patient data rules to respect."
+date: 2026-11-28
+tags: ["Healthcare", "Custom Software", "Clinics"]
+hub: industry-software
+targetKeyword: "custom clinic management software"
+secondaryKeywords: ["clinic management software", "patient booking app", "healthcare app development", "clinic appointment system", "medical practice software", "patient portal development", "appointment reminder system"]
+relatedService: "/services/custom-software"
+relatedServiceLabel: "Custom software development"
+faqs:
+  - question: "What does clinic management software do?"
+    answer: "It handles the running of a clinic: online booking, calendars for each practitioner, patient records, reminders, payments and invoices, forms, and reports. Many clinics also add a patient app or portal for booking and documents."
+  - question: "Should a clinic build custom software or buy a ready-made system?"
+    answer: "Buy first if a ready-made clinic system fits your specialty and workflow. Build when you run an unusual mix of services, multiple locations with different rules, a membership or package model, or need tight integration with your own systems."
+  - question: "How do appointment reminders reduce no-shows?"
+    answer: "Automatic reminders by SMS, WhatsApp or email a day or two before an appointment, with an easy way to confirm or reschedule, give patients a nudge and free up slots you can fill when someone cancels."
+  - question: "Is custom clinic software compliant with patient data rules?"
+    answer: "It has to be designed for them. In the US that usually means HIPAA, and in the UK, UK GDPR. A custom build should cover access controls, encryption, audit logs and where data is stored, and the clinic should get its own advice on its obligations."
+  - question: "How long does it take to build clinic management software?"
+    answer: "A focused system with booking, calendars, reminders and basic patient records can take 1 to 3 weeks. Adding a patient app, payments, forms and reports takes 2 to 4 weeks, and multi-location setups with integrations 3 to 6 weeks."
+  - question: "Can patients book through a mobile app?"
+    answer: "Yes. A patient app or web portal can show available slots, take bookings and payments, send reminders and hold forms and documents, which takes a lot of pressure off the reception phone."
+---
+
+Custom clinic management software usually becomes a topic the day the receptionist answers the phone, books a patient, takes a payment and checks someone in, all at the same time, while the waiting room watches. Then the double-booked patient arrives.
+
+Here's the short answer. A clinic needs online booking, calendars per practitioner, automatic reminders, patient records and payments in one system, built with patient data rules in mind from the start. If a ready-made clinic system fits your specialty, use it. When your services, locations or business model don't fit the templates, a custom build is the better fit.
+
+We haven't built a clinic system yet, so there's no case study to point at. We have shipped most of the parts, and we'll show you which.
+
+## Where clinic software actually hurts
+
+- **The phone never stops.** Booking, rebooking, cancelling, "what time was it again?"
+- **No-shows.** An empty slot is lost income, and a manual reminder call is lost staff time.
+- **Double-booking.** Two calendars, a paper diary and a practitioner who also books on their own phone.
+- **Paper forms.** Filled in the waiting room, typed in later, sometimes.
+- **Packages and memberships tracked by hand.** "Is this session six of ten, or seven?"
+- **Multiple locations, no single view.** Each branch with its own system, the owner with none.
+- **Payments chased afterwards.** Because checkout happens at the busiest moment of the day.
+
+## Off-the-shelf first
+
+There are lots of ready-made clinic and practice management systems, many built for specific specialties: dental, physio, aesthetics, therapy. If one fits how you work, buy it. They've already solved booking and reminders, and some come with the compliance work done.
+
+They pinch when you offer an unusual mix of services, sell packages or memberships the system can't model, run several locations with different rules, or need the system to connect to your own website, app or reporting. That's the decision we walk through in [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf).
+
+## What custom clinic management software looks like
+
+- **Online booking.** Real availability per practitioner and room, on your website and in a patient app.
+- **Automatic reminders.** SMS, WhatsApp or email, with confirm and reschedule links. Cancellations open the slot for someone else.
+- **Patient records.** History, notes, documents and consent, with access limited to the people who need it.
+- **Digital forms.** Filled in on the patient's phone before they arrive. No clipboard.
+- **Packages and memberships.** Sessions used, sessions left, renewals, all automatic.
+- **Payments.** Deposits at booking, payment links, invoices.
+- **Multi-location view.** Every branch's calendar and numbers in one dashboard.
+- **Reports.** Utilisation, no-show rates, revenue per practitioner.
+
+## Patient data is not optional
+
+Health data is sensitive, and the rules are strict. In the US, clinics handling patient information usually fall under [HIPAA](https://www.hhs.gov/hipaa/index.html). In the UK, it's [UK GDPR](https://ico.org.uk/), which treats health data as special category data.
+
+What that means for the build, in plain words: access controls by role, encryption, an audit log of who saw what, careful choice of where data is hosted, and no patient data in places it shouldn't be (like a casual WhatsApp message). We're software engineers, not lawyers, so every clinic should get its own advice on its obligations. What we can do is build the system so those obligations can actually be met.
+
+## Pieces we've already shipped
+
+- **Instant notifications** by WhatsApp and email, the moment something is ready, on the [job management platform](/work/surveyor-job-management-system) we built for a UK firm. Reminders are the same machinery.
+- **Step-by-step forms** that save as you go and lock when complete, on that same platform. Intake forms and consent work the same way.
+- **Subscriptions and payments.** [SCAMalicious](/work/scamalicious) runs in-app subscriptions on both stores. Packages and memberships follow the same rules.
+- **Private, encrypted conversations.** [Bilge AI](/work/bilge-ai) keeps every conversation encrypted for more than 15,000 users.
+
+## How long it takes
+
+- **Focused:** booking, calendars, reminders and basic records, 1 to 3 weeks.
+- **Fuller:** patient app, payments, forms and reports, 2 to 4 weeks.
+- **Large:** multiple locations and integrations, 3 to 6 weeks in phases.
+
+The code and the data live in your accounts from day one. With health data, that's not a nice-to-have. We explain why in [what owning your source code actually means](/blog/source-code-ownership-software-development).
+
+## The honest tradeoff
+
+If you're a single-practitioner clinic and a ready-made booking tool works, keep it. Custom software won't make you better at your actual job, which is treating patients.
+
+Custom makes sense when the templates force your clinic to work their way, every single day. Count the phone calls, the no-shows and the hand-tracked packages. If that number hurts, so does the status quo.
+
+*Running a clinic on a diary and a phone? [Tell us how your clinic works](/services/custom-software) and you'll get a written scope and a fixed price within 1 to 2 days.*
