@@ -91,15 +91,15 @@ export const topics: Topic[] = [
     name: "Industry software",
     metaTitle: "Industry Software Guides: Field Ops, Inventory & More",
     metaDescription:
-      "Software built for specific industries: surveyor job management, inventory, school administration, and import-export operations. What these systems need to get right.",
+      "Software built for specific industries: field service, logistics, property, restaurants, clinics, wholesale and more. The pain points, when to buy, and what a custom build needs.",
     title: "Software built for",
     accent: "one industry.",
     headerDescription:
-      "Field operations, inventory, school administration, and import-export systems, and what these builds have to get right to survive contact with a real workflow.",
+      "Field service, logistics, property, restaurants, clinics and wholesale: the pain points in each, when a ready-made tool is enough, and what a custom build has to get right.",
     intro: [
       "Generic business software fails in specific ways. The surveyor cannot file a report from a basement with no signal. The warehouse count is right in the system and wrong on the shelf. The school office is still keying attendance into a spreadsheet at 4pm.",
-      "These guides are about that gap. Each one takes an industry we have actually built for and walks through what the workflow really demands: offline behaviour, permissions, audit trails, the report someone has to hand a regulator, and the fifteen edge cases the off-the-shelf tool never considered.",
-      "The reference build behind most of this is a job management platform running live field operations, which is where a lot of these lessons came from the hard way.",
+      "These guides are about that gap. Each one takes an industry and walks through what its workflow really demands: offline behaviour, permissions, audit trails, the report someone has to hand a regulator, and the fifteen edge cases the off-the-shelf tool never considered. Where we haven't built for an industry yet, we say so, and show the pieces we have shipped instead.",
+      "The reference build behind most of this is a job management platform running live field operations for a UK surveying firm, which is where a lot of these lessons came from the hard way.",
     ],
     relatedService: "/surveyor-management-software",
     relatedServiceLabel: "See our surveyor management platform",
