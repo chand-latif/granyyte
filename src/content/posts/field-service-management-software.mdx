@@ -1,0 +1,83 @@
+---
+title: "Custom field service management software: what to build"
+description: "Custom field service management software for contractors and maintenance firms: the pain points, when SaaS is enough, and what a build that fits looks like."
+date: 2026-11-28
+tags: ["Field Service", "Custom Software", "Construction"]
+hub: industry-software
+targetKeyword: "custom field service management software"
+secondaryKeywords: ["field service management software", "job management software for contractors", "maintenance company software", "construction job tracking app", "field service app development", "contractor scheduling software", "work order software"]
+relatedService: "/surveyor-management-software"
+relatedServiceLabel: "See our job management platform"
+faqs:
+  - question: "What is field service management software?"
+    answer: "Software that runs the work done at customers' sites: creating jobs, assigning engineers or contractors, scheduling visits, capturing photos and forms on site, getting sign-off and invoicing. It replaces the mix of phone calls, WhatsApp groups and spreadsheets most field businesses start with."
+  - question: "Should a field service business buy software or build its own?"
+    answer: "Buy first if a ready-made tool fits how you work and the per-user cost makes sense. Build when your process doesn't fit, you need rules enforced on site, you work with lots of subcontractors who'd each need a paid seat, or the software has to connect tightly to your other systems."
+  - question: "What features does custom field service software need?"
+    answer: "Usually job creation, scheduling, a mobile visit form with photos and checklists, customer sign-off, notifications to engineers and customers, an evidence trail per job, and reports. Many firms also need quoting, compliance documents and incident reporting."
+  - question: "Can field service software work without mobile signal?"
+    answer: "It should save progress as the engineer goes, so a form half-filled in a basement or a plant room isn't lost. Building for patchy signal from day one is one of the main reasons firms move from generic tools to custom ones."
+  - question: "How long does it take to build field service management software?"
+    answer: "A focused system covering jobs, scheduling and a mobile visit form can take 1 to 3 weeks. A fuller platform with quoting, contractor profiles, compliance and reporting takes 2 to 4 weeks, and larger multi-team systems 3 to 6 weeks, built in phases."
+  - question: "Does custom field service software charge per user?"
+    answer: "It doesn't have to. A custom system runs on your own hosting with no per-seat licence, so adding engineers, subcontractors or office staff doesn't add to a monthly software bill."
+---
+
+Custom field service management software exists because of one sentence every contractor has said: "Did anyone actually take photos on that job?" Followed by a long silence, a scroll through three WhatsApp groups, and someone ringing an engineer who's now on a different site.
+
+Here's the short answer. If you run jobs at customers' sites, you need one system that holds every job from creation to sign-off, with the photos, forms and approvals attached. A ready-made field service tool is fine if it fits. When your process, your subcontractors or your compliance rules don't fit, a custom build is usually cheaper over time and enforces the rules instead of hoping.
+
+This is the one industry in this series we've built a full platform for, so this post comes with receipts.
+
+## Where field service software actually hurts
+
+- **Jobs live in five places.** A WhatsApp message, an email, a phone call, a sticky note and someone's memory.
+- **Quotes are chased one by one.** The office rings contractor after contractor and waits.
+- **Compliance is a suggestion.** "No risk assessment, no work" is on a poster in the office. On site, it's optional.
+- **Photos are scattered.** On engineers' phones, in personal galleries, mixed in with holiday pictures.
+- **Forms die in basements.** No signal, the app times out, the engineer gives up and writes it on paper.
+- **The evidence trail is archaeology.** A customer disputes a job six months later and you spend a day rebuilding what happened.
+- **The software bill grows with the team.** Every new engineer or subcontractor is another paid seat.
+
+## Off-the-shelf first
+
+There's a whole category of ready-made field service tools, and many are good. If you're a small team doing standard jobs, with your own staff rather than lots of subcontractors, start there. Seriously. Don't commission software to solve a problem a subscription already solves.
+
+They start to pinch when your process has its own rules, when you work with dozens of subcontractors who'd each need a licence, or when the tool can't be bent to your evidence requirements. That's the point we cover in [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf).
+
+## What custom field service management software looks like
+
+Built around your workflow, not a demo:
+
+- **Jobs in one record.** Customer, address, reference, priority, job type, documents. Created once, visible to everyone who needs it.
+- **Instant notifications.** Engineers and subcontractors get the job by WhatsApp and email the moment it's ready, with a link to quote or accept from their phone.
+- **A mobile visit form.** Step by step: risk assessment, before photos, progress, after photos, customer sign-off, completion. Each step required before the next.
+- **Save as you go.** Close the form in a basement, reopen it tomorrow, and everything is still there.
+- **Lock on completion.** Finished jobs become read-only records. Tamper-proof evidence for every dispute.
+- **Incident reporting.** For the days when something goes wrong, with escalation built in.
+- **Reports and dashboards.** What's late, what's waiting on whom, which contractors are fastest.
+- **Integrations.** Accounting, your existing job tool, or your customer portal.
+
+## The build we've already shipped
+
+We built exactly this for [Space Maintenance](/work/surveyor-job-management-system), a surveyor-led insurance reinstatement firm working across London and the South West. Jobs go to contractors by WhatsApp and email the moment they're ready. Contractors quote from their phones. On site, a six-step visit form covers RAMS, before photos, progress, after photos, sign-off and completion, saving as they go and locking read-only when done. An incident module screens for [RIDDOR](https://www.hse.gov.uk/riddor/) reporting when things go wrong.
+
+Their rule was "No RAMS, no work. No photos, no payment." Now the software enforces it. It runs on Supabase with no per-seat pricing, so the firm grows its team without the software bill growing with it. We wrote about [how this kind of system scales with job volume](/blog/surveyor-admin-software-job-volume) too.
+
+Roofers, cleaners, HVAC engineers, facilities teams and maintenance firms all share most of that shape. The details change. The headaches don't.
+
+## How long it takes
+
+- **A focused system** (jobs, scheduling, a mobile visit form): 1 to 3 weeks.
+- **A fuller platform** (quoting, contractor profiles, compliance, reports): 2 to 4 weeks.
+- **Large, multi-team operations:** 3 to 6 weeks, in phases, so the office uses the first parts early.
+
+The code and database live in your accounts from day one. If you're comparing builders, our [6 questions for hiring offshore developers](/blog/hire-offshore-developers) will save you some pain.
+
+## The honest tradeoff
+
+Custom software means someone has to define your process properly before the build. If your team can't agree what a "completed job" means, software won't fix it. It'll just make the argument faster.
+
+But if you know your process and you're tired of chasing photos, the payoff is simple: every job, every photo, every signature, in one place, forever.
+
+*Running field jobs on WhatsApp and hope? [See the platform we built](/surveyor-management-software) and tell us how your jobs work. You'll get a written scope and a fixed price within 1 to 2 days.*
