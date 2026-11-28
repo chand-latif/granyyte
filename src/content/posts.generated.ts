@@ -6,6 +6,261 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "clinic-management-software",
+    "title": "Custom clinic management software: what to build first",
+    "description": "Custom clinic management software for clinics: the pain points, when ready-made systems are enough, what to build, and the patient data rules to respect.",
+    "date": "2026-11-28",
+    "readingTime": "4 min read",
+    "tags": [
+      "Healthcare",
+      "Custom Software",
+      "Clinics"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "custom clinic management software",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "Custom software development",
+    "faqs": [
+      {
+        "question": "What does clinic management software do?",
+        "answer": "It handles the running of a clinic: online booking, calendars for each practitioner, patient records, reminders, payments and invoices, forms, and reports. Many clinics also add a patient app or portal for booking and documents."
+      },
+      {
+        "question": "Should a clinic build custom software or buy a ready-made system?",
+        "answer": "Buy first if a ready-made clinic system fits your specialty and workflow. Build when you run an unusual mix of services, multiple locations with different rules, a membership or package model, or need tight integration with your own systems."
+      },
+      {
+        "question": "How do appointment reminders reduce no-shows?",
+        "answer": "Automatic reminders by SMS, WhatsApp or email a day or two before an appointment, with an easy way to confirm or reschedule, give patients a nudge and free up slots you can fill when someone cancels."
+      },
+      {
+        "question": "Is custom clinic software compliant with patient data rules?",
+        "answer": "It has to be designed for them. In the US that usually means HIPAA, and in the UK, UK GDPR. A custom build should cover access controls, encryption, audit logs and where data is stored, and the clinic should get its own advice on its obligations."
+      },
+      {
+        "question": "How long does it take to build clinic management software?",
+        "answer": "A focused system with booking, calendars, reminders and basic patient records can take 1 to 3 weeks. Adding a patient app, payments, forms and reports takes 2 to 4 weeks, and multi-location setups with integrations 3 to 6 weeks."
+      },
+      {
+        "question": "Can patients book through a mobile app?",
+        "answer": "Yes. A patient app or web portal can show available slots, take bookings and payments, send reminders and hold forms and documents, which takes a lot of pressure off the reception phone."
+      }
+    ],
+    "secondaryKeywords": [
+      "clinic management software",
+      "patient booking app",
+      "healthcare app development",
+      "clinic appointment system",
+      "medical practice software",
+      "patient portal development",
+      "appointment reminder system"
+    ]
+  },
+  {
+    "slug": "field-service-management-software",
+    "title": "Custom field service management software: what to build",
+    "description": "Custom field service management software for contractors and maintenance firms: the pain points, when SaaS is enough, and what a build that fits looks like.",
+    "date": "2026-11-28",
+    "readingTime": "4 min read",
+    "tags": [
+      "Field Service",
+      "Custom Software",
+      "Construction"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "custom field service management software",
+    "relatedService": "/surveyor-management-software",
+    "relatedServiceLabel": "See our job management platform",
+    "faqs": [
+      {
+        "question": "What is field service management software?",
+        "answer": "Software that runs the work done at customers' sites: creating jobs, assigning engineers or contractors, scheduling visits, capturing photos and forms on site, getting sign-off and invoicing. It replaces the mix of phone calls, WhatsApp groups and spreadsheets most field businesses start with."
+      },
+      {
+        "question": "Should a field service business buy software or build its own?",
+        "answer": "Buy first if a ready-made tool fits how you work and the per-user cost makes sense. Build when your process doesn't fit, you need rules enforced on site, you work with lots of subcontractors who'd each need a paid seat, or the software has to connect tightly to your other systems."
+      },
+      {
+        "question": "What features does custom field service software need?",
+        "answer": "Usually job creation, scheduling, a mobile visit form with photos and checklists, customer sign-off, notifications to engineers and customers, an evidence trail per job, and reports. Many firms also need quoting, compliance documents and incident reporting."
+      },
+      {
+        "question": "Can field service software work without mobile signal?",
+        "answer": "It should save progress as the engineer goes, so a form half-filled in a basement or a plant room isn't lost. Building for patchy signal from day one is one of the main reasons firms move from generic tools to custom ones."
+      },
+      {
+        "question": "How long does it take to build field service management software?",
+        "answer": "A focused system covering jobs, scheduling and a mobile visit form can take 1 to 3 weeks. A fuller platform with quoting, contractor profiles, compliance and reporting takes 2 to 4 weeks, and larger multi-team systems 3 to 6 weeks, built in phases."
+      },
+      {
+        "question": "Does custom field service software charge per user?",
+        "answer": "It doesn't have to. A custom system runs on your own hosting with no per-seat licence, so adding engineers, subcontractors or office staff doesn't add to a monthly software bill."
+      }
+    ],
+    "secondaryKeywords": [
+      "field service management software",
+      "job management software for contractors",
+      "maintenance company software",
+      "construction job tracking app",
+      "field service app development",
+      "contractor scheduling software",
+      "work order software"
+    ]
+  },
+  {
+    "slug": "logistics-software-development",
+    "title": "Logistics software development: what to build and when",
+    "description": "Logistics software development for small fleets and freight firms: the real pain points, when off-the-shelf works, and what a custom build should include.",
+    "date": "2026-11-28",
+    "readingTime": "4 min read",
+    "tags": [
+      "Logistics",
+      "Custom Software",
+      "Mobile Apps"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "logistics software development",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "Custom software development",
+    "faqs": [
+      {
+        "question": "What does logistics software development include?",
+        "answer": "Usually some combination of job or order management, dispatch and scheduling, a driver app with proof of delivery, live status for customers, documents, and reports, plus integrations with accounting, ecommerce or customer systems."
+      },
+      {
+        "question": "Should a small logistics company build custom software?",
+        "answer": "Only if ready-made tools don't fit. If a standard delivery or fleet tool covers how you work at a sensible cost, use it. Custom makes sense when your process is unusual, you need tight integration with clients' systems, or per-driver licences are getting expensive."
+      },
+      {
+        "question": "What is a proof of delivery app?",
+        "answer": "A mobile app drivers use to confirm a delivery with a photo, a signature, a time and a location. It ends the 'we never received it' argument, because the evidence is attached to the order."
+      },
+      {
+        "question": "Can customers track their deliveries in custom logistics software?",
+        "answer": "Yes. A simple tracking page or customer portal can show each order's status, and automatic WhatsApp, SMS or email updates mean customers stop phoning to ask where things are."
+      },
+      {
+        "question": "How long does logistics software take to build?",
+        "answer": "A focused system with orders, dispatch and a driver app can take 1 to 3 weeks. Adding customer tracking, documents and integrations takes it to 2 to 4 weeks, and larger multi-depot systems 3 to 6 weeks, built in phases."
+      },
+      {
+        "question": "Does logistics software need to work offline?",
+        "answer": "The driver app should. Drivers lose signal in warehouses, basements and rural roads, so the app needs to save deliveries and photos locally and sync when the connection comes back."
+      }
+    ],
+    "secondaryKeywords": [
+      "custom logistics software",
+      "delivery management software",
+      "fleet management app development",
+      "transport management system",
+      "driver app development",
+      "proof of delivery app",
+      "freight tracking software"
+    ]
+  },
+  {
+    "slug": "property-management-software-development",
+    "title": "Custom property management software: when to build your own",
+    "description": "Custom property management software for landlords and letting agents: the pain points, when ready-made tools are enough, and what a build that fits includes.",
+    "date": "2026-11-28",
+    "readingTime": "4 min read",
+    "tags": [
+      "Property Management",
+      "Custom Software",
+      "Real Estate"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "custom property management software",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "Custom software development",
+    "faqs": [
+      {
+        "question": "What is custom property management software?",
+        "answer": "Software built around how a specific landlord, letting agent or property manager works: properties, units, tenants, rent, maintenance requests, contractors, inspections and documents, all in one system, with portals or apps for tenants and contractors."
+      },
+      {
+        "question": "Should I build property management software or use an existing one?",
+        "answer": "Use an existing tool if it fits your portfolio and the price per unit works. Build when you manage an unusual mix of properties, your maintenance process involves lots of contractors, you need to integrate with your own systems, or the per-unit bill keeps growing."
+      },
+      {
+        "question": "What features should a tenant portal have?",
+        "answer": "Tenants should be able to report maintenance issues with photos, see the status of their requests, access documents like tenancy agreements, and get notifications, all without calling the office."
+      },
+      {
+        "question": "How does maintenance tracking work in property software?",
+        "answer": "A tenant reports an issue with photos, the system notifies the right contractor, the contractor quotes or accepts from their phone, completes the job with before and after photos, and the record stays attached to the property for future reference."
+      },
+      {
+        "question": "How long does it take to build property management software?",
+        "answer": "A focused system covering properties, tenants and maintenance requests can take 1 to 3 weeks. A fuller one with rent tracking, tenant and contractor portals and documents takes 2 to 4 weeks, and larger portfolios with integrations 3 to 6 weeks."
+      },
+      {
+        "question": "Can property management software send automatic reminders?",
+        "answer": "Yes. Rent reminders, inspection dates, certificate renewals and maintenance updates can all go out automatically by email, SMS or WhatsApp, which removes a lot of manual chasing."
+      }
+    ],
+    "secondaryKeywords": [
+      "property management software development",
+      "landlord software",
+      "tenant portal app",
+      "maintenance request app",
+      "letting agent software",
+      "rental management system",
+      "property maintenance tracking"
+    ]
+  },
+  {
+    "slug": "restaurant-app-development",
+    "title": "Restaurant app development: your own app vs delivery apps",
+    "description": "Restaurant app development, honestly: when your own ordering app beats the delivery platforms, what it should include, and when it's a waste of money.",
+    "date": "2026-11-28",
+    "readingTime": "4 min read",
+    "tags": [
+      "Restaurants",
+      "Mobile Apps",
+      "Ordering"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "restaurant app development",
+    "relatedService": "/services/mobile-app-development",
+    "relatedServiceLabel": "Mobile app development",
+    "faqs": [
+      {
+        "question": "Is it worth building an app for my restaurant?",
+        "answer": "It's worth it when you have regulars who order often, because your own app lets them order directly, without a platform commission, and lets you reward them. For a new restaurant without a loyal base, the delivery platforms are usually better at finding customers."
+      },
+      {
+        "question": "What features should a restaurant ordering app have?",
+        "answer": "A clear menu with options and extras, fast checkout with saved details, delivery and collection, order status updates, a loyalty or rewards scheme, push notifications for offers, and an admin side to update the menu and see orders."
+      },
+      {
+        "question": "Should my restaurant leave delivery apps for its own app?",
+        "answer": "Usually not completely. Most restaurants use the platforms to find new customers and their own app or website to serve regulars directly. The goal is to move repeat orders to your own channel, not to disappear from the platforms."
+      },
+      {
+        "question": "Do I need an app or is an ordering website enough?",
+        "answer": "For many restaurants, a fast ordering website is enough to start, because customers don't have to download anything. An app makes sense once you have regulars who'd use push notifications and loyalty rewards."
+      },
+      {
+        "question": "How long does restaurant app development take?",
+        "answer": "A focused ordering app with menu, checkout, order status and an admin side can take 1 to 3 weeks. Adding loyalty, multiple branches, table ordering or kitchen screens takes it to 2 to 4 weeks, depending on the requirements."
+      },
+      {
+        "question": "Can a restaurant app work for iOS and Android at the same time?",
+        "answer": "Yes. Built with Flutter, one codebase covers iPhone and Android, so you get both apps for roughly the effort of one."
+      }
+    ],
+    "secondaryKeywords": [
+      "restaurant ordering app",
+      "own delivery app for restaurant",
+      "food ordering app development",
+      "restaurant loyalty app",
+      "online ordering system for restaurants",
+      "restaurant website ordering",
+      "avoid delivery app commission"
+    ]
+  },
+  {
     "slug": "ai-voice-cloning-scams",
     "title": "AI voice cloning scams: how to protect your family",
     "description": "An AI voice cloning scam can copy a loved one's voice from a short clip. How the fake emergency call works, the family safe word, and where to report it.",
