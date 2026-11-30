@@ -6,6 +6,57 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "what-programming-students-should-learn",
+    "title": "What should students learn in programming? AI agents",
+    "description": "What students should learn in programming now: running AI coding agents well, keeping their costs down, and catching the security and scaling mistakes they make.",
+    "date": "2026-11-30",
+    "readingTime": "6 min read",
+    "tags": [
+      "AI",
+      "Careers",
+      "Learning to Code"
+    ],
+    "hub": "mvp-startups",
+    "targetKeyword": "what should students learn in programming",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "See how we build with AI agents",
+    "faqs": [
+      {
+        "question": "Should students still learn to code by hand?",
+        "answer": "Learn enough to read code fluently and spot when it's wrong: data structures, how the web and databases work, and how to debug. Stop treating typing every line yourself as the main skill. The job is moving to directing agents and judging their output, and you can't judge what you can't read."
+      },
+      {
+        "question": "Is AI going to replace programmers?",
+        "answer": "It's replacing a lot of the typing. The work that's left is deciding what to build, breaking it into tasks, reviewing what agents produce, and owning security, cost and scale. Developers who are good at that are in a stronger position, not a weaker one."
+      },
+      {
+        "question": "Which AI coding agents should a student use?",
+        "answer": "Use whichever serious agent you can get access to, and learn it deeply rather than collecting tools. Many have free or student tiers. The skills carry over: writing clear tasks, managing context, reviewing diffs and running tests work the same way in every tool."
+      },
+      {
+        "question": "How do I keep AI agent costs down?",
+        "answer": "Use a cheaper model for routine work and a stronger one for design and tricky bugs, keep the context small and relevant, start fresh sessions instead of dragging old ones along, and stop an agent that is looping instead of letting it burn tokens."
+      },
+      {
+        "question": "Is code written by AI agents secure?",
+        "answer": "Not by default. Agents can leak secrets, add packages nobody checked, skip permission checks and fall for prompt injection hidden in files or web pages. AI-written code needs the same review as human code, and usually more."
+      },
+      {
+        "question": "What should a student build to show AI agent skills?",
+        "answer": "A real project built mostly with agents, plus a short write-up of the decisions you made: what you asked for, what the agent got wrong, how you caught it, and what you'd change at ten times the users. That write-up is what employers actually want to see."
+      }
+    ],
+    "secondaryKeywords": [
+      "should i learn to code in the age of ai",
+      "ai agents for programming students",
+      "future of programming jobs ai",
+      "how to use ai coding agents",
+      "agentic coding skills",
+      "will ai replace programmers",
+      "learn programming with ai agents"
+    ]
+  },
+  {
     "slug": "clinic-management-software",
     "title": "Custom clinic management software: what to build first",
     "description": "Custom clinic management software for clinics: the pain points, when ready-made systems are enough, what to build, and the patient data rules to respect.",
