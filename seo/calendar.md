@@ -50,6 +50,9 @@ Rule: only claim builds from projects.ts; other industries use "pieces we've shi
 Batch 1 (intl) ✅ drafted 2026-11-28: field service management · logistics · property management · restaurant apps · clinic management.
 Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gyms & salons booking apps · real estate agency software · law firm case management · coaching / online course apps · Sialkot manufacturing ERP (local).
 
+## Students & careers (Chand, 2026-11-30)
+✅ drafted 2026-11-30: what should students learn in programming (AI agents first) · /blog/what-programming-students-should-learn
+
 ## Backlog for weeks 5-12 (re-rank with Semrush data)
 - From Chand's LinkedIn opinions (2026-11-20): "AI coding agents won't save a project nobody understands" (intl, mvp-startups, kw: ai coding agents for software development) ✅ drafted 2026-11-24; "Low-code or code for a new app in the AI agent era" (intl, flutterflow, kw: low code vs code ai): folded into /blog/flutterflow-limitations 2026-11-24.
 - Intl: app store rejection reasons and fixes; Supabase vs Firebase for an MVP; AI agents for small business ops; building a marketplace app (Zwipe); expat/city guide apps (Poland Portal); vehicle inspection apps (MainXpert); a dealer app for auctions (AVC Dealer); halal matchmaking app design (Thafath); meditation audio engines (Mindful Mantra); WhatsApp notifications in business software; per-seat SaaS pricing traps; offline-first field apps; hiring a Pakistani developer vs Upwork; what a discovery phase should cost you (third-party figures only); technical SEO checklist for a new site.
