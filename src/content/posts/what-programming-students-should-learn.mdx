@@ -1,0 +1,96 @@
+---
+title: "What should students learn in programming? AI agents"
+description: "What students should learn in programming now: running AI coding agents well, keeping their costs down, and catching the security and scaling mistakes they make."
+date: 2026-11-30
+tags: ["AI", "Careers", "Learning to Code"]
+hub: mvp-startups
+targetKeyword: "what should students learn in programming"
+secondaryKeywords: ["should i learn to code in the age of ai", "ai agents for programming students", "future of programming jobs ai", "how to use ai coding agents", "agentic coding skills", "will ai replace programmers", "learn programming with ai agents"]
+relatedService: "/services/custom-software"
+relatedServiceLabel: "See how we build with AI agents"
+faqs:
+  - question: "Should students still learn to code by hand?"
+    answer: "Learn enough to read code fluently and spot when it's wrong: data structures, how the web and databases work, and how to debug. Stop treating typing every line yourself as the main skill. The job is moving to directing agents and judging their output, and you can't judge what you can't read."
+  - question: "Is AI going to replace programmers?"
+    answer: "It's replacing a lot of the typing. The work that's left is deciding what to build, breaking it into tasks, reviewing what agents produce, and owning security, cost and scale. Developers who are good at that are in a stronger position, not a weaker one."
+  - question: "Which AI coding agents should a student use?"
+    answer: "Use whichever serious agent you can get access to, and learn it deeply rather than collecting tools. Many have free or student tiers. The skills carry over: writing clear tasks, managing context, reviewing diffs and running tests work the same way in every tool."
+  - question: "How do I keep AI agent costs down?"
+    answer: "Use a cheaper model for routine work and a stronger one for design and tricky bugs, keep the context small and relevant, start fresh sessions instead of dragging old ones along, and stop an agent that is looping instead of letting it burn tokens."
+  - question: "Is code written by AI agents secure?"
+    answer: "Not by default. Agents can leak secrets, add packages nobody checked, skip permission checks and fall for prompt injection hidden in files or web pages. AI-written code needs the same review as human code, and usually more."
+  - question: "What should a student build to show AI agent skills?"
+    answer: "A real project built mostly with agents, plus a short write-up of the decisions you made: what you asked for, what the agent got wrong, how you caught it, and what you'd change at ten times the users. That write-up is what employers actually want to see."
+---
+
+What should students learn in programming? Picture a student spending a whole weekend hand-typing a to-do app, line by line, the way the course says. Meanwhile an AI agent could write the same app in a few minutes, with tests, while the student makes tea.
+
+Here's the short answer. Learn to work with AI agents as your main tool: giving them clear tasks, managing several at once, reviewing what they write, and keeping them cheap. Then learn the two things agents are still bad at on their own, security and scalability. Typing speed is not the skill any more. Judgement is.
+
+We build client software with agents every day. It's a big part of why a focused MVP now takes us 1 to 3 weeks. So this is what we'd tell a student who asked us what to learn.
+
+## What should students learn in programming now?
+
+The industry already moved. In the [2025 Stack Overflow Developer Survey](https://survey.stackoverflow.co/2025/ai), 84% of developers said they use or plan to use AI tools. The same survey found 87% worried about the accuracy of AI agents and 81% about security and privacy. Read those numbers together and you have a job description: someone who uses agents heavily and can be trusted with what they produce.
+
+In order of importance:
+
+- **Writing a clear task.** An agent builds exactly what you describe, and guesses the rest. A good spec is now the most valuable thing you can type.
+- **Splitting work into agent-sized pieces.** "Build me Uber" fails. "Add a bookings table with these fields and a test for double-booking" works.
+- **Reviewing diffs.** Read every change before you accept it. This is the new core skill, and most people skip it.
+- **Testing.** Tests are how you prove the agent's code works, without reading every line twice.
+- **Managing context.** Agents only know what's in front of them. Knowing what to give them, and what to leave out, is half the game.
+
+## Managing agents beats prompting them
+
+Prompting is chatting. Managing is running a small team that never sleeps and never asks clarifying questions.
+
+- **Plan before you run.** Have the agent write a plan, read it, fix it, then let it build. Ten minutes on the plan saves an hour of undoing.
+- **Run agents in parallel.** One on the API, one on tests, one researching a library. You're the tech lead now.
+- **Use subagents for side quests.** Searching a codebase or reading docs shouldn't fill your main session's memory.
+- **Git is your undo button.** Commit before every big agent task. If it goes sideways, you roll back in one command instead of arguing with it.
+
+## Max output, less cost
+
+Agents cost money, per token, and a careless student can burn through a monthly plan in a weekend. Learning to get more out of less is a real, employable skill.
+
+- **Pick the model for the job.** A cheaper, faster model for renames, boilerplate and tests. The strongest one for architecture and the bug nobody can find. We wrote about mixing models in [multi-model AI app development](/blog/multi-model-ai-app-development).
+- **Keep context lean.** Paste the three files that matter, not the whole repo. Smaller context is cheaper and usually more accurate.
+- **Start fresh sessions.** A three-hour conversation drags its entire history into every new request. New task, new session.
+- **Kill loops early.** If an agent has "fixed" the same failing test four times, it's not going to get there on the fifth. Stop it and think.
+- **Measure.** Know roughly what a feature costs you in agent usage. Companies will ask.
+
+## Security: the part speed won't fix
+
+An agent will happily ship a working feature with a hole in it. Working and safe are different tests.
+
+What to watch for:
+
+- **Secrets in the wrong places.** API keys pasted into prompts, hard-coded in files, committed to a public repo.
+- **Prompt injection.** Instructions hidden in a web page, a README or a user's input that the agent reads and obeys. It's at the top of the [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) for a reason.
+- **Packages nobody checked.** Agents add dependencies freely. Some are abandoned, some are typo-squatted fakes.
+- **Missing permission checks.** The screen hides the admin button, but the API still lets anyone call it. Agents forget this all the time.
+
+A student who can say "I reviewed this for injection, secrets and access control" is worth more than one who shipped twice as fast.
+
+## Scalability: agents write code that works today
+
+Agents optimise for "it runs". They don't think about next year unless you make them.
+
+The classic misses: a database query inside a loop that's fine with 10 users and dead with 10,000, no indexes, no caching, files stored in the wrong place, and cloud bills that grow faster than the user count. Learn enough about databases and system design to ask "what happens at ten times the users?" and to recognise a bad answer. That question is exactly how we [scope an MVP](/blog/how-to-scope-an-mvp) before any agent writes a line.
+
+## So do you still need to learn to code?
+
+Yes, but differently. Stop treating hand-typing as the skill. Do learn the fundamentals well enough to read code fast and know when it's wrong: data structures, how HTTP and databases work, how to debug. You can't secure code you can't read, and you can't review a diff you don't understand.
+
+The honest tradeoff: a student who only prompts, and never learns what the output means, is building on sand. Agents make a strong developer much faster. They make a weak one confidently wrong, at speed. We made the same point to businesses in [AI coding agents won't save a project nobody understands](/blog/ai-coding-agents-software-development).
+
+## A 90-day plan for students
+
+- **Days 1 to 30:** pick one serious agent and use it for everything. Learn fundamentals alongside it by asking it to explain every line you don't understand.
+- **Days 31 to 60:** build one real project with agents doing most of the typing. Write tests. Review every diff. Keep a log of what the agent got wrong.
+- **Days 61 to 90:** do a security and scaling pass on your own project. Fix what you find. Track what it cost you to build.
+
+Then publish the project and the write-up. "Here's what I built, here's what the agent got wrong, here's how I caught it" beats any certificate.
+
+*Students: start with [how we use AI coding agents](/blog/ai-coding-agents-software-development) on real projects. Businesses: [tell us what you're building](/services/custom-software) and you'll get a written scope and a real timeline within 1 to 2 days.*
