@@ -1,0 +1,97 @@
+---
+title: "FlutterFlow project takeover: finishing a stalled app"
+description: "A FlutterFlow project takeover, step by step: the access you need, what the audit checks, and when to finish, fix or rebuild an app your last developer left."
+date: 2026-12-01
+tags: ["FlutterFlow", "App Rescue", "Mobile Apps"]
+hub: flutterflow
+targetKeyword: "flutterflow project takeover"
+secondaryKeywords: ["take over flutterflow project", "flutterflow developer left", "continue flutterflow project", "stuck flutterflow project", "flutterflow app not working", "finish flutterflow app", "flutterflow app rescue", "flutterflow bug fixing"]
+relatedService: "/flutterflow-expert"
+relatedServiceLabel: "Get a FlutterFlow expert on it"
+faqs:
+  - question: "Can another developer take over my FlutterFlow project?"
+    answer: "Yes. FlutterFlow projects can be shared with collaborators or transferred to your own account, so a new developer can continue from exactly where the last one stopped. You'll also need to share the backend (Firebase or Supabase), any custom code repository, API keys and the app store accounts."
+  - question: "What should I do if my FlutterFlow developer disappeared?"
+    answer: "First, make sure you can get into everything in your own name: the FlutterFlow project, the backend, the Apple and Google developer accounts, and any paid services. Then get an audit from a FlutterFlow expert before paying anyone to keep building, so you know the real state of the app."
+  - question: "Is it better to finish a FlutterFlow app or rebuild it?"
+    answer: "Finishing is usually cheaper. A rebuild only makes sense when the structure is fundamentally broken, for example a data model that can't support the features you need, or when the app has genuinely outgrown FlutterFlow. An honest audit tells you which."
+  - question: "How long does it take to finish a stalled FlutterFlow app?"
+    answer: "It depends on what's missing. Small fixes and a store submission can take days. Finishing a half-built app usually takes 1 to 3 weeks, and larger apps with missing backend work 2 to 4 weeks. You'll get a fixed timeline after the audit."
+  - question: "Can you add new features to a finished FlutterFlow app?"
+    answer: "Yes. New screens, payments, chat, AI features, admin panels and integrations can be added to an existing FlutterFlow project, with custom Flutter code where the visual builder runs out."
+  - question: "Why do FlutterFlow projects get stuck?"
+    answer: "Usually because the last stretch is the hard part: custom code, backend rules, payments, edge cases and store review. The visual builder makes the first 80% fast, so the remaining 20% surprises people who quoted only for the easy part."
+---
+
+A FlutterFlow project takeover usually starts with one message: "the developer said it was 90% done." Four months ago. The remaining 10% has been "nearly there" ever since, the developer's replies have gone from hours to weeks, and the app still isn't in the stores.
+
+Here's the short answer. A takeover is very doable. You get every account into your own name, a FlutterFlow expert audits the project and tells you its real state, and then you decide to finish it, fix it, or (rarely) rebuild it, against a fixed price. Most stalled FlutterFlow apps are closer to done than they feel. They're just stuck on the hard bit.
+
+## Signs your FlutterFlow project is stuck
+
+- **"Almost done" for longer than it took to start.** FlutterFlow makes the first 80% fast. If the last 20% is taking forever, the hard part was never quoted.
+- **It works in test mode, and only there.** Real users, real devices and real data break it.
+- **Store rejection, then silence.** Apple or Google said no, and nobody has explained why.
+- **Custom code nobody can explain.** Pasted in from somewhere, failing quietly.
+- **The developer owns the accounts.** The FlutterFlow project, Firebase and the Apple developer account are all in their name. This one is urgent.
+
+## What a FlutterFlow project takeover involves
+
+### 1. Get the access, in your name
+
+Before anyone writes a line, collect:
+
+- The **FlutterFlow project**, shared with you or transferred to your account. FlutterFlow has [collaboration and ownership transfer](https://docs.flutterflow.io/resources/projects/collaboration) built in, but the current owner has to do the transfer. FlutterFlow support can't do it for you, which is why this step can't wait until the developer has fully vanished.
+- The **backend**: Firebase or Supabase project, with owner rights.
+- **Apple and Google developer accounts**, ideally in your company's name.
+- **API keys and paid services**: payments, maps, AI providers, email.
+- Any **custom code repository**, if the code was pushed to GitHub.
+
+If the old developer holds any of these, getting them moved is step one. We explain why in [what owning your source code actually means](/blog/source-code-ownership-software-development).
+
+### 2. The audit
+
+A proper audit reads the project, not just the screens. It checks the custom code and actions, the data model, backend security rules, keys sitting in the wrong places, build status for both platforms, and any store review history. You get a plain summary: what works, what's broken, what's risky, what's missing.
+
+### 3. A fixed-price finish plan
+
+Only then does anyone quote. A takeover quoted before the audit is a guess with a deposit attached.
+
+## Common messes we look for
+
+- **API keys hard-coded in the app.** Easy to steal, easy to fix once found.
+- **Backend rules wide open,** because "we'll lock it down before launch". Launch came, the lock didn't.
+- **Broken custom code** that compiles in one place and fails in another.
+- **No version history.** Nobody can tell what changed or when.
+- **Half a payment flow.** It charges the card, sometimes. It records the purchase, sometimes.
+- **Store review issues:** missing privacy details, account deletion, or a login the reviewer can't get past.
+
+None of these are rare. Most stalled apps have two or three.
+
+## Finish it, fix it, or rebuild it
+
+- **Finish it** when the structure is sound and features are missing. This is most projects.
+- **Fix it** when it's built but broken: crashes, bugs, a failed review. Often days, not weeks.
+- **Rebuild it** only when the foundations can't hold what you need, like a data model that fights every new feature. Even then, keep the screens and designs that work.
+
+Sometimes the honest answer is migration to plain Flutter, if the app has outgrown the platform. That's its own decision, covered in [FlutterFlow to Flutter migration](/blog/flutterflow-to-flutter-migration). For the platform's limits in general, see [FlutterFlow limitations](/blog/flutterflow-limitations).
+
+## Adding features to a finished FlutterFlow app
+
+Not every takeover is a rescue. Plenty of apps are live, working, and need one more thing: subscriptions, chat, an admin dashboard, an AI assistant, a new module. A FlutterFlow expert adds those inside the existing project, with custom Flutter code where the visual builder stops. We've shipped exactly that mix on [SCAMalicious](/work/scamalicious), which runs an AI assistant and RevenueCat subscriptions on a Flutter and FlutterFlow codebase.
+
+## How long a takeover takes
+
+- **Fixes and a resubmission:** often days.
+- **Finishing a half-built app:** 1 to 3 weeks.
+- **Bigger gaps** (backend work, payments, several missing features): 2 to 4 weeks.
+
+The audit itself comes back within 1 to 2 days, with the fixed price.
+
+## The honest tradeoff
+
+Sometimes the previous developer did fine. The app needs a small fix, a tidy-up and a resubmission, and that's all. A good takeover tells you that, instead of finding reasons to rebuild everything at your expense.
+
+And if you're about to hire someone new, ask them the [6 questions for hiring offshore developers](/blog/hire-offshore-developers) first. The cheapest takeover is the one you never need.
+
+*Stuck at "90% done"? [Hire a certified FlutterFlow expert](/flutterflow-expert) to audit it, and you'll get an honest state of the project and a fixed price within 1 to 2 days.*
