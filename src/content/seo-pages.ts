@@ -261,6 +261,106 @@ export const seoPages: SeoPage[] = [
     relatedProjects: ["scamalicious", "mindful-mantra", "thafath", "sacred-diary"],
   },
   {
+    slug: "flutterflow-expert",
+    metaTitle: "Hire a FlutterFlow Expert | Rescue, Finish & Fix FlutterFlow Apps",
+    metaDescription:
+      "Certified FlutterFlow expert for apps already started: rescue stalled builds, fix bugs, add features, finish and publish, or migrate FlutterFlow to Flutter.",
+    label: "FlutterFlow · Rescue",
+    title: "FlutterFlow expert",
+    accent: "for projects already started.",
+    headerDescription:
+      "Stalled build, vanished developer, a bug nobody can find, or a finished app that needs one more module. Hire a certified FlutterFlow expert who picks up where the last person stopped.",
+    specs: [
+      { label: "Certification", value: "FlutterFlow Expert" },
+      { label: "First step", value: "Written audit" },
+      { label: "Quotes", value: "Fixed price" },
+    ],
+    intro: [
+      "FlutterFlow makes starting an app fast. Finishing one is a different story. Projects stall at \"90% done\" for months, freelancers stop answering, the app works in test mode and falls over in the stores, and the custom code nobody documented is the bit that's broken. If you're looking to hire a FlutterFlow expert for a project that already exists, that's exactly the work this page is about.",
+      "Granyyte is led by Chand Latif, an officially certified FlutterFlow expert. We've shipped FlutterFlow apps to the App Store and Google Play, including SCAMalicious, an anti-scam app with an AI assistant and subscriptions on Google Play, and AVC Dealer on the App Store, the service app for an auction network covering 50+ locations in 25 US states. We know where FlutterFlow projects go wrong because we've had to make our own ones go right.",
+      "Every rescue starts the same way: you share access, we audit the project, and you get a written, honest picture of what state it's in. Sometimes that's \"two days of fixes and you're live\". Sometimes it's worse. Either way you get a fixed price before any work starts, and the code, the accounts and the FlutterFlow project stay yours.",
+      "One thing we won't do is sell you a rebuild you don't need. Most FlutterFlow apps should stay in FlutterFlow and get fixed or extended there. When an app has genuinely outgrown the platform, we'll say so, and move it to plain Flutter code properly.",
+    ],
+    whyTitle: "What a FlutterFlow expert can pick up for you",
+    whyPoints: [
+      {
+        title: "Finish a half-built app",
+        description:
+          "Screens done, logic half wired, nothing published. We close the gaps, test it properly and get it through App Store and Google Play review.",
+      },
+      {
+        title: "Fix bugs and broken builds",
+        description:
+          "Crashes, failing builds, custom code errors, Firebase or Supabase rules that block real users. We find the cause, not just the symptom.",
+      },
+      {
+        title: "Take over from another developer",
+        description:
+          "Your developer left or went quiet. We collect the access, read the project, and continue development without starting again.",
+      },
+      {
+        title: "Add a feature or module",
+        description:
+          "The app is live and you need payments, chat, an admin panel, AI or a new section. We extend the existing FlutterFlow project with custom code where needed.",
+      },
+      {
+        title: "Migrate FlutterFlow to Flutter",
+        description:
+          "When an app has hit the platform's ceiling, we export the code, clean it up and move it to a plain Flutter codebase you can grow for years.",
+      },
+      {
+        title: "Store rejections sorted",
+        description:
+          "Rejected by Apple or Google? We read the review notes, fix what they flagged and resubmit.",
+      },
+    ],
+    quoteNote: "Audit first, then a fixed-price proposal within 1-2 days.",
+    faqs: [
+      {
+        question: "How do I hire a FlutterFlow expert for an existing project?",
+        answer:
+          "Tell us what the app is and what's wrong or missing, then share access to the FlutterFlow project and its backend. We audit it, explain its real state in plain words, and send a fixed-price proposal within 1-2 days. Work only starts once you've agreed the scope.",
+      },
+      {
+        question: "Can you fix my FlutterFlow app?",
+        answer:
+          "Yes. Bug fixing is a big part of FlutterFlow rescue work: crashes, failed builds, broken custom code, slow screens, and backend rules that stop real users. We find the root cause, fix it inside your existing project, and tell you what else we noticed along the way.",
+      },
+      {
+        question: "My FlutterFlow developer disappeared. Can you take over the project?",
+        answer:
+          "Yes. As long as you can give us access to the FlutterFlow project (or get it transferred to your account), we can continue development from where it stopped. If some accounts are in the old developer's name, we'll help you get them moved to yours.",
+      },
+      {
+        question: "Can you finish a half-built FlutterFlow project?",
+        answer:
+          "Yes. We audit what's there, keep what works, fix or replace what doesn't, and take the app through testing and store submission. Most finishing jobs are faster than people expect, because a lot of the screens usually exist already.",
+      },
+      {
+        question: "Can you add a new feature to my existing FlutterFlow app?",
+        answer:
+          "Yes. Payments, subscriptions, chat, AI features, admin dashboards, new modules or integrations can all be added to a finished FlutterFlow app. Where the visual builder runs out, we write custom Flutter code inside the same project.",
+      },
+      {
+        question: "What does a FlutterFlow audit include?",
+        answer:
+          "A review of the FlutterFlow project, the custom code, the backend setup and security rules, API keys and integrations, build status, and store accounts. You get a plain summary of what works, what's broken, what's risky, and what it takes to finish.",
+      },
+      {
+        question: "Should I migrate my app from FlutterFlow to Flutter?",
+        answer:
+          "Usually not. If FlutterFlow does what your app needs, fixing and extending it there is cheaper. Migration makes sense when you keep hitting the platform's limits, need heavy native or background work, or want a code-first team and AI coding agents working on plain Flutter. We'll tell you which case you're in.",
+      },
+      {
+        question: "Do I own the code after a FlutterFlow rescue?",
+        answer:
+          "Yes. The FlutterFlow project, the exported Flutter code, the backend and the store accounts are all in your name. We work inside your accounts, so there's nothing to hand back at the end.",
+      },
+    ],
+    relatedService: "mobile-app-development",
+    relatedProjects: ["scamalicious", "avc-dealer", "sacred-diary"],
+  },
+  {
     slug: "web-development-pakistan",
     metaTitle: "Website Development in Pakistan | Hire an Expert Web Developer",
     metaDescription:

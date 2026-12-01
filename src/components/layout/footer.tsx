@@ -26,6 +26,7 @@ const serviceLinks = [
   { href: "/services/web-development", label: "Web Development" },
   { href: "/services/custom-software", label: "Custom Software" },
   { href: "/surveyor-management-software", label: "Surveyor Management Software" },
+  { href: "/flutterflow-expert", label: "FlutterFlow App Rescue" },
 ];
 
 // Location/affordability SEO landing pages — site-wide internal links help

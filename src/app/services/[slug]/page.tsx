@@ -20,6 +20,7 @@ const landingTwins: Record<string, { href: string; label: string }[]> = {
   "mobile-app-development": [
     { href: "/mobile-app-development-pakistan", label: "Mobile app development from Pakistan" },
     { href: "/affordable-app-development", label: "Affordable app development" },
+    { href: "/flutterflow-expert", label: "Hire a FlutterFlow expert" },
     { href: "/mobile-app-development-sialkot", label: "Mobile app development in Sialkot" },
   ],
   "web-development": [
