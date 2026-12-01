@@ -18,7 +18,7 @@ Quality bar: every post needs a real story from `references/stories.md`, an hone
 | 2 | Inventory software for a Sialkot godown: what it needs to get right | inventory management system sialkot | sialkot-business | /software-development-sialkot | local ✅ drafted |
 | 2 | FlutterFlow limits: when we tell clients not to use it | flutterflow limitations | flutterflow | /flutterflow-developer-pakistan | intl ✅ drafted (folds in low-code vs code) |
 | 3 | School management software in Sialkot: fee vouchers, attendance and WhatsApp | school management software sialkot | sialkot-business | /software-development-sialkot | local ✅ drafted |
-| 3 | Taking over a half-finished FlutterFlow project | flutterflow project takeover | flutterflow | /flutterflow-developer-pakistan | intl |
+| 3 | Taking over a half-finished FlutterFlow project | flutterflow project takeover | flutterflow | /flutterflow-expert | intl ✅ drafted 2026-12-01 |
 | 3 | Custom CRM vs HubSpot for a 10-person team: the arithmetic | custom crm vs hubspot | custom-vs-saas | /crm-development-pakistan | intl ✅ drafted |
 | 3 | WordPress vs Next.js for a business website | wordpress vs nextjs for business website | sialkot-business | /web-design-sialkot | local ✅ drafted |
 | 3 | RAMS enforcement in software: "no RAMS, no work" | rams software for contractors | industry-software | /surveyor-management-software | intl |
@@ -57,3 +57,6 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 - From Chand's LinkedIn opinions (2026-11-20): "AI coding agents won't save a project nobody understands" (intl, mvp-startups, kw: ai coding agents for software development) ✅ drafted 2026-11-24; "Low-code or code for a new app in the AI agent era" (intl, flutterflow, kw: low code vs code ai): folded into /blog/flutterflow-limitations 2026-11-24.
 - Intl: app store rejection reasons and fixes; Supabase vs Firebase for an MVP; AI agents for small business ops; building a marketplace app (Zwipe); expat/city guide apps (Poland Portal); vehicle inspection apps (MainXpert); a dealer app for auctions (AVC Dealer); halal matchmaking app design (Thafath); meditation audio engines (Mindful Mantra); WhatsApp notifications in business software; per-seat SaaS pricing traps; offline-first field apps; hiring a Pakistani developer vs Upwork; what a discovery phase should cost you (third-party figures only); technical SEO checklist for a new site.
 - Local: Google Business Profile for Sialkot businesses; POS systems for Sialkot shops; ecommerce websites for Sialkot sports goods exporters; surgical instruments catalog websites; Urdu/English bilingual software; mobile app ideas for Sialkot businesses; how to brief a software house; domain and hosting basics for a Pakistani business.
+
+## FlutterFlow rescue cluster (Chand, 2026-12-01)
+✅ New landing page /flutterflow-expert (kw: hire flutterflow expert) + posts /blog/flutterflow-project-takeover and /blog/flutterflow-to-flutter-migration (drafted 2026-12-01). Add a real rescue case study when Chand has one.
