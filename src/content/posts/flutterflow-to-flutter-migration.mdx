@@ -1,0 +1,90 @@
+---
+title: "FlutterFlow to Flutter migration: when it's worth it"
+description: "FlutterFlow to Flutter migration, honestly: when moving your app off FlutterFlow pays off, how the code export works, what breaks, and the cheaper middle path."
+date: 2026-12-01
+tags: ["FlutterFlow", "Flutter", "Migration"]
+hub: flutterflow
+targetKeyword: "flutterflow to flutter migration"
+secondaryKeywords: ["migrate flutterflow to flutter", "export flutterflow code", "move app from flutterflow", "leave flutterflow", "flutterflow code export", "flutterflow to github", "flutterflow vs flutter for existing app"]
+relatedService: "/flutterflow-expert"
+relatedServiceLabel: "Talk to a FlutterFlow expert"
+faqs:
+  - question: "Can I export my FlutterFlow app to Flutter code?"
+    answer: "Yes, for standard FlutterFlow projects. You can push the code to a GitHub repository or download it with the FlutterFlow CLI, which needs a paid plan. Check which kind of project you have first, because some newer FlutterFlow app types don't offer source export."
+  - question: "Should I migrate from FlutterFlow to Flutter?"
+    answer: "Usually not. If FlutterFlow handles what your app needs, fixing and extending it there is cheaper. Migrate when you keep hitting the platform's limits, need heavy native or background work, or want a code-first team and AI coding agents working on plain Flutter."
+  - question: "Is exported FlutterFlow code good enough to keep developing?"
+    answer: "It's real Flutter code and it runs, but it's generated, so it's verbose and organised the way the builder likes, not the way a team would write it. Plan for a clean-up pass before treating it as your long-term codebase."
+  - question: "How long does a FlutterFlow to Flutter migration take?"
+    answer: "For a typical app, 2 to 4 weeks including clean-up, testing and store updates. Large apps with lots of custom code and integrations take 3 to 6 weeks, done in phases so the live app keeps running."
+  - question: "Will my users notice the migration?"
+    answer: "They shouldn't. The app keeps the same backend, data and store listings, and ships as a normal update. Done properly, users just see a new version."
+  - question: "Can I keep using FlutterFlow after exporting the code?"
+    answer: "You can keep pushing from FlutterFlow to a separate branch, but once you edit the exported code by hand, the two drift apart. In practice a migration means choosing one source of truth, and that should be a deliberate decision."
+---
+
+FlutterFlow to Flutter migration has a famous first step: click export, get the code, done. That's the easy 5%. The other 95% is turning generated code into a codebase a human team, or an AI agent, can actually live in.
+
+Here's the short answer. Most FlutterFlow apps should stay in FlutterFlow and get fixed or extended there, because migrating costs real time and rarely pays for itself. Migrate when the app keeps hitting the platform's ceiling, needs serious native or background work, or you want a code-first team. If you do move, plan for an export, a clean-up, a structure pass and a careful release, not a single button.
+
+## Should you migrate at all?
+
+Probably not. Stay in FlutterFlow if:
+
+- The app does what it needs to, and new features fit the visual builder plus a bit of custom code.
+- Non-developers on your team edit screens and want to keep doing it.
+- The real problem is bugs or an unfinished build. That's a [FlutterFlow project takeover](/blog/flutterflow-project-takeover), not a migration.
+
+Migration starts to make sense when:
+
+- **You're fighting the tool daily.** Every feature needs a workaround, and the custom code folder is bigger than the visual project.
+- **The app lives deep in the device.** Heavy Bluetooth, long background tasks, complex audio or AR. We list these in [FlutterFlow limitations](/blog/flutterflow-limitations).
+- **You want AI agents on the codebase.** An agent working on plain Flutter has no platform ceiling. The same agent next to a low-code tool can only do what the tool allows. We wrote about agents in [AI coding agents won't save a project nobody understands](/blog/ai-coding-agents-software-development).
+- **You're building a code-first team** who'll own the app for years.
+
+## How FlutterFlow to Flutter migration works
+
+### 1. Export the code
+
+FlutterFlow lets you [push your project to a GitHub repository](https://docs.flutterflow.io/exporting/push-to-github), where it lands on its own branch, or [export it with the FlutterFlow CLI](https://docs.flutterflow.io/flutterflow-cli/exporting). Code export is tied to paid plans (the CLI needs an API token from an active subscription). Some newer FlutterFlow app types don't support source export at all, so check what you're on before planning anything.
+
+### 2. Make it build, outside FlutterFlow
+
+Get it compiling and running on both platforms with your own toolchain: Flutter version, packages, signing, environment keys. Things FlutterFlow quietly handled become your job now.
+
+### 3. Clean up the generated code
+
+Exported code works, but it's written for the builder. Expect long widget files, repeated patterns and naming nobody chose. The clean-up pulls repeated pieces into shared components, sorts out the folder structure and removes dead code.
+
+### 4. Sort out state and data
+
+This is the real work. Decide how state, navigation and data access are structured, then move screens to that structure in priority order, not all at once.
+
+### 5. Test and release as an update
+
+Same backend, same data, same store listings. Users get a new version and, if it's done right, notice nothing except that it works better.
+
+## What you lose when you leave
+
+Be honest about this before starting:
+
+- **Visual editing.** Designers and product people can no longer tweak screens themselves.
+- **FlutterFlow-specific conveniences.** Built-in integrations and actions become code you maintain.
+- **One-click builds.** CI, signing and store uploads need setting up.
+
+If those matter more than the ceiling you're hitting, don't migrate.
+
+## The middle path: stay and extend
+
+Plenty of apps never need the full move. FlutterFlow supports custom widgets, custom actions and custom code, so a [FlutterFlow expert](/flutterflow-expert) can add the hard features inside the existing project. It's cheaper, faster, and keeps visual editing. Migrate only once that stops being true.
+
+## How long it takes
+
+- **Typical app:** 2 to 4 weeks, including clean-up, testing and a store update.
+- **Large app** with lots of custom code and integrations: 3 to 6 weeks, in phases, while the live app keeps running.
+
+## The honest tradeoff
+
+A migration feels like progress, and sometimes it's just an expensive way to have the same app. If your current problem is bugs, missing features or a vanished developer, fix that first. You might find FlutterFlow was never the problem.
+
+*Not sure whether to stay or move? [Ask a certified FlutterFlow expert](/flutterflow-expert) and you'll get a straight answer, and a fixed price either way, within 1 to 2 days.*
