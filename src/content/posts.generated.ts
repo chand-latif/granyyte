@@ -6,6 +6,109 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "flutterflow-project-takeover",
+    "title": "FlutterFlow project takeover: finishing a stalled app",
+    "description": "A FlutterFlow project takeover, step by step: the access you need, what the audit checks, and when to finish, fix or rebuild an app your last developer left.",
+    "date": "2026-12-01",
+    "readingTime": "4 min read",
+    "tags": [
+      "FlutterFlow",
+      "App Rescue",
+      "Mobile Apps"
+    ],
+    "hub": "flutterflow",
+    "targetKeyword": "flutterflow project takeover",
+    "relatedService": "/flutterflow-expert",
+    "relatedServiceLabel": "Get a FlutterFlow expert on it",
+    "faqs": [
+      {
+        "question": "Can another developer take over my FlutterFlow project?",
+        "answer": "Yes. FlutterFlow projects can be shared with collaborators or transferred to your own account, so a new developer can continue from exactly where the last one stopped. You'll also need to share the backend (Firebase or Supabase), any custom code repository, API keys and the app store accounts."
+      },
+      {
+        "question": "What should I do if my FlutterFlow developer disappeared?",
+        "answer": "First, make sure you can get into everything in your own name: the FlutterFlow project, the backend, the Apple and Google developer accounts, and any paid services. Then get an audit from a FlutterFlow expert before paying anyone to keep building, so you know the real state of the app."
+      },
+      {
+        "question": "Is it better to finish a FlutterFlow app or rebuild it?",
+        "answer": "Finishing is usually cheaper. A rebuild only makes sense when the structure is fundamentally broken, for example a data model that can't support the features you need, or when the app has genuinely outgrown FlutterFlow. An honest audit tells you which."
+      },
+      {
+        "question": "How long does it take to finish a stalled FlutterFlow app?",
+        "answer": "It depends on what's missing. Small fixes and a store submission can take days. Finishing a half-built app usually takes 1 to 3 weeks, and larger apps with missing backend work 2 to 4 weeks. You'll get a fixed timeline after the audit."
+      },
+      {
+        "question": "Can you add new features to a finished FlutterFlow app?",
+        "answer": "Yes. New screens, payments, chat, AI features, admin panels and integrations can be added to an existing FlutterFlow project, with custom Flutter code where the visual builder runs out."
+      },
+      {
+        "question": "Why do FlutterFlow projects get stuck?",
+        "answer": "Usually because the last stretch is the hard part: custom code, backend rules, payments, edge cases and store review. The visual builder makes the first 80% fast, so the remaining 20% surprises people who quoted only for the easy part."
+      }
+    ],
+    "secondaryKeywords": [
+      "take over flutterflow project",
+      "flutterflow developer left",
+      "continue flutterflow project",
+      "stuck flutterflow project",
+      "flutterflow app not working",
+      "finish flutterflow app",
+      "flutterflow app rescue",
+      "flutterflow bug fixing"
+    ]
+  },
+  {
+    "slug": "flutterflow-to-flutter-migration",
+    "title": "FlutterFlow to Flutter migration: when it's worth it",
+    "description": "FlutterFlow to Flutter migration, honestly: when moving your app off FlutterFlow pays off, how the code export works, what breaks, and the cheaper middle path.",
+    "date": "2026-12-01",
+    "readingTime": "4 min read",
+    "tags": [
+      "FlutterFlow",
+      "Flutter",
+      "Migration"
+    ],
+    "hub": "flutterflow",
+    "targetKeyword": "flutterflow to flutter migration",
+    "relatedService": "/flutterflow-expert",
+    "relatedServiceLabel": "Talk to a FlutterFlow expert",
+    "faqs": [
+      {
+        "question": "Can I export my FlutterFlow app to Flutter code?",
+        "answer": "Yes, for standard FlutterFlow projects. You can push the code to a GitHub repository or download it with the FlutterFlow CLI, which needs a paid plan. Check which kind of project you have first, because some newer FlutterFlow app types don't offer source export."
+      },
+      {
+        "question": "Should I migrate from FlutterFlow to Flutter?",
+        "answer": "Usually not. If FlutterFlow handles what your app needs, fixing and extending it there is cheaper. Migrate when you keep hitting the platform's limits, need heavy native or background work, or want a code-first team and AI coding agents working on plain Flutter."
+      },
+      {
+        "question": "Is exported FlutterFlow code good enough to keep developing?",
+        "answer": "It's real Flutter code and it runs, but it's generated, so it's verbose and organised the way the builder likes, not the way a team would write it. Plan for a clean-up pass before treating it as your long-term codebase."
+      },
+      {
+        "question": "How long does a FlutterFlow to Flutter migration take?",
+        "answer": "For a typical app, 2 to 4 weeks including clean-up, testing and store updates. Large apps with lots of custom code and integrations take 3 to 6 weeks, done in phases so the live app keeps running."
+      },
+      {
+        "question": "Will my users notice the migration?",
+        "answer": "They shouldn't. The app keeps the same backend, data and store listings, and ships as a normal update. Done properly, users just see a new version."
+      },
+      {
+        "question": "Can I keep using FlutterFlow after exporting the code?",
+        "answer": "You can keep pushing from FlutterFlow to a separate branch, but once you edit the exported code by hand, the two drift apart. In practice a migration means choosing one source of truth, and that should be a deliberate decision."
+      }
+    ],
+    "secondaryKeywords": [
+      "migrate flutterflow to flutter",
+      "export flutterflow code",
+      "move app from flutterflow",
+      "leave flutterflow",
+      "flutterflow code export",
+      "flutterflow to github",
+      "flutterflow vs flutter for existing app"
+    ]
+  },
+  {
     "slug": "what-programming-students-should-learn",
     "title": "What should students learn in programming? AI agents",
     "description": "What students should learn in programming now: running AI coding agents well, keeping their costs down, and catching the security and scaling mistakes they make.",
