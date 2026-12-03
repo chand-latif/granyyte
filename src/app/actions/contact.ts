@@ -16,6 +16,11 @@ export async function submitContactForm(
   const email = String(formData.get("email") ?? "").trim();
   const company = String(formData.get("company") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
+  // Lead source from the visitor's own session (lead-source.tsx); capped, never trusted.
+  const src = (key: string) => String(formData.get(key) ?? "").trim().slice(0, 400);
+  const landing = src("src_landing");
+  const referrer = src("src_referrer");
+  const pages = src("src_pages");
 
   // Honeypot — bots fill every field; humans never see this one
   if (formData.get("website")) {
@@ -62,6 +67,11 @@ export async function submitContactForm(
         "",
         "Message:",
         message,
+        "",
+        "Lead source:",
+        `Landing page: ${landing || "unknown"}`,
+        `Came from: ${referrer || "unknown"}`,
+        pages && `Pages viewed: ${pages}`,
       ]
         .filter(Boolean)
         .join("\n"),

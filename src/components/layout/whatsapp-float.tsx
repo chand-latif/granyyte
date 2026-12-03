@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { readLeadSource } from "@/components/layout/lead-source";
 import { site } from "@/config/site";
 
 /** WhatsApp glyph (Simple Icons path). lucide v1 has no brand icons. */
@@ -14,9 +19,19 @@ function WhatsAppGlyph({ className }: { className?: string }) {
  * the right-hand scroll rail. One CSS hover state, no JS, no looping motion.
  */
 export function WhatsAppFloat() {
+  // Pre-fills the chat with the page the visitor is on, so a WhatsApp lead
+  // shows which content brought it. The visitor can edit it before sending.
+  // Uses the page they landed on (where they found us), falling back to the
+  // current page before the session has been recorded.
+  const pathname = usePathname();
+  const [landing, setLanding] = useState("");
+  useEffect(() => setLanding(readLeadSource().landing), [pathname]);
+  const page = landing || pathname;
+  const text = `Hi Granyyte, I found you via granyyte.com${page === "/" ? "" : page} and I'd like to talk about a project.`;
+
   return (
     <a
-      href={site.contact.whatsapp}
+      href={`${site.contact.whatsapp}?text=${encodeURIComponent(text)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

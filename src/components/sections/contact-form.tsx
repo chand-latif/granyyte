@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Send, LoaderCircle, CircleCheck, CircleAlert } from "lucide-react";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
+import { readLeadSource, type LeadSource } from "@/components/layout/lead-source";
 
 const initialState: ContactFormState = { status: "idle", message: "" };
 
@@ -11,6 +12,10 @@ const inputClasses =
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
+  const [source, setSource] = useState<LeadSource>({ landing: "", referrer: "", pages: "" });
+
+  // Read after mount: sessionStorage doesn't exist during prerender.
+  useEffect(() => setSource(readLeadSource()), []);
 
   if (state.status === "success") {
     return (
@@ -33,6 +38,10 @@ export function ContactForm() {
         className="hidden"
         aria-hidden="true"
       />
+      {/* Which page brought this lead (see lead-source.tsx) */}
+      <input type="hidden" name="src_landing" value={source.landing} />
+      <input type="hidden" name="src_referrer" value={source.referrer} />
+      <input type="hidden" name="src_pages" value={source.pages} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

@@ -10,6 +10,7 @@ import { Preloader } from "@/components/fx/preloader";
 import { AmbientBackground } from "@/components/fx/ambient-background";
 import { SideRails } from "@/components/fx/side-rails";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
+import { LeadSourceTracker } from "@/components/layout/lead-source";
 import { site } from "@/config/site";
 import { postalAddressJsonLd } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/next";
@@ -172,6 +173,7 @@ export default function RootLayout({
         <AmbientBackground />
         <SideRails />
         <WhatsAppFloat />
+        <LeadSourceTracker />
         <div
           className="film-grain pointer-events-none fixed inset-0 z-[150] bg-grain opacity-[0.05] mix-blend-overlay"
           aria-hidden
