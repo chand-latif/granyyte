@@ -60,3 +60,8 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 
 ## FlutterFlow rescue cluster (Chand, 2026-12-01)
 ✅ New landing page /flutterflow-expert (kw: hire flutterflow expert) + posts /blog/flutterflow-project-takeover and /blog/flutterflow-to-flutter-migration (drafted 2026-12-01). Add a real rescue case study when Chand has one.
+
+## Conversion focus (Chand, 2026-12-03)
+Scam posts bring most clicks but consumer intent: keep them untouched and keep the series going. Grow sales via buyer-intent posts alongside (hire / company / for [industry] / rescue / vs), each with relatedService on a money page.
+Next buyer-intent ideas: hire a Flutter developer · app development company for startups · industry batch 2 (above) · website development for exporters (local).
+Leads now carry their source: contact-form emails show landing page + pages viewed; WhatsApp chats open with the landing page.
