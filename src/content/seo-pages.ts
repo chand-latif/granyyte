@@ -161,6 +161,16 @@ export const seoPages: SeoPage[] = [
         answer:
           "Shipped Flutter apps on both stores, ideally for clients outside Pakistan, since that's where review standards are strictest. Someone senior on your project rather than a sales lead who disappears after the deposit. And honesty about when Flutter isn't the right tool, which is rarer than it should be. We build almost everything in Flutter and FlutterFlow, and we'll still tell you if your app needs native code.",
       },
+      {
+        question: "Do you offer mobile app development services in Pakistan for local businesses too?",
+        answer:
+          "Yes. Most of our apps ship for clients in the UK, Europe, the Middle East and the US, but we build for Pakistani businesses as well, with the same process: a written scope, a fixed price, both app stores, and the code in your name. Local clients also get the option of meeting us in Sialkot.",
+      },
+      {
+        question: "Can an app developer in Pakistan really build for clients in the US or UK?",
+        answer:
+          "Yes, and it's most of what we do. Our apps are live for clients in Turkey, Poland, the UAE, the UK and the US, including AVC Dealer, the service app for an auction network covering 50+ locations in 25 US states. Store review, payments and data rules are the same wherever the developer sits. What matters is that they've shipped there before.",
+      },
     ],
     relatedService: "mobile-app-development",
     relatedProjects: ["bilge-ai", "scamalicious", "poland-portal", "zwipe"],
@@ -439,6 +449,11 @@ export const seoPages: SeoPage[] = [
         question: "Do you work as offshore web developers for agencies and companies abroad?",
         answer:
           "Yes. A good share of our work is for clients in the UK, Europe, the Gulf, and the US, including the corporate site and operations platform for a UK surveyor-led repairs firm. You get offshore web developers in Pakistan whose working day overlaps yours, weekly previews, and everything handed over at the end. No white-label middleman taking a cut in between.",
+      },
+      {
+        question: "What website development services in Pakistan do you offer?",
+        answer:
+          "Business websites, e-commerce stores, B2B and wholesale portals, web apps and dashboards, redesigns and migrations of existing sites, plus the technical SEO setup that lets Google find them. Everything is built in modern code you own, not a reskinned template.",
       },
     ],
     relatedService: "web-development",
@@ -759,6 +774,11 @@ export const seoPages: SeoPage[] = [
         answer:
           "Yes, and in this city it happens more than it should. We start with a short audit of the code and the store accounts, tell you plainly whether it's worth finishing or cheaper to rebuild, then quote a fixed price for whichever makes sense. Either way you end up owning the full source code, which is often the thing the last developer never handed over.",
       },
+      {
+        question: "We searched for application developers near me. Do you work outside Sialkot?",
+        answer:
+          "Yes. We're based in Sialkot, so local clients can meet us in person, and everyone else works with us over video calls and WhatsApp. Most of our apps are built for clients in other cities and other countries, so distance doesn't change the process: written scope, fixed price, regular progress updates.",
+      },
     ],
     relatedService: "mobile-app-development",
     relatedProjects: ["bilge-ai", "mindful-mantra", "zwipe"],
@@ -850,6 +870,11 @@ export const seoPages: SeoPage[] = [
         question: "Is there a website developer near me in Sialkot I can meet in person?",
         answer:
           "Yes, that's us. We're based in Sialkot, so we can scope your website across a table, show you live sites we've built on a laptop, and stay a short drive away when you need changes later. Most of our clients are abroad, which is exactly why the work holds up to international buyers.",
+      },
+      {
+        question: "What does web development in Sialkot include with Granyyte?",
+        answer:
+          "Design, development, mobile-friendly layouts, fast hosting, contact forms or WhatsApp enquiries, Google Search Console setup, and a handover so you can update the content yourself. For exporters we add product catalogues, enquiry forms and pages aimed at buyers abroad.",
       },
     ],
     relatedService: "web-development",
@@ -946,6 +971,11 @@ export const seoPages: SeoPage[] = [
         question: "Can you build a CRM for an export business in Sialkot?",
         answer:
           "Yes. An export CRM tracks every buyer, sample request, quote and order in one place, so nothing lives only in one salesman's WhatsApp. It's shaped around how your team actually follows up, with reminders for the buyers who went quiet and reports showing which markets are paying off.",
+      },
+      {
+        question: "Is there a software developer in Sialkot for small businesses?",
+        answer:
+          "Yes. Small businesses are a big part of what custom software is for: one shop, one factory floor or one office with a process that spreadsheets can no longer handle. We start with the one problem that costs you most, build that first, and grow the system only when it earns its keep.",
       },
     ],
     relatedService: "custom-software",
