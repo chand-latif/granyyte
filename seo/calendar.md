@@ -39,7 +39,7 @@ Next (one or two a week, high search demand, verify every reporting channel befo
 - Fake job offer scams (kw: job offer scam) ✅ drafted 2026-11-27
 - Romance scams: warning signs (kw: romance scam signs)
 - Lottery and prize scams (kw: lottery scam)
-- Phone call scams pretending to be your bank, aka vishing (kw: bank phone scam)
+- Phone call scams pretending to be your bank, aka vishing (kw: bank phone scam) ✅ drafted 2026-12-04
 - How to protect elderly parents from scams (kw: protect elderly from scams)
 - Deepfake scams explained (kw: deepfake scam)
 - Investment and crypto scams (kw: crypto investment scam)
@@ -63,5 +63,6 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 
 ## Conversion focus (Chand, 2026-12-03)
 Scam posts bring most clicks but consumer intent: keep them untouched and keep the series going. Grow sales via buyer-intent posts alongside (hire / company / for [industry] / rescue / vs), each with relatedService on a money page.
-Next buyer-intent ideas: hire a Flutter developer · app development company for startups · industry batch 2 (above) · website development for exporters (local).
+✅ Drafted 2026-12-04: hire a Flutter developer · app development company for startups · vehicle inspection app development (industry batch 2: AVC, MainXpert, Zwipe) · app store rejection reasons (→ /flutterflow-expert) · surgical instruments website development (local) · bank phone scam (scam series).
+Next: rest of industry batch 2 (gyms & salons, real estate agency, law firm, coaching apps, Sialkot manufacturing ERP) · Supabase vs Firebase for an MVP · hiring a Pakistani developer vs Upwork.
 Leads now carry their source: contact-form emails show landing page + pages viewed; WhatsApp chats open with the landing page.

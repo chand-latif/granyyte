@@ -6,6 +6,310 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "app-development-company-for-startups",
+    "title": "How to choose an app development company for startups",
+    "description": "Choosing an app development company for startups: what to ask, how to judge a portfolio, MVP timelines, who owns the code, and when an agency is wrong for you.",
+    "date": "2026-12-04",
+    "readingTime": "4 min read",
+    "tags": [
+      "Startups",
+      "MVP",
+      "Hiring"
+    ],
+    "hub": "mvp-startups",
+    "targetKeyword": "app development company for startups",
+    "relatedService": "/affordable-app-development",
+    "relatedServiceLabel": "Affordable app development",
+    "faqs": [
+      {
+        "question": "How do I choose an app development company for my startup?",
+        "answer": "Look for live apps you can download, a team that pushes back on your scope instead of saying yes to everything, a fixed price against a written scope, and a contract that puts the code and every account in your name. Then start with a small paid step, such as a scoping session or audit."
+      },
+      {
+        "question": "How long does a startup app take to build?",
+        "answer": "With us, an MVP usually takes 1 to 3 weeks and a full product 2 to 4 weeks. Larger software takes 3 to 6 weeks. Quotes in months for a first version usually mean the scope hasn't been cut yet."
+      },
+      {
+        "question": "Should a startup hire an agency or a technical co-founder?",
+        "answer": "If you need to test an idea fast with a defined first version, an agency gets you to market quicker. If the product is the company and will change every week for years, you'll eventually want technical people in-house. Many startups do the first with an agency and hire later."
+      },
+      {
+        "question": "Who should own the code when an agency builds my startup's app?",
+        "answer": "You should, in writing. The repository, backend, App Store and Google Play accounts, domains and API keys should all be in your company's name from day one, so you can switch teams or raise money without asking anyone's permission."
+      },
+      {
+        "question": "Is it risky to use an offshore app development company for a startup?",
+        "answer": "It's risky when you skip the checks, wherever the team is. Ask for live apps, a written scope, regular progress you can see, and ownership of everything. With those in place, offshore teams build apps for startups in the US, UK and Europe every day."
+      },
+      {
+        "question": "What should a startup MVP include?",
+        "answer": "Only the one or two things that prove people want the product, plus whatever is needed to use them: sign-in, the core flow, and a way to pay if money is part of the test. Everything else waits for version two."
+      }
+    ],
+    "secondaryKeywords": [
+      "app development for startups",
+      "mobile app development company for startups",
+      "startup app developers",
+      "mvp development company",
+      "best app developers for startups",
+      "outsource app development startup",
+      "app agency for startups"
+    ]
+  },
+  {
+    "slug": "app-store-rejection-reasons",
+    "title": "App Store rejection reasons and how to fix each one",
+    "description": "The common App Store rejection reasons, from guideline 2.1 crashes and missing demo logins to account deletion and privacy, and how to fix each before resubmitting.",
+    "date": "2026-12-04",
+    "readingTime": "5 min read",
+    "tags": [
+      "App Store",
+      "App Rescue",
+      "Mobile Apps"
+    ],
+    "hub": "flutterflow",
+    "targetKeyword": "app store rejection reasons",
+    "relatedService": "/flutterflow-expert",
+    "relatedServiceLabel": "Get a rejected app fixed",
+    "faqs": [
+      {
+        "question": "What are the most common App Store rejection reasons?",
+        "answer": "Apple's own App Review page says over 40% of unresolved issues relate to guideline 2.1, app completeness: crashes, bugs, placeholder content and missing information such as a demo login. Other frequent reasons are privacy details, missing account deletion, apps that feel like a website in a wrapper, misleading screenshots and in-app purchase rules."
+      },
+      {
+        "question": "What does guideline 2.1 app completeness mean?",
+        "answer": "It means the reviewer found the app unfinished or couldn't fully test it. Usual causes are a crash, placeholder text or images, broken links, a backend that was down during review, or a login screen with no demo account in the review notes."
+      },
+      {
+        "question": "How long does Apple take to review a resubmitted app?",
+        "answer": "Apple says most submissions are reviewed within 24 hours, though some take longer. A clear reply in App Store Connect explaining exactly what you changed helps the resubmission go smoothly."
+      },
+      {
+        "question": "Does my app need an account deletion option?",
+        "answer": "If users can create an account in the app, Apple requires that they can also start deleting that account from inside the app. Google Play has a similar requirement, including a web link for deletion requests."
+      },
+      {
+        "question": "Why was my FlutterFlow app rejected by Apple?",
+        "answer": "For the same reasons as any other app, most often a missing demo account, placeholder content, missing account deletion, incomplete privacy details or a crash on a specific device. FlutterFlow doesn't cause rejections by itself, but rushed final steps often do."
+      },
+      {
+        "question": "Can someone fix and resubmit my rejected app?",
+        "answer": "Yes. A developer reads the rejection message and the guideline it cites, fixes the app or the store listing, replies to Apple in App Store Connect and resubmits. Many rejections are fixed in days."
+      }
+    ],
+    "secondaryKeywords": [
+      "app rejected by apple",
+      "guideline 2.1 app completeness",
+      "app store rejection fix",
+      "apple app review rejection",
+      "guideline 4.2 minimum functionality",
+      "account deletion requirement app store",
+      "google play app rejected",
+      "flutterflow app rejected"
+    ]
+  },
+  {
+    "slug": "bank-phone-call-scams",
+    "title": "Bank phone scam calls: what the caller wants and how to stop it",
+    "description": "A bank phone scam call wants your OTP, PIN or a 'safe account' transfer. How vishing works, the scripts callers use, and what to do if you've already shared a code.",
+    "date": "2026-12-04",
+    "readingTime": "5 min read",
+    "tags": [
+      "Scams",
+      "Banking",
+      "Safety"
+    ],
+    "hub": "scam-awareness",
+    "targetKeyword": "bank phone scam",
+    "relatedService": "/work/scamalicious",
+    "relatedServiceLabel": "See the SCAMalicious app we built",
+    "faqs": [
+      {
+        "question": "Will my bank ever call and ask for my OTP or PIN?",
+        "answer": "No. Banks don't ask for your PIN, password or the one-time code sent to your phone over a call. The State Bank of Pakistan says the same for Pakistani banks and microfinance banks. Anyone asking for them is a scammer, whatever number they're calling from."
+      },
+      {
+        "question": "The call showed my bank's real number. Can it still be a scam?",
+        "answer": "Yes. Caller ID can be faked, so a call can display your bank's genuine helpline number while coming from a scammer. Hang up and call the number on the back of your card yourself."
+      },
+      {
+        "question": "What is a safe account scam?",
+        "answer": "A caller claiming to be from your bank's fraud team says your account is under attack and asks you to move your money to a new 'safe account' to protect it. The safe account belongs to the scammer. A real bank never asks you to move money to protect it."
+      },
+      {
+        "question": "What should I do if I gave my OTP to a scammer?",
+        "answer": "Call your bank immediately on the number on your card or in its official app, and ask them to block your card, online banking and any pending transactions. Change your online banking password, then report the scam. In Pakistan, report it to the NCCIA on 1799 as well."
+      },
+      {
+        "question": "What is vishing?",
+        "answer": "Vishing means voice phishing: a scam carried out over a phone call instead of email or text. The caller pretends to be someone you trust, usually your bank, the police or a government office, to get your codes, passwords or money."
+      },
+      {
+        "question": "How do I report a fake bank call in Pakistan?",
+        "answer": "Tell your bank first through its official helpline, so it can secure your account and flag the number. Then file a complaint with the NCCIA, the National Cyber Crime Investigation Agency, on its 1799 helpline or online portal."
+      }
+    ],
+    "secondaryKeywords": [
+      "bank scam call",
+      "vishing",
+      "fake bank call",
+      "someone called pretending to be my bank",
+      "bank fraud call otp",
+      "safe account scam",
+      "fake call from bank pakistan",
+      "sbp fake call"
+    ]
+  },
+  {
+    "slug": "hire-flutter-developer",
+    "title": "How to hire a Flutter developer who has actually shipped",
+    "description": "How to hire a Flutter developer: what to check in their store apps, the questions that expose tutorial followers, red flags, and freelancer vs agency.",
+    "date": "2026-12-04",
+    "readingTime": "5 min read",
+    "tags": [
+      "Flutter",
+      "Hiring",
+      "Mobile Apps"
+    ],
+    "hub": "offshore-hiring",
+    "targetKeyword": "hire flutter developer",
+    "relatedService": "/services/mobile-app-development",
+    "relatedServiceLabel": "Mobile app development",
+    "faqs": [
+      {
+        "question": "How do I hire a Flutter developer?",
+        "answer": "Write down what the app must do in version one, then shortlist developers who have Flutter apps live on both the App Store and Google Play. Download those apps, ask how they handled state, backend and store review, and start with a small paid task or a written audit before signing a full contract."
+      },
+      {
+        "question": "What should I check before I hire a Flutter developer?",
+        "answer": "Live apps you can download, rather than screenshots. Clear answers about state management, testing, backend security and app store submission. Who owns the code and accounts. And how they'll report progress while the work is happening."
+      },
+      {
+        "question": "Should I hire a freelance Flutter developer or an agency?",
+        "answer": "A good freelancer is fine for a small, well-defined app or a single feature. An agency makes more sense when you need design, backend, both stores and someone to answer the phone if a person gets sick. Judge either one on shipped apps, not headcount."
+      },
+      {
+        "question": "How long does it take a Flutter developer to build an app?",
+        "answer": "With us, an MVP usually takes 1 to 3 weeks, a full product 2 to 4 weeks, and larger software 3 to 6 weeks. Anyone quoting months for a simple app, or days for a complicated one, should explain why."
+      },
+      {
+        "question": "Is Flutter a good choice for my app?",
+        "answer": "For most business apps, yes. One codebase runs on iOS and Android with near-native performance. Native still wins for apps built around heavy device features or platform-specific behaviour, and an honest developer will tell you if yours is one of them."
+      },
+      {
+        "question": "Can I hire a Flutter developer from Pakistan?",
+        "answer": "Yes, and many companies in the US, UK and Europe do. Check the same things you'd check anywhere: live apps, clear communication, written scope, and code and accounts in your name."
+      }
+    ],
+    "secondaryKeywords": [
+      "hire flutter developers",
+      "hire flutter app developer",
+      "flutter developer for hire",
+      "how to hire a flutter developer",
+      "flutter developer interview questions",
+      "freelance flutter developer",
+      "remote flutter developer"
+    ]
+  },
+  {
+    "slug": "surgical-instruments-website-development",
+    "title": "Surgical instruments website development: what buyers check",
+    "description": "Surgical instruments website development for Sialkot exporters: catalogue item codes, certificates, OEM pages and RFQ forms that distributors abroad actually trust.",
+    "date": "2026-12-04",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Export",
+      "Surgical Instruments"
+    ],
+    "hub": "sialkot-business",
+    "targetKeyword": "surgical instruments website development",
+    "relatedService": "/web-development-sialkot",
+    "relatedServiceLabel": "Website development in Sialkot",
+    "faqs": [
+      {
+        "question": "What should a surgical instruments exporter website include?",
+        "answer": "A searchable catalogue with item codes, sizes, materials and finishes, clear pages for your certificates and quality process, an OEM and private-label page, an RFQ form that asks for item codes and quantities, and fast loading on phones. Plus proper titles and structured data so distributors find you on Google."
+      },
+      {
+        "question": "Should I show my ISO and CE certificates on the website?",
+        "answer": "Yes, if you hold them. Buyers in Europe and the US screen suppliers on quality certification first. Show what you actually hold, with certificate numbers and validity dates where you can, and never imply a certification you don't have."
+      },
+      {
+        "question": "How many products should a surgical instruments website show?",
+        "answer": "As many as you genuinely make, organised by speciality (general, dental, orthopaedic, ENT and so on) with search and filters. A large catalogue is a strength only if buyers can find an item by code or name in seconds."
+      },
+      {
+        "question": "Is a cheap website enough for a surgical instruments exporter?",
+        "answer": "If you sell only through existing distributors who never look you up, maybe. If you want new buyers abroad, a reused template with no catalogue structure, no search and a 6 MB homepage makes a serious supplier look like a trading company."
+      },
+      {
+        "question": "How long does a surgical instruments catalogue website take?",
+        "answer": "Most export catalogue sites take us 2 to 4 weeks, depending on how many products and pages you need and how ready your product data is. You get a fixed quote against a written scope first."
+      }
+    ],
+    "secondaryKeywords": [
+      "surgical instruments exporter website",
+      "surgical instruments catalogue website",
+      "sialkot surgical instruments website",
+      "medical instruments manufacturer website",
+      "dental instruments website",
+      "website for surgical exporters sialkot",
+      "oem surgical instruments website"
+    ]
+  },
+  {
+    "slug": "vehicle-inspection-app-development",
+    "title": "Vehicle inspection app development: what it must get right",
+    "description": "Vehicle inspection app development for dealers, auctions and valuers: guided photos, condition reports, offline use, and what we learned from three live auto apps.",
+    "date": "2026-12-04",
+    "readingTime": "4 min read",
+    "tags": [
+      "Automotive",
+      "Industry Software",
+      "Mobile Apps"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "vehicle inspection app development",
+    "relatedService": "/services/mobile-app-development",
+    "relatedServiceLabel": "Mobile app development",
+    "faqs": [
+      {
+        "question": "What features does a vehicle inspection app need?",
+        "answer": "A guided photo flow that asks for every required angle, damage marking on photos, a checklist that matches your inspection standard, automatic report generation, offline use with sync, and a central place where the office can see every report. Add VIN capture and digital sign-off if your process needs them."
+      },
+      {
+        "question": "How long does vehicle inspection app development take?",
+        "answer": "A focused inspection app with guided photos and reports usually takes us 2 to 4 weeks. Larger platforms with dealer portals, payments or several user roles take 3 to 6 weeks. You get a fixed timeline against a written scope first."
+      },
+      {
+        "question": "Should a vehicle inspection app work offline?",
+        "answer": "Yes. Inspections happen in car parks, auction lanes and garages where signal is poor. The app should save everything on the device and sync when the connection returns, without the inspector having to think about it."
+      },
+      {
+        "question": "Can an inspection app generate condition reports automatically?",
+        "answer": "Yes. Once photos, checklist answers and damage notes are captured in a structured way, the app can produce a consistent PDF or web report straight away and share it with the buyer, seller or office."
+      },
+      {
+        "question": "Is off-the-shelf inspection software better than a custom app?",
+        "answer": "If a ready-made tool matches your process and the per-user cost is fine, use it. A custom app makes sense when your inspection steps, report format or integrations are specific to your business, or when per-seat fees grow faster than your team."
+      },
+      {
+        "question": "Can you build a dealer app for an auto auction?",
+        "answer": "Yes. We built AVC Dealer, the dealer service app for an auction support network covering more than 50 auction locations across 25 US states, with requests for condition reports, gate passes, floor plan payments, transport and arbitration."
+      }
+    ],
+    "secondaryKeywords": [
+      "vehicle inspection app",
+      "car inspection app",
+      "vehicle condition report app",
+      "car dealer app development",
+      "auto auction app",
+      "vehicle damage inspection software",
+      "car marketplace app development"
+    ]
+  },
+  {
     "slug": "flutterflow-project-takeover",
     "title": "FlutterFlow project takeover: finishing a stalled app",
     "description": "A FlutterFlow project takeover, step by step: the access you need, what the audit checks, and when to finish, fix or rebuild an app your last developer left.",

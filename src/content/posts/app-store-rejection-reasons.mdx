@@ -1,0 +1,99 @@
+---
+title: "App Store rejection reasons and how to fix each one"
+description: "The common App Store rejection reasons, from guideline 2.1 crashes and missing demo logins to account deletion and privacy, and how to fix each before resubmitting."
+date: 2026-12-04
+tags: ["App Store", "App Rescue", "Mobile Apps"]
+hub: flutterflow
+targetKeyword: "app store rejection reasons"
+secondaryKeywords: ["app rejected by apple", "guideline 2.1 app completeness", "app store rejection fix", "apple app review rejection", "guideline 4.2 minimum functionality", "account deletion requirement app store", "google play app rejected", "flutterflow app rejected"]
+relatedService: "/flutterflow-expert"
+relatedServiceLabel: "Get a rejected app fixed"
+faqs:
+  - question: "What are the most common App Store rejection reasons?"
+    answer: "Apple's own App Review page says over 40% of unresolved issues relate to guideline 2.1, app completeness: crashes, bugs, placeholder content and missing information such as a demo login. Other frequent reasons are privacy details, missing account deletion, apps that feel like a website in a wrapper, misleading screenshots and in-app purchase rules."
+  - question: "What does guideline 2.1 app completeness mean?"
+    answer: "It means the reviewer found the app unfinished or couldn't fully test it. Usual causes are a crash, placeholder text or images, broken links, a backend that was down during review, or a login screen with no demo account in the review notes."
+  - question: "How long does Apple take to review a resubmitted app?"
+    answer: "Apple says most submissions are reviewed within 24 hours, though some take longer. A clear reply in App Store Connect explaining exactly what you changed helps the resubmission go smoothly."
+  - question: "Does my app need an account deletion option?"
+    answer: "If users can create an account in the app, Apple requires that they can also start deleting that account from inside the app. Google Play has a similar requirement, including a web link for deletion requests."
+  - question: "Why was my FlutterFlow app rejected by Apple?"
+    answer: "For the same reasons as any other app, most often a missing demo account, placeholder content, missing account deletion, incomplete privacy details or a crash on a specific device. FlutterFlow doesn't cause rejections by itself, but rushed final steps often do."
+  - question: "Can someone fix and resubmit my rejected app?"
+    answer: "Yes. A developer reads the rejection message and the guideline it cites, fixes the app or the store listing, replies to Apple in App Store Connect and resubmits. Many rejections are fixed in days."
+---
+
+App Store rejection reasons arrive in an email with the warmth of a parking ticket. "Guideline 2.1, Performance, App Completeness." No explanation you can act on, a launch date you told your investors, and a developer who has just stopped answering WhatsApp.
+
+Here's the short answer. Most rejections come from a short list: a crash or placeholder content, no demo login for the reviewer, missing privacy details, no in-app account deletion, an app that's basically a website in a wrapper, or payments that break Apple's rules. Read the guideline number in the message, fix that exact thing, explain the fix in your reply, and resubmit. Most are fixed in days.
+
+Apple is open about the biggest one. Its [App Review page](https://developer.apple.com/distribute/app-review/) says over 40% of unresolved issues relate to guideline 2.1, app completeness. So let's start there.
+
+## The common App Store rejection reasons
+
+### 1. Guideline 2.1: the app looks unfinished
+
+The usual causes:
+
+- **A crash** on a device or iOS version you didn't test.
+- **Placeholder content.** "Lorem ipsum" in a corner, a grey box where an image should be, a "Coming soon" button.
+- **Broken links,** especially the support URL and privacy policy.
+- **The backend was asleep.** Your test server went down at 3am, which is when the reviewer opened the app.
+
+**Fix:** test on a real iPhone running the latest iOS, search the app for every placeholder, click every link, and keep the backend live during review.
+
+### 2. No demo account for the reviewer
+
+The reviewer opens your app, sees a login screen, and has no way in. That's a 2.1 rejection too, and probably the most avoidable rejection in existence.
+
+**Fix:** put a working demo username and password in the App Review notes, with any extra steps (an OTP, a test card) explained. If login needs an SMS code, give the reviewer a way past it.
+
+### 3. Privacy details are missing or wrong
+
+Apple wants a privacy policy link, privacy "nutrition labels" that match what the app actually collects, and a clear reason in every permission prompt. "This app needs camera access" isn't a reason. "To photograph the vehicle for your report" is.
+
+**Fix:** list every SDK in the app (analytics, crash reporting, ads, AI) and what each one collects, then make the labels match.
+
+### 4. No account deletion inside the app
+
+If users can create an account in the app, Apple requires that they can start deleting it from inside the app too. Not "email us". Google Play has a matching rule, plus a web link for deletion requests.
+
+**Fix:** a "Delete account" option in settings that actually deletes, or clearly starts deleting, the account and its data.
+
+### 5. Guideline 4.2: minimum functionality
+
+Your app is a website in a frame. Or three static screens. Apple calls this minimum functionality, and it's the rejection that hurts most, because the fix is "make it an app".
+
+**Fix:** add something that only makes sense as an app: offline use, notifications people actually want, device features, a real logged-in experience.
+
+### 6. Payments that break the in-app purchase rules
+
+Selling digital content or subscriptions inside an iOS app generally has to go through Apple's in-app purchase. Physical goods and real-world services don't. Mix those up and you'll hear about it.
+
+**Fix:** check which category you're in under [Apple's App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), section 3. We use RevenueCat on top of the store systems for subscriptions, as on [SCAMalicious](/work/scamalicious).
+
+### 7. Screenshots and metadata that oversell
+
+Screenshots of features that don't exist, another platform's devices in the images, or keyword stuffing in the subtitle.
+
+**Fix:** screenshots from the real app, honest descriptions, no price promises the app doesn't keep.
+
+## How to respond to a rejection
+
+1. **Read the guideline number.** It points at the exact rule. Open it and read it fully.
+2. **Fix the thing, not the symptom.** Hiding a button the reviewer complained about usually earns a second rejection.
+3. **Reply in App Store Connect.** Say plainly what you changed and where to find it. Reviewers are people. Clear notes help.
+4. **Resubmit.** Apple says most submissions are reviewed within 24 hours, though some take longer.
+5. **If you truly disagree,** you can appeal. Use it for real misunderstandings, not to argue with the rules.
+
+## FlutterFlow apps get rejected too
+
+FlutterFlow doesn't cause rejections. Rushing the last 10% does. Most FlutterFlow rejections we see come from the same list: no demo account, missing account deletion, privacy labels that don't match the SDKs, and a crash on one specific device. Store review is one of the most common reasons a project ends up stuck, which is why it's a big part of any [FlutterFlow project takeover](/blog/flutterflow-project-takeover).
+
+## The honest tradeoff
+
+Some rejections are a two-line fix and a polite reply, and you don't need to hire anyone. Read the message, find the guideline, fix it. If the rejection keeps coming back, or the developer who built the app is gone, that's when an outside pair of eyes saves you weeks.
+
+And if you're still choosing who builds your next app, ask them what got one of *their* apps rejected. Everyone who's shipped has a story. (More questions like that in [how to hire a Flutter developer](/blog/hire-flutter-developer).)
+
+*App stuck in review? A [certified FlutterFlow expert](/flutterflow-expert) can read the rejection, fix the app, and resubmit it. Written audit and fixed price within 1 to 2 days.*
