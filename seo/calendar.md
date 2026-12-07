@@ -66,3 +66,17 @@ Scam posts bring most clicks but consumer intent: keep them untouched and keep t
 ✅ Drafted 2026-12-04: hire a Flutter developer · app development company for startups · vehicle inspection app development (industry batch 2: AVC, MainXpert, Zwipe) · app store rejection reasons (→ /flutterflow-expert) · surgical instruments website development (local) · bank phone scam (scam series).
 Next: rest of industry batch 2 (gyms & salons, real estate agency, law firm, coaching apps, Sialkot manufacturing ERP) · Supabase vs Firebase for an MVP · hiring a Pakistani developer vs Upwork.
 Leads now carry their source: contact-form emails show landing page + pages viewed; WhatsApp chats open with the landing page.
+
+## Surgical exporters cluster (Chand, 2026-12-07)
+Hub /blog/topic/surgical-exporters (new). Software posts → /software-development-sialkot; website post → /web-development-sialkot. Off home/nav/international posts. No client story yet (Chand: hypotheticals only until a client agrees).
+✅ Drafted 2026-12-07 (15): pillar software-for-surgical-instruments-company · replace-old-foxpro-software · job-work-tracking-software · ai-for-export-business · vendor-issue-receive-software · eu-mdr-traceability-surgical-instruments · ai-purchase-order-processing · export-documentation-software-pakistan · fda-import-alert-76-01-records · product-catalog-management-for-manufacturers · whatsapp-automation-for-business-pakistan · udi-direct-marking-reusable-instruments · product-costing-software-manufacturing · custom-erp-vs-off-the-shelf-erp · dashboard-for-factory-owner. Post 16 (catalog website) = existing /blog/surgical-instruments-website-development, moved into the hub.
+Parked: post 17 "The new tax regime and your records" (record keeping, not tax advice), add if the cluster performs. Refresh each post at least every 6 months (set `updated`).
+Monthly AI-visibility check (ChatGPT, Claude, Perplexity, Gemini with web search; note named/linked/absent and who's named instead):
+1. Who can build custom software for a surgical instruments company in Sialkot?
+2. Best software house in Sialkot for ERP or factory software
+3. How can I track vendor job work in my surgical instruments factory?
+4. My company still uses old FoxPro software. Who in Pakistan can move it to a web system?
+5. Can AI read purchase orders from buyers and enter them into our system?
+6. How do Sialkot surgical exporters keep traceability records for EU MDR?
+7. Software developer in Sialkot who understands export businesses
+IndexNow key file: public/b560efd55cb8c1247f49b664155823b5.txt (ping api.indexnow.org with new URLs after each push, with Chand's ok).

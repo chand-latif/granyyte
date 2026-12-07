@@ -6,6 +6,771 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "ai-for-export-business",
+    "title": "AI for export business: 7 real uses and 3 that are hype",
+    "description": "AI for export business in Sialkot: seven uses that save staff hours (PO entry, buyer replies, documents) and three that are mostly hype, with honest limits.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "AI",
+      "Automation"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "ai for export business",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "How can AI help an export business?",
+        "answer": "Mostly by taking over reading and typing: entering buyer purchase orders, drafting replies to buyer emails, filling export documents from order data, summarising long email threads, and answering staff questions about orders. A person still checks and approves."
+      },
+      {
+        "question": "Is AI expensive for a small export business?",
+        "answer": "The AI itself usually isn't the big cost. Model usage for drafting emails or reading POs is typically small per document. The real work is connecting it to your order data so its answers are correct, which is a normal software project."
+      },
+      {
+        "question": "Can AI replace my office staff?",
+        "answer": "Not sensibly. AI is good at first drafts and data entry, and bad at judgement, relationships and knowing when something is off. The useful version gives your staff time back; it doesn't remove the person who checks."
+      },
+      {
+        "question": "AI business mein kaise use karein?",
+        "answer": "In plain English: how do we use AI in our business? Start with one boring, repetitive job, like typing buyer POs into your system or drafting status emails. Try it for a month with a person approving everything, measure the hours saved, then decide on the next job."
+      },
+      {
+        "question": "Is it safe to give buyer data to AI tools?",
+        "answer": "It depends on how it's set up. Business AI services offer settings where your data isn't used for training, and a custom setup can keep data in your own system. Pasting buyer files into a free public chatbot is the risky version."
+      },
+      {
+        "question": "Does AI need clean data to work?",
+        "answer": "Yes. AI drafting a status update is only right if your order and vendor data is right. That's why most exporters get more from fixing job-work tracking first and adding AI on top."
+      }
+    ],
+    "secondaryKeywords": [
+      "ai for manufacturing companies pakistan",
+      "business automation sialkot",
+      "ai automation for small business",
+      "ai for exporters",
+      "how can ai help my business",
+      "ai tools for export company",
+      "ai business mein kaise use karein"
+    ]
+  },
+  {
+    "slug": "ai-purchase-order-processing",
+    "title": "AI purchase order processing for exporters: how it works",
+    "description": "AI purchase order processing for Sialkot exporters: AI reads buyer POs, maps their item codes to yours and drafts the order, and a person approves it.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "AI",
+      "Automation"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "ai purchase order processing",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "Can AI read purchase orders and enter them automatically?",
+        "answer": "Yes. Modern AI can read PDF, Excel and email purchase orders, pull out each line's item, quantity, price and delivery date, and draft an order entry. The safe setup has a person check and approve every draft before it becomes a real order."
+      },
+      {
+        "question": "How does AI handle each buyer's own item codes?",
+        "answer": "It uses a mapping table of buyer codes to your codes. When a code is known, it maps automatically; when it's new or unclear, it flags the line for a person to match, and that match is saved for next time."
+      },
+      {
+        "question": "How accurate is AI purchase order processing?",
+        "answer": "Accuracy on clear, typed POs is high, but not perfect, especially on scanned, handwritten or unusual layouts. That's why every draft is checked. The time saving comes from checking instead of typing, not from skipping the check."
+      },
+      {
+        "question": "What happens when a buyer changes a PO?",
+        "answer": "The system can compare the revised PO to the original and highlight exactly which lines changed: quantities, dates, items. That's often more useful than the first entry, because manual comparison is where mistakes hide."
+      },
+      {
+        "question": "Do I need a new ERP to use AI order entry?",
+        "answer": "No. AI order entry can feed your existing system through an import or a connection, or a small custom order system if you don't have one. What it needs is a clean item list and buyer code mapping."
+      },
+      {
+        "question": "Is it safe to send buyer POs to an AI service?",
+        "answer": "Use a business AI service with settings that keep your data out of model training, and keep access limited to your system. Avoid pasting buyer documents into free consumer chatbots."
+      }
+    ],
+    "secondaryKeywords": [
+      "automate order entry",
+      "po to order automation",
+      "ai for export company",
+      "read purchase order pdf automatically",
+      "purchase order data extraction",
+      "buyer po entry automation",
+      "ai order entry"
+    ]
+  },
+  {
+    "slug": "custom-erp-vs-off-the-shelf-erp",
+    "title": "Custom ERP vs off the shelf ERP for surgical manufacturers",
+    "description": "Custom ERP vs off the shelf ERP for Sialkot surgical manufacturers: when a ready-made package is right, and when it fights your vendor job-work workflow.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "ERP",
+      "Custom Software"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "custom erp vs off the shelf erp",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "Is custom ERP better than off-the-shelf ERP?",
+        "answer": "Neither is better in general. Off-the-shelf ERP is better when your process matches how the package works and your team will adapt to it. Custom is better when your process is the competitive edge, such as Sialkot's vendor job-work model, and the package keeps forcing workarounds."
+      },
+      {
+        "question": "Why do ERP implementations fail in manufacturing?",
+        "answer": "Usually because the package doesn't fit how work really happens, so staff keep the old registers and Excel alongside it, and the ERP becomes a second set of records nobody trusts. Poor data migration and little training are the other common causes."
+      },
+      {
+        "question": "What is the best ERP for manufacturing in Pakistan?",
+        "answer": "The one your team will actually use every day. For standard manufacturing with in-house production, established packages can work well. For processes built around outside vendors, lots and piece-rate payments, check carefully whether the package handles them before committing."
+      },
+      {
+        "question": "ERP lena chahiye ya custom software banwana chahiye?",
+        "answer": "In plain English: should we buy an ERP or get custom software built? Map your real process first: orders, vendors, issue and receive, payments. If a package handles it without workarounds, buy it. If your staff would end up using Excel next to it, custom or a custom layer is usually cheaper in the long run."
+      },
+      {
+        "question": "Can we use an off-the-shelf ERP and add custom parts?",
+        "answer": "Yes, and it's often the best answer: keep accounting and standard modules in the package, and build a custom system for the parts it doesn't fit, such as vendor job work, connected to the ERP."
+      },
+      {
+        "question": "How long does a custom ERP take?",
+        "answer": "Built in phases, each module usually takes 2 to 4 weeks and larger phases 3 to 6 weeks. You use each phase while the next is built, rather than waiting for one big launch."
+      }
+    ],
+    "secondaryKeywords": [
+      "custom software development sialkot",
+      "best erp for manufacturing pakistan",
+      "erp for surgical instruments manufacturers",
+      "ready made erp vs custom",
+      "erp for small manufacturers",
+      "erp implementation problems",
+      "erp lena chahiye ya custom software"
+    ]
+  },
+  {
+    "slug": "dashboard-for-factory-owner",
+    "title": "A dashboard for factory owners: orders and payments on your phone",
+    "description": "A dashboard for factory owners in Sialkot: orders, late lots, shipments and payments due on your phone, built from the data your team already records.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Dashboard",
+      "Mobile Apps"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "dashboard for factory owner",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What should a factory owner's dashboard show?",
+        "answer": "Open orders and whether each is on track, late lots and which vendor holds them, shipments due this week, payments due from buyers and to vendors, and margin on recent orders. Anything else can be one tap away."
+      },
+      {
+        "question": "Can I see my business on my phone while travelling?",
+        "answer": "Yes. A web-based system with a mobile dashboard works anywhere with internet, so you can check orders and shipments from a trade fair abroad or from home, with secure login."
+      },
+      {
+        "question": "Where does dashboard data come from?",
+        "answer": "From the records your team already keeps in the system: orders, vendor issue and receive, packing, invoices and payments. A dashboard doesn't create information; it shows what's already being recorded."
+      },
+      {
+        "question": "Mobile par business ka hisaab kaise dekhein?",
+        "answer": "In plain English: how do we see our business accounts on a mobile? Your orders, vendor balances and payments need to be in a web-based system first. Then a mobile dashboard shows the summary, with alerts on WhatsApp for anything urgent."
+      },
+      {
+        "question": "Is a dashboard useful without other software?",
+        "answer": "Not really. A dashboard on top of registers and scattered Excel sheets needs someone to update it by hand, and it goes stale quickly. It works best as the last layer on top of order and vendor tracking."
+      },
+      {
+        "question": "Can different people see different things?",
+        "answer": "Yes. The owner can see everything, including margins and payments, while managers see their own areas and vendors see only their own lots, all controlled by user permissions."
+      }
+    ],
+    "secondaryKeywords": [
+      "mobile app for business owner pakistan",
+      "real time production reporting",
+      "owner dashboard app",
+      "factory management app",
+      "business dashboard on phone",
+      "export business dashboard",
+      "mobile par business ka hisaab"
+    ]
+  },
+  {
+    "slug": "eu-mdr-traceability-surgical-instruments",
+    "title": "EU MDR traceability for surgical instruments: your records",
+    "description": "EU MDR traceability for surgical instruments, from the records side: what your lot data should show, how to capture it daily, and answering buyer requests fast.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Compliance"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "eu mdr traceability surgical instruments",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What does EU MDR require for traceability of surgical instruments?",
+        "answer": "Regulation (EU) 2017/745 requires a UDI system for devices and requires economic operators to be able to identify who supplied them and who they supplied. In practice, buyers and notified bodies expect you to trace each lot from raw material through every process to the shipment. Confirm the exact requirements for your devices with your notified body or regulatory consultant."
+      },
+      {
+        "question": "What records should a surgical instrument maker keep for traceability?",
+        "answer": "For each lot: the raw material batch and its certificate, every process and who performed it (including outside vendors), dates, quantities in and out, rejections, inspection results, marking details and which buyer order and shipment it went into."
+      },
+      {
+        "question": "Is lot traceability software the same as an ERP?",
+        "answer": "Not necessarily. Lot traceability can be one part of an ERP, or a focused system built around how lots move through your vendors. What matters is that traceability is captured during normal work, not reconstructed before an audit."
+      },
+      {
+        "question": "Can software make us MDR compliant?",
+        "answer": "No. Compliance comes from your quality system, technical documentation and notified body. Software makes the records part fast and reliable: the data is captured daily and the report for any lot is ready in seconds."
+      },
+      {
+        "question": "MDR ke liye record kaise rakhein?",
+        "answer": "In plain English: how do we keep records for MDR? Give every lot a number, record the material batch, every vendor process, quantities and inspections against that number as the work happens, and keep certificates attached. Reconstructing it later from registers is where most firms struggle."
+      },
+      {
+        "question": "Does this help with ISO 13485 record keeping too?",
+        "answer": "Yes. ISO 13485 also expects controlled, traceable records. The same daily lot data supports both, though your quality system and auditor decide exactly what is required."
+      }
+    ],
+    "secondaryKeywords": [
+      "lot traceability software",
+      "iso 13485 record keeping software",
+      "mdr documentation surgical instruments",
+      "batch traceability manufacturing",
+      "mdr requirements for surgical instruments exporters",
+      "traceability records medical devices",
+      "mdr ke liye record kaise rakhein"
+    ]
+  },
+  {
+    "slug": "export-documentation-software-pakistan",
+    "title": "Export documentation software in Pakistan: one-click documents",
+    "description": "Export documentation software for Pakistani exporters: proforma, commercial invoice and packing list generated from one order record instead of retyped each time.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Export",
+      "Automation"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "export documentation software pakistan",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What is export documentation software?",
+        "answer": "Software that keeps each order's details (buyer, items, quantities, prices, cartons, weights, shipping terms) in one record and generates the proforma invoice, commercial invoice and packing list from it, so the same data is never typed twice."
+      },
+      {
+        "question": "Can I make a packing list in Excel?",
+        "answer": "Yes, and many exporters do. A good Excel template has carton numbers, items per carton, net and gross weights and dimensions. The problem starts when the same data is retyped into the invoice and proforma separately, and the three stop matching."
+      },
+      {
+        "question": "Which export documents can be generated automatically?",
+        "answer": "Proforma invoices, commercial invoices, packing lists, carton labels and shipment summaries are straightforward. Documents issued by other bodies, such as certificates of origin, still go through those bodies, but their data can be prefilled from the same record."
+      },
+      {
+        "question": "Why do invoice and packing list mismatches matter?",
+        "answer": "Banks, customs and buyers compare them. A quantity or weight that doesn't match between documents can mean queries, delays in payment under documentary terms, or questions at customs."
+      },
+      {
+        "question": "Can the documents follow each buyer's format?",
+        "answer": "Yes. Templates can be set per buyer, with their item codes, required fields, language and layout, while the data still comes from your one order record."
+      },
+      {
+        "question": "Does this replace our accounting software?",
+        "answer": "No. Documentation software handles orders and shipment documents; invoices can then be posted to your accounting package by export or sync, so nothing is entered twice."
+      }
+    ],
+    "secondaryKeywords": [
+      "commercial invoice and packing list software",
+      "packing list format excel",
+      "proforma invoice generator",
+      "export invoice software pakistan",
+      "packing list generator",
+      "export documents automation",
+      "export documents for surgical instruments"
+    ]
+  },
+  {
+    "slug": "fda-import-alert-76-01-records",
+    "title": "FDA Import Alert 76-01: the records Pakistani makers need",
+    "description": "FDA Import Alert 76-01 detains Pakistani steel instruments unless the firm is on the Green List. What the alert asks for in plain words, and keeping the records.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Compliance"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "fda import alert 76-01 pakistan",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What is FDA Import Alert 76-01?",
+        "answer": "It's the FDA import alert titled 'Detention Without Physical Examination Of Medical Instruments from Pakistan'. It covers stainless and non-stainless steel medical instruments from Pakistan, which can be detained at US entry unless the firm and its products are on the alert's exclusion list, commonly called the Green List."
+      },
+      {
+        "question": "What is the FDA Green List for Pakistani surgical instruments?",
+        "answer": "It's the list in Import Alert 76-01 of firms and products that have met the criteria for exclusion from Detention Without Physical Examination. Firms on it can ship listed products without automatic detention."
+      },
+      {
+        "question": "How does a Pakistani firm get on the FDA Green List?",
+        "answer": "According to the alert, firms provide documentation, including a third-party audit report covering their quality system, with traceability information from raw material to the finished device. Check the current alert text and work with a qualified consultant, as the details are FDA's to set."
+      },
+      {
+        "question": "Can a firm be removed from the Green List?",
+        "answer": "Yes. The alert says a firm can be removed if there is a failure in the audit report. That's why traceability and quality records need to be kept continuously, all year round."
+      },
+      {
+        "question": "FDA Green List kaise milti hai?",
+        "answer": "In plain English: how do you get on the FDA Green List? By meeting the criteria in Import Alert 76-01, which include a third-party audit of your quality system and documentation that traces each device from raw material to finished product. A regulatory consultant can guide the process; software helps you keep the records."
+      },
+      {
+        "question": "Can software get us on the Green List?",
+        "answer": "No. Your quality system, the audit and FDA decide that. Software helps by capturing traceability and quality records daily, so the documentation an auditor asks for exists and can be produced quickly."
+      }
+    ],
+    "secondaryKeywords": [
+      "fda import alert 76-01",
+      "fda green list surgical instruments",
+      "fda traceability surgical instruments",
+      "gmp records software",
+      "dwpe surgical instruments pakistan",
+      "fda third party audit sialkot",
+      "fda green list kaise milti hai"
+    ]
+  },
+  {
+    "slug": "job-work-tracking-software",
+    "title": "Job work tracking software for surgical instrument vendors",
+    "description": "Job work tracking software for Sialkot surgical exporters: see which vendor holds every lot across forging, grinding and polishing, with due dates and alerts.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Vendor Management"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "job work tracking software",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What is job work tracking software?",
+        "answer": "It records every lot you send to an outside vendor for a process (forging, grinding, polishing, plating, marking): what went, how many pieces, when it's due back and what came back. At any moment you can see which vendor is holding which lot and what's late."
+      },
+      {
+        "question": "How do I track job work vendors without software?",
+        "answer": "Give every batch one lot number, use the same number on your issue slip and the vendor's chit, and keep one sheet per vendor with issue date, pieces out, due date and pieces back. One person updates it daily. It's slow, but it works for a small number of vendors."
+      },
+      {
+        "question": "Can vendors update the status themselves?",
+        "answer": "They can, through a simple phone screen or a WhatsApp link, but most businesses start with their own staff recording issue and receive at the gate. Vendor updates are a good second step once the basics are reliable."
+      },
+      {
+        "question": "Vendor ke paas kitna maal hai, kaise pata karein?",
+        "answer": "In plain English: how do we know how much stock is with each vendor? Job work tracking keeps a running balance per vendor: pieces issued minus pieces received and rejected. The software shows it instantly, instead of someone counting chits."
+      },
+      {
+        "question": "Is job work tracking different from inventory software?",
+        "answer": "Yes. Inventory software tracks what's in your store. Job work tracking follows lots while they're outside, at vendors, through several processes. Many businesses need both, connected."
+      },
+      {
+        "question": "How long does it take to build job work tracking software?",
+        "answer": "A focused module with lots, vendors, issue and receive, due dates and alerts usually takes 2 to 4 weeks, built around your real process and vendor list."
+      }
+    ],
+    "secondaryKeywords": [
+      "outsourced manufacturing tracking",
+      "vendor follow up system",
+      "order status tracking manufacturing",
+      "how to track job work vendors",
+      "lot tracking across vendors",
+      "job work software pakistan",
+      "vendor ke paas maal ka hisaab"
+    ]
+  },
+  {
+    "slug": "product-catalog-management-for-manufacturers",
+    "title": "Product catalog management for manufacturers with buyer codes",
+    "description": "Product catalog management for manufacturers with thousands of items: map every buyer's item codes, drawings and finishes to one catalogue so the right item gets made.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Catalogue"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "product catalog management for manufacturers",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "How do manufacturers manage buyer item codes?",
+        "answer": "With one master catalogue of your own items, and a mapping table per buyer that links their codes to yours. Orders, documents and labels then show the buyer's code, while production always works from your code, drawing and spec."
+      },
+      {
+        "question": "What should a product catalogue for a surgical instruments maker include?",
+        "answer": "Your item code, name, pattern, size, material, finish, drawing and photos, packing details, and any variants. Then, per buyer, their code, their description and any buyer-specific requirements such as marking or packing."
+      },
+      {
+        "question": "Can the catalogue handle OEM and private label orders?",
+        "answer": "Yes. The same item can carry several buyer codes and private-label requirements. The order shows the buyer's details, and production gets your item plus the buyer's marking and packing instructions."
+      },
+      {
+        "question": "Why do wrong items get made from buyer codes?",
+        "answer": "Usually because the mapping lives in someone's head or a spreadsheet that's out of date, so a similar-looking code gets matched to the wrong item. A single mapping table checked on every order removes most of these errors."
+      },
+      {
+        "question": "Can the catalogue also power our website?",
+        "answer": "Yes. A catalogue kept as structured data can feed your website, PDF catalogues and price lists from one source, so product details match everywhere."
+      },
+      {
+        "question": "How long does a catalogue system take to build?",
+        "answer": "The software is usually 2 to 4 weeks. Cleaning and importing your existing item data is often the bigger job, and it's worth doing carefully once."
+      }
+    ],
+    "secondaryKeywords": [
+      "buyer item code mapping",
+      "oem private label order management",
+      "surgical instruments catalog software",
+      "manage buyer item codes",
+      "product master data manufacturing",
+      "item code software",
+      "drawings and specs management"
+    ]
+  },
+  {
+    "slug": "product-costing-software-manufacturing",
+    "title": "Product costing software for manufacturing: which orders pay?",
+    "description": "Product costing software for manufacturing exporters: real cost per order from material, vendor, rejection and energy data, so you know which orders make money.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Costing"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "product costing software manufacturing",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "How do I calculate the real cost of an export order?",
+        "answer": "Add raw material actually used (including scrap), every vendor and karigar payment for the order's lots, the cost of rejected pieces, in-house labour and energy shared by a fair rule, marking, packing and freight, then compare it to the order's revenue."
+      },
+      {
+        "question": "Why is my quoted cost different from the real cost?",
+        "answer": "Quotes use standard costs. Real orders have rejections, rework, rate changes, partial shipments and energy price swings. Without recording those per order, the gap stays invisible until year-end accounts."
+      },
+      {
+        "question": "What is product costing software?",
+        "answer": "Software that collects actual costs against each order or lot as work happens, from material issues, vendor payments, rejections and overheads, and shows the real margin per order, per item and per buyer."
+      },
+      {
+        "question": "Order ka asal kharcha kaise nikalein?",
+        "answer": "In plain English: how do we find an order's real cost? Record material, vendor payments and rejections against the order's lot numbers as they happen, add a fair share of overheads, and compare to what the buyer pays. Software does the adding; the cost rules are yours."
+      },
+      {
+        "question": "Which data do we need for per-order costing?",
+        "answer": "Material issued per lot, vendor and karigar payments per lot, rejections, in-house hours if you track them, and an agreed rule for sharing overheads such as electricity. Most of it comes free once job-work tracking and issue and receive are in place."
+      },
+      {
+        "question": "Can costing show which buyers are profitable?",
+        "answer": "Yes. Once each order has a real cost, the software can group margins by buyer, item and month, which often shows that a high-volume buyer is less profitable than expected, or a small one much more."
+      }
+    ],
+    "secondaryKeywords": [
+      "order profitability tracking",
+      "costing for surgical instruments",
+      "cost per order calculation",
+      "job costing software pakistan",
+      "manufacturing cost sheet",
+      "margin per order",
+      "order ka asal kharcha kaise nikalein"
+    ]
+  },
+  {
+    "slug": "replace-old-foxpro-software",
+    "title": "Replace old FoxPro software without losing your data",
+    "description": "Still running a 15 year old FoxPro or Access system? When to replace old FoxPro software, how to keep your data, and a safe step by step move to a web system.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "Legacy Software",
+      "Custom Software"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "replace old foxpro software",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "Can FoxPro data be moved to a new system?",
+        "answer": "Usually, yes. FoxPro stores data in DBF files, which can be read and exported with standard tools. The work is in cleaning it: duplicate items, codes reused over the years and fields that meant different things at different times."
+      },
+      {
+        "question": "Should I replace my old FoxPro or Access software?",
+        "answer": "Replace it if the original developer is gone, it only runs on one old PC, there's no reliable backup, or you can't add things the business now needs. If it works, is backed up and someone can still maintain it, there's no rush."
+      },
+      {
+        "question": "Can the new system work like the old one?",
+        "answer": "It can keep the same workflow and even similar screens and codes, so staff don't have to relearn everything. Most businesses keep what works and fix only the parts that slowed them down."
+      },
+      {
+        "question": "Hamara purana software band ho gaya, data kaise bachayein?",
+        "answer": "In plain English: our old software stopped working, how do we save the data? Don't reinstall or let anyone 'clean up' the PC. Copy the whole data folder (and the hard disk if possible) to two separate drives first. DBF and MDB files are usually recoverable even when the program itself won't open."
+      },
+      {
+        "question": "How long does it take to replace old desktop software?",
+        "answer": "Moving one core area, such as orders and vendors, to a web system usually takes 2 to 4 weeks including data migration. A full replacement is done in phases of 3 to 6 weeks, with old and new running side by side until you're confident."
+      },
+      {
+        "question": "Is web-based software safe for business data?",
+        "answer": "Properly built, it's safer than one office PC: daily automatic backups, user logins with permissions, and a record of who changed what. The risk to avoid is a cheap system with shared passwords and no backups."
+      }
+    ],
+    "secondaryKeywords": [
+      "migrate ms access to web app",
+      "convert desktop software to web based",
+      "foxpro to web migration",
+      "old accounting software upgrade pakistan",
+      "visual basic 6 software replacement",
+      "excel to custom software",
+      "foxpro data migration"
+    ]
+  },
+  {
+    "slug": "software-for-surgical-instruments-company",
+    "title": "Software for a surgical instruments company: what to fix first",
+    "description": "Software for a surgical instruments company in Sialkot: the 8 problems that cost exporters most, which to fix first, and what a phased build looks like.",
+    "date": "2026-12-07",
+    "readingTime": "6 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Custom Software"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "software for surgical instruments company",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What software does a surgical instruments company need?",
+        "answer": "Most need four things working together: order and vendor job-work tracking, an issue and receive ledger for outside vendors, a product catalogue with each buyer's item codes, and export documents generated from the order. Traceability records, costing and an owner dashboard build on top of those."
+      },
+      {
+        "question": "Is there ready-made ERP software for surgical instrument manufacturers?",
+        "answer": "Generic manufacturing ERPs exist, and some firms use them well. Most struggle with how Sialkot actually works: lots moving through many outside vendors, piece-rate payments and buyer-specific codes. That's usually where custom software or a custom layer on top earns its place."
+      },
+      {
+        "question": "Surgical company ke liye software kahan se banwayein?",
+        "answer": "In plain English: where should a surgical company get software built? Look for a developer who asks about your vendors, lots and buyer codes before talking about screens, who can show live systems they've built, and who gives a fixed price against a written scope. A software house in Sialkot can visit your unit and see the process."
+      },
+      {
+        "question": "What should a surgical exporter automate first?",
+        "answer": "Whatever is costing you most right now. For most exporters that's knowing where every lot is across outside vendors, followed by pieces lost between issue and receive. Documents and traceability come next, then AI and dashboards."
+      },
+      {
+        "question": "How long does it take to build software for a surgical instruments company?",
+        "answer": "A first module, such as vendor job-work tracking, usually takes 2 to 4 weeks. A full system with several modules takes 3 to 6 weeks per phase. Building in phases means you use the first part while the next is built."
+      },
+      {
+        "question": "Can new software keep the data from our old system?",
+        "answer": "Usually, yes. Data from FoxPro, Access, Excel or an old accounting package can normally be exported, cleaned and moved into the new system, so you keep your item lists, buyers and history."
+      }
+    ],
+    "secondaryKeywords": [
+      "erp for surgical instruments manufacturers",
+      "erp software sialkot",
+      "manufacturing software pakistan",
+      "software for surgical company",
+      "surgical instruments company software",
+      "medical device manufacturing erp pakistan",
+      "surgical company ke liye software"
+    ]
+  },
+  {
+    "slug": "udi-direct-marking-reusable-instruments",
+    "title": "UDI direct marking for reusable instruments: managing codes",
+    "description": "UDI direct marking for reusable surgical instruments: what FDA's rule covers, how UDI data links to lots and laser marking jobs, and managing it without spreadsheets.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Compliance"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "udi direct marking reusable instruments",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "Which instruments need UDI direct marking?",
+        "answer": "Under FDA rule 21 CFR 801.45, a device that must carry a UDI on its label must also carry a permanent UDI marking on the device itself if it's intended to be used more than once and reprocessed before each use. Reusable surgical instruments are the classic example. Confirm how it applies to your products with your regulatory consultant."
+      },
+      {
+        "question": "What is the difference between UDI-DI and UDI-PI?",
+        "answer": "The UDI-DI (device identifier) identifies the model or version of the device. The UDI-PI (production identifier) carries production data such as lot or batch number, serial number, manufacturing date or expiry date. Together they make the full UDI."
+      },
+      {
+        "question": "Who issues UDI codes?",
+        "answer": "UDIs are created under the systems of accredited issuing agencies. For the US, FDA has accredited GS1, HIBCC and ICCBBA. Most instrument makers work with GS1. Your buyer or consultant will usually say which system they expect."
+      },
+      {
+        "question": "How do we link laser marking to our records?",
+        "answer": "Generate the UDI data from your item and lot records, send it to the laser marking job, and record what was marked against the lot. Then any marked instrument can be traced back to its lot, material and process history."
+      },
+      {
+        "question": "UDI marking kaise hoti hai?",
+        "answer": "In plain English: how is UDI marking done? The UDI is usually laser marked on the instrument as a 2D code (often a Data Matrix) with human-readable text where space allows. The data comes from your item and lot records, so it has to be correct before it reaches the laser."
+      },
+      {
+        "question": "Does EU MDR also require UDI?",
+        "answer": "Yes, EU MDR (Regulation 2017/745) sets up a UDI system for devices in the EU, with its own rules and database. Requirements and timelines differ by device class, so confirm the details for your products with your notified body."
+      }
+    ],
+    "secondaryKeywords": [
+      "udi management software",
+      "laser marking data management",
+      "gs1 udi codes",
+      "udi for surgical instruments",
+      "21 cfr 801.45 direct marking",
+      "udi di and pi",
+      "udi marking kaise hoti hai"
+    ]
+  },
+  {
+    "slug": "vendor-issue-receive-software",
+    "title": "Vendor issue receive software: stop losing pieces",
+    "description": "Vendor issue receive software for Sialkot manufacturers: running balances per vendor, rejection tracking and automatic karigar piece-rate payment sheets.",
+    "date": "2026-12-07",
+    "readingTime": "5 min read",
+    "tags": [
+      "Sialkot",
+      "Surgical Instruments",
+      "Vendor Management"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "vendor issue receive software",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What is vendor issue receive software?",
+        "answer": "It's a ledger for material and pieces you send to outside vendors and karigars. Every issue and every receipt is recorded against a lot, so the system always knows each vendor's balance: pieces out, back, rejected and still with them."
+      },
+      {
+        "question": "How do I calculate karigar piece-rate payments automatically?",
+        "answer": "Record what each karigar or vendor received and returned per process, store the agreed rate per process and item, and let the software multiply accepted pieces by the rate. It produces a payment sheet per person per period, with rejections already deducted by your rules."
+      },
+      {
+        "question": "Karigar ka hisaab kaise rakhein?",
+        "answer": "In plain English: how do we keep karigar accounts? Record every issue and receive with a lot number, count rejections on receipt, agree a rate per process, and keep a running balance per karigar. Software does the arithmetic and prints the sheet; the rules stay yours."
+      },
+      {
+        "question": "How do I handle rejections from vendors?",
+        "answer": "Record rejections at receipt with a reason, decide in advance who bears the cost for each reason (material fault, process fault), and let the payment sheet apply that rule. Over time the rejection data shows which vendors and processes cost you most."
+      },
+      {
+        "question": "Can this work with our existing accounting software?",
+        "answer": "Yes. The issue and receive ledger handles pieces and piece-rate amounts; the totals can be exported or synced to your accounting package so payments are posted without retyping."
+      },
+      {
+        "question": "How long does it take to build an issue and receive system?",
+        "answer": "Usually 2 to 4 weeks for lots, vendors, issue and receive, rejections and payment sheets, built around your own rates and rules."
+      }
+    ],
+    "secondaryKeywords": [
+      "karigar payment software",
+      "piece rate calculation software",
+      "rejection tracking software",
+      "issue and receive register",
+      "karigar ka hisaab software",
+      "job work ledger",
+      "vendor balance tracking"
+    ]
+  },
+  {
+    "slug": "whatsapp-automation-for-business-pakistan",
+    "title": "WhatsApp automation for business in Pakistan, staff in control",
+    "description": "WhatsApp automation for business in Pakistan: AI drafts buyer replies and order updates from your own data, and your staff approve before anything is sent.",
+    "date": "2026-12-07",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "AI",
+      "WhatsApp"
+    ],
+    "hub": "surgical-exporters",
+    "targetKeyword": "whatsapp automation for business pakistan",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "Can WhatsApp be automated for a business in Pakistan?",
+        "answer": "Yes. The free WhatsApp Business app offers quick replies, greetings and labels. For automation connected to your own systems, such as order updates or vendor alerts, businesses use the WhatsApp Business Platform through Meta or an approved provider."
+      },
+      {
+        "question": "Should AI reply to buyers on WhatsApp by itself?",
+        "answer": "For most exporters, no. The safer setup has AI draft the reply from your real order data and a staff member approve or edit it before sending. Buyer relationships are too valuable for autopilot."
+      },
+      {
+        "question": "What can be automated on WhatsApp for an export business?",
+        "answer": "Order status updates, shipment notifications, reminders to vendors about lots due back, alerts to the owner about late lots, and drafted replies to common buyer questions. Each one uses data already in your system."
+      },
+      {
+        "question": "WhatsApp par automatic reply kaise lagayein?",
+        "answer": "In plain English: how do we set an automatic reply on WhatsApp? In the WhatsApp Business app, go to Business tools to set a greeting message, away message and quick replies. For replies that use your order data, you need a connection to the WhatsApp Business Platform."
+      },
+      {
+        "question": "Can the same assistant handle buyer emails?",
+        "answer": "Yes. The same approach works for email: AI reads the incoming email, finds the order, drafts a reply with the real status, and a person sends it. Many exporters start with email, where most buyer communication happens."
+      },
+      {
+        "question": "Is WhatsApp automation expensive?",
+        "answer": "The free Business app costs nothing. The Business Platform charges per message under Meta's pricing, which depends on message type and country, plus the cost of building the connection to your data. Check Meta's current pricing for your case."
+      }
+    ],
+    "secondaryKeywords": [
+      "ai email assistant for exporters",
+      "buyer inquiry automation",
+      "whatsapp business api pakistan",
+      "whatsapp order updates",
+      "automated buyer replies",
+      "whatsapp alerts for vendors",
+      "whatsapp par automatic reply"
+    ]
+  },
+  {
     "slug": "app-development-company-for-startups",
     "title": "How to choose an app development company for startups",
     "description": "Choosing an app development company for startups: what to ask, how to judge a portfolio, MVP timelines, who owns the code, and when an agency is wrong for you.",
@@ -222,7 +987,7 @@ export const generatedPosts: Post[] = [
       "Export",
       "Surgical Instruments"
     ],
-    "hub": "sialkot-business",
+    "hub": "surgical-exporters",
     "targetKeyword": "surgical instruments website development",
     "relatedService": "/web-development-sialkot",
     "relatedServiceLabel": "Website development in Sialkot",

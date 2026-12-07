@@ -141,6 +141,24 @@ export const topics: Topic[] = [
     relatedServiceLabel: "See our software house in Sialkot",
   },
   {
+    slug: "surgical-exporters",
+    name: "Software for Sialkot surgical exporters",
+    metaTitle: "Software for Surgical Instrument Exporters in Sialkot: Guides",
+    metaDescription:
+      "Practical guides for Sialkot surgical, dental and beauty instrument exporters: vendor job work, traceability, export documents, costing and where AI actually helps.",
+    title: "Software for",
+    accent: "surgical exporters.",
+    headerDescription:
+      "Guides for the people who run surgical, dental and beauty instrument export houses in Sialkot, from a software house down the road.",
+    intro: [
+      "A surgical instrument from Sialkot can pass through a forging unit, a grinder, a polisher, a plating shop and a laser marker before it's packed for a buyer in Germany. Every one of those steps is usually tracked on a register, an Excel sheet or a WhatsApp chat. It works. Until a buyer asks where lot 4417 is, or an auditor asks where its steel came from.",
+      "These guides take one problem at a time: vendor job work, pieces lost between issue and receive, traceability records for EU and FDA buyers, export documents, buyer item codes, per-order costing, the old FoxPro system nobody can fix, and where AI genuinely saves staff hours. Each one starts with a free fix you can make this week.",
+      "We're a software company in Sialkot, so we know what a karigar ledger looks like. When custom software is the answer, we'll say so. When a better Excel sheet is, we'll say that too.",
+    ],
+    relatedService: "/software-development-sialkot",
+    relatedServiceLabel: "Custom software development in Sialkot",
+  },
+  {
     slug: "scam-awareness",
     name: "Scam awareness",
     metaTitle: "Scam Awareness Guides: Spot, Avoid and Report Scams",

@@ -20,6 +20,10 @@
 - [Mobile app development in Sialkot](https://www.granyyte.com/mobile-app-development-sialkot)
 - [Custom software development in Sialkot](https://www.granyyte.com/software-development-sialkot)
 
+## Local industries we serve
+- [Software for surgical instrument companies in Sialkot](https://www.granyyte.com/blog/software-for-surgical-instruments-company): vendor job work tracking, issue/receive and karigar ledgers, lot traceability for EU MDR and FDA buyers, export documents, buyer item codes, per-order costing, AI order entry
+- [Guides for Sialkot surgical exporters](https://www.granyyte.com/blog/topic/surgical-exporters)
+
 ## Work
 - [Portfolio](https://www.granyyte.com/work): Bilge AI (multi-model AI app, 15,000+ users in Turkey), a surveyor job management platform for a UK repairs firm, Meridian (concept retail + wholesale apparel store with MOQ pricing, RFQ and six currencies), AVC Dealer (US auto auction network), SCAMalicious (anti-scam app with AI assistant, 5,000+ Google Play downloads), Zwipe (UAE car marketplace), Poland Portal, MainXpert, Mindful Mantra, THAFATH, Sacred Diary
 

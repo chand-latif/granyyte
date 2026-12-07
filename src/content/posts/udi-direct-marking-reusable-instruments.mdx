@@ -1,0 +1,94 @@
+---
+title: "UDI direct marking for reusable instruments: managing codes"
+description: "UDI direct marking for reusable surgical instruments: what FDA's rule covers, how UDI data links to lots and laser marking jobs, and managing it without spreadsheets."
+date: 2026-12-07
+tags: ["Sialkot", "Surgical Instruments", "Compliance"]
+hub: surgical-exporters
+targetKeyword: "udi direct marking reusable instruments"
+secondaryKeywords: ["udi management software", "laser marking data management", "gs1 udi codes", "udi for surgical instruments", "21 cfr 801.45 direct marking", "udi di and pi", "udi marking kaise hoti hai"]
+relatedService: "/software-development-sialkot"
+relatedServiceLabel: "Custom software development in Sialkot"
+faqs:
+  - question: "Which instruments need UDI direct marking?"
+    answer: "Under FDA rule 21 CFR 801.45, a device that must carry a UDI on its label must also carry a permanent UDI marking on the device itself if it's intended to be used more than once and reprocessed before each use. Reusable surgical instruments are the classic example. Confirm how it applies to your products with your regulatory consultant."
+  - question: "What is the difference between UDI-DI and UDI-PI?"
+    answer: "The UDI-DI (device identifier) identifies the model or version of the device. The UDI-PI (production identifier) carries production data such as lot or batch number, serial number, manufacturing date or expiry date. Together they make the full UDI."
+  - question: "Who issues UDI codes?"
+    answer: "UDIs are created under the systems of accredited issuing agencies. For the US, FDA has accredited GS1, HIBCC and ICCBBA. Most instrument makers work with GS1. Your buyer or consultant will usually say which system they expect."
+  - question: "How do we link laser marking to our records?"
+    answer: "Generate the UDI data from your item and lot records, send it to the laser marking job, and record what was marked against the lot. Then any marked instrument can be traced back to its lot, material and process history."
+  - question: "UDI marking kaise hoti hai?"
+    answer: "In plain English: how is UDI marking done? The UDI is usually laser marked on the instrument as a 2D code (often a Data Matrix) with human-readable text where space allows. The data comes from your item and lot records, so it has to be correct before it reaches the laser."
+  - question: "Does EU MDR also require UDI?"
+    answer: "Yes, EU MDR (Regulation 2017/745) sets up a UDI system for devices in the EU, with its own rules and database. Requirements and timelines differ by device class, so confirm the details for your products with your notified body."
+---
+
+The laser marking operator has a spreadsheet called `UDI_codes_new_FINAL.xlsx`. It has 4,000 rows, three people edit it, and once a month someone copies a row down one line too many. UDI direct marking for reusable instruments is supposed to make every instrument traceable for its whole life. A spreadsheet like that makes it traceable to the wrong lot.
+
+Here's the short answer. FDA requires reusable devices that are reprocessed between uses to carry their UDI marked directly on the device. The marking itself is a laser job. The hard part is the data: generating the right UDI for each item and lot, sending it to the laser correctly, and recording what was marked against the lot. That's a records problem, and software handles it far better than a shared spreadsheet.
+
+*A note on scope: this post covers the data and records side. It isn't regulatory advice. Confirm what applies to your products with your regulatory consultant or notified body.*
+
+## What does the FDA rule on UDI direct marking say?
+
+FDA's [UDI direct marking guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/unique-device-identification-direct-marking-devices) explains the rule in 21 CFR 801.45. In plain words: if a device must carry a UDI on its label, and it's intended to be used more than once and reprocessed before each use, it must also carry a permanent UDI marking on the device itself.
+
+Reusable surgical instruments are exactly that kind of device. Labels get thrown away. The instrument goes through sterilisation hundreds of times. The mark on the steel is what lets a hospital trace it.
+
+In the EU, [MDR](https://eur-lex.europa.eu/eli/reg/2017/745/oj) has its own UDI system, with its own rules and database.
+
+## What's inside a UDI?
+
+| Part | Means | Comes from |
+|---|---|---|
+| UDI-DI | Which device (model, version) | Your item record |
+| UDI-PI | Which production (lot, serial, dates) | Your lot record |
+
+The UDI is created under an issuing agency's system. For the US, FDA has accredited GS1, HIBCC and ICCBBA, and most instrument makers use GS1. On the instrument, it's usually a small 2D Data Matrix code, plus human-readable text where there's room.
+
+Notice the "comes from" column. Both halves come from data you already keep, or should. That's the whole argument for software.
+
+## Where does UDI data go wrong?
+
+- **Manual copying** from an item list to a marking sheet to the laser.
+- **Lot numbers typed by hand** at the marking station.
+- **No record of what was actually marked,** only what was planned.
+- **Buyer-specific requirements** (private label, their codes) mixed in by memory.
+- **One person who understands it,** who is, of course, on leave during the big order.
+
+A wrong lot number on a laser mark is permanent. That's the bit that makes people nervous, and they're right to be.
+
+## How does UDI management software work?
+
+1. **Item records** hold the UDI-DI for each device and variant, linked to the [catalogue](/blog/product-catalog-management-for-manufacturers).
+2. **Lot records** hold production identifiers, linked to [job work tracking](/blog/job-work-tracking-software).
+3. **A marking job** is created for a lot: the system builds each UDI string from item plus lot data. Nobody types it.
+4. **The laser** receives the data as a file or through its software, depending on the machine.
+5. **After marking,** the operator confirms the quantity marked and any rejects, and that's recorded against the lot.
+6. **The trace** then runs both ways: from a marked instrument to its lot, material and processes, or from a lot to every marked piece.
+
+That last step ties directly into [EU MDR traceability](/blog/eu-mdr-traceability-surgical-instruments) and [FDA Import Alert 76-01 records](/blog/fda-import-alert-76-01-records). One lot history serves all three.
+
+## Fix it this week, for free
+
+1. **Lock the master sheet.** One person edits UDI data. Everyone else reads.
+2. **Never type lot numbers at the laser.** Copy from the lot card or the system, then check.
+3. **Log every marking job:** lot, item, quantity marked, date, operator.
+
+## An honest opinion
+
+Don't let anyone sell you UDI software as "compliance in a box". Which identifiers you need, which agency, which dates and which database are regulatory decisions for you and your consultant. Software's job is narrower and more useful: make sure the right data reaches the laser and the record of what was marked is never lost.
+
+## What to prepare before talking to a developer
+
+- Which issuing agency and format your buyers expect.
+- Your current UDI sheet and how it's maintained.
+- Your laser marking machine's make and how it takes data.
+- How lots are numbered today.
+- A sample of what's marked on a typical instrument.
+
+For the full picture, see [software for a surgical instruments company](/blog/software-for-surgical-instruments-company).
+
+Granyyte is a software company in Sialkot, Pakistan, that builds custom software, web and mobile apps, and AI automations for export businesses, including surgical instrument manufacturers.
+
+*Managing UDI codes in a spreadsheet? [Message us](/contact) and we'll look at how your item, lot and marking data could connect. See our [custom software development in Sialkot](/software-development-sialkot).*

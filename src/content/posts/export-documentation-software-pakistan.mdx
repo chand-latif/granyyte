@@ -1,0 +1,104 @@
+---
+title: "Export documentation software in Pakistan: one-click documents"
+description: "Export documentation software for Pakistani exporters: proforma, commercial invoice and packing list generated from one order record instead of retyped each time."
+date: 2026-12-07
+tags: ["Sialkot", "Export", "Automation"]
+hub: surgical-exporters
+targetKeyword: "export documentation software pakistan"
+secondaryKeywords: ["commercial invoice and packing list software", "packing list format excel", "proforma invoice generator", "export invoice software pakistan", "packing list generator", "export documents automation", "export documents for surgical instruments"]
+relatedService: "/software-development-sialkot"
+relatedServiceLabel: "Custom software development in Sialkot"
+faqs:
+  - question: "What is export documentation software?"
+    answer: "Software that keeps each order's details (buyer, items, quantities, prices, cartons, weights, shipping terms) in one record and generates the proforma invoice, commercial invoice and packing list from it, so the same data is never typed twice."
+  - question: "Can I make a packing list in Excel?"
+    answer: "Yes, and many exporters do. A good Excel template has carton numbers, items per carton, net and gross weights and dimensions. The problem starts when the same data is retyped into the invoice and proforma separately, and the three stop matching."
+  - question: "Which export documents can be generated automatically?"
+    answer: "Proforma invoices, commercial invoices, packing lists, carton labels and shipment summaries are straightforward. Documents issued by other bodies, such as certificates of origin, still go through those bodies, but their data can be prefilled from the same record."
+  - question: "Why do invoice and packing list mismatches matter?"
+    answer: "Banks, customs and buyers compare them. A quantity or weight that doesn't match between documents can mean queries, delays in payment under documentary terms, or questions at customs."
+  - question: "Can the documents follow each buyer's format?"
+    answer: "Yes. Templates can be set per buyer, with their item codes, required fields, language and layout, while the data still comes from your one order record."
+  - question: "Does this replace our accounting software?"
+    answer: "No. Documentation software handles orders and shipment documents; invoices can then be posted to your accounting package by export or sync, so nothing is entered twice."
+---
+
+The shipment leaves Friday. On Thursday night, someone is retyping the same 80 lines for the fourth time: once for the proforma, once for the commercial invoice, once for the packing list, and once more because the buyer changed carton quantities after the packing list was done. Export documentation software for exporters in Pakistan exists because that's the same data, typed four times, by a tired person, at 11pm.
+
+Here's the short answer. Export documentation software keeps every order in one record (items, quantities, prices, cartons, weights, terms) and generates the proforma, commercial invoice and packing list from it in seconds. Change a quantity once and every document updates. The documents always match, because they come from the same place.
+
+## Why do export documents take so long?
+
+Because they're built from scratch, separately:
+
+- **The proforma** is made when the order is confirmed.
+- **The commercial invoice** is made again at shipment, often from the proforma file.
+- **The packing list** is built from what was actually packed, in a different sheet.
+- **Then something changes:** a short shipment, a split, a price correction.
+
+Every copy-paste is a chance to drift. A packing list says 48 cartons, the invoice says 47, and the bank notices before you do.
+
+## What does it cost?
+
+- **Staff hours** spent retyping every shipment.
+- **Mismatches** between documents, which mean bank queries, payment delays under letters of credit, and awkward customs questions.
+- **Wrong buyer codes or descriptions** that a buyer's receiving team rejects.
+- **Late documents,** when the person who "does the documents" is away.
+
+## Fix it this week, for free
+
+If you're on Excel, one workbook per order with three sheets that pull from one data sheet:
+
+1. **Data sheet:** every line with item code, buyer code, description, quantity, price, carton number, net and gross weight.
+2. **Proforma sheet:** formulas pointing at the data sheet.
+3. **Packing list sheet:** formulas grouping by carton.
+
+Never type on the document sheets. Only on the data sheet. That one rule fixes most mismatches, and it's a good packing list format to start from.
+
+## How does export documentation software work in Pakistan?
+
+The order record holds everything once:
+
+| Field | Comes from |
+|---|---|
+| Buyer, address, terms (FOB, CIF) | Buyer record |
+| Items, buyer codes, descriptions | Order and [catalogue](/blog/product-catalog-management-for-manufacturers) |
+| Quantities shipped | Packing, linked to lots |
+| Cartons, weights, dimensions | Packing screen |
+| Prices, currency | Order |
+| Bank details, HS codes | Company and item records |
+
+Then:
+
+1. **Proforma:** one click when the order is confirmed.
+2. **Packing:** staff record cartons as they're packed, on a PC or phone.
+3. **Commercial invoice and packing list:** one click at shipment, from what was actually packed.
+4. **Changes:** edit the order or packing once; regenerate. All documents match.
+
+If the buyer wants their own layout, the template follows them. The data doesn't change.
+
+## Linking documents to lots
+
+Because packing is recorded against lots from [job work tracking](/blog/job-work-tracking-software), every shipment knows which lots it contains. When a buyer later asks for traceability on that shipment, the answer is already linked. See [EU MDR traceability](/blog/eu-mdr-traceability-surgical-instruments) for why that matters.
+
+## Where does AI fit?
+
+Mostly at the edges. Reading a buyer's emailed change ("please move 200 pcs of line 4 to the next shipment") and drafting the update. Or reading the original PO in the first place, covered in [AI purchase order processing](/blog/ai-purchase-order-processing). The documents themselves are better generated by plain, predictable software. You don't want creativity on a commercial invoice.
+
+## An honest opinion
+
+If you ship once a month with a few lines per order, the Excel structure above may be all you need, and it's free. Software earns its place when shipments are frequent, orders are long, buyers each want their own format, or documents are the reason shipments slip. And whatever you use: the person who checks the documents before the bank does is still worth their weight in gold.
+
+## What to prepare before talking to a developer
+
+- One recent shipment's full set: proforma, invoice, packing list, labels.
+- Any buyer-specific document formats.
+- Your Incoterms and payment terms per buyer.
+- How packing is recorded today.
+- Which accounting package you use.
+
+For everything else an export house can automate, see [software for a surgical instruments company](/blog/software-for-surgical-instruments-company).
+
+Granyyte is a software company in Sialkot, Pakistan, that builds custom software, web and mobile apps, and AI automations for export businesses, including surgical instrument manufacturers.
+
+*Retyping the same shipment data four times? [Message us](/contact) with one shipment's documents and we'll show you how they'd come from a single record. See our [custom software development in Sialkot](/software-development-sialkot).*

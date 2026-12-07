@@ -1,0 +1,111 @@
+---
+title: "Vendor issue receive software: stop losing pieces"
+description: "Vendor issue receive software for Sialkot manufacturers: running balances per vendor, rejection tracking and automatic karigar piece-rate payment sheets."
+date: 2026-12-07
+tags: ["Sialkot", "Surgical Instruments", "Vendor Management"]
+hub: surgical-exporters
+targetKeyword: "vendor issue receive software"
+secondaryKeywords: ["karigar payment software", "piece rate calculation software", "rejection tracking software", "issue and receive register", "karigar ka hisaab software", "job work ledger", "vendor balance tracking"]
+relatedService: "/software-development-sialkot"
+relatedServiceLabel: "Custom software development in Sialkot"
+faqs:
+  - question: "What is vendor issue receive software?"
+    answer: "It's a ledger for material and pieces you send to outside vendors and karigars. Every issue and every receipt is recorded against a lot, so the system always knows each vendor's balance: pieces out, back, rejected and still with them."
+  - question: "How do I calculate karigar piece-rate payments automatically?"
+    answer: "Record what each karigar or vendor received and returned per process, store the agreed rate per process and item, and let the software multiply accepted pieces by the rate. It produces a payment sheet per person per period, with rejections already deducted by your rules."
+  - question: "Karigar ka hisaab kaise rakhein?"
+    answer: "In plain English: how do we keep karigar accounts? Record every issue and receive with a lot number, count rejections on receipt, agree a rate per process, and keep a running balance per karigar. Software does the arithmetic and prints the sheet; the rules stay yours."
+  - question: "How do I handle rejections from vendors?"
+    answer: "Record rejections at receipt with a reason, decide in advance who bears the cost for each reason (material fault, process fault), and let the payment sheet apply that rule. Over time the rejection data shows which vendors and processes cost you most."
+  - question: "Can this work with our existing accounting software?"
+    answer: "Yes. The issue and receive ledger handles pieces and piece-rate amounts; the totals can be exported or synced to your accounting package so payments are posted without retyping."
+  - question: "How long does it take to build an issue and receive system?"
+    answer: "Usually 2 to 4 weeks for lots, vendors, issue and receive, rejections and payment sheets, built around your own rates and rules."
+---
+
+A thousand pieces go out to the grinder. Nine hundred and seventy come back. Nobody notices for three weeks, and when they do, the grinder says he received 970, the register says 1,000, and the chit that would settle it is in a pocket of a shirt that has since been washed. Vendor issue receive software exists for exactly this conversation.
+
+Here's the short answer. Vendor issue receive software records every lot you send out and every piece that comes back, keeps a running balance per vendor, logs rejections with a reason, and turns accepted pieces into an automatic piece-rate payment sheet. Disputes become a screen you both look at, not an argument about a chit.
+
+## Where do the pieces go?
+
+Usually nowhere sinister. Pieces disappear in the gaps:
+
+- **Counting at issue but not at receipt** (or the other way round).
+- **Split lots:** 600 come back today, 400 "next week", and next week never gets recorded.
+- **Rejections thrown in a bin** instead of returned or counted.
+- **Rework sent back to the vendor** without a new issue slip.
+- **Lots mixed** at a busy vendor, so your 30 missing pieces are in someone else's bag.
+
+Thirty pieces here, fifty there. On a high-value instrument, that's real money, and it's invisible until a buyer's order comes up short.
+
+## What does it cost?
+
+- **Direct loss** of pieces and the material and labour already in them.
+- **Wrong payments,** paying for pieces that weren't returned, or underpaying and losing a good karigar.
+- **Short shipments,** when the order needs 1,000 and the floor has 940.
+- **Disputes** that eat supervisor time and sour relationships with vendors you depend on.
+
+## Fix it this week, for free
+
+1. **Count at both ends.** Every issue and every receipt, counted and signed by both sides.
+2. **One lot number** on the slip, the chit and the bag.
+3. **A rejection box** per vendor, counted at receipt, never binned on the spot.
+4. **A balance column** in your register: issued minus received minus rejected.
+
+That fourth column is the whole idea. Software just keeps it correct without someone doing the arithmetic at 9pm.
+
+## How does vendor issue receive software work?
+
+Here's a hypothetical week for one grinding vendor:
+
+| Date | Entry | Pieces | Vendor balance |
+|---|---|---|---|
+| 3 Dec | Issued lot 4417, item SC-1407 | 1,000 out | 1,000 |
+| 6 Dec | Received from lot 4417 | 620 back | 380 |
+| 6 Dec | Rejected at receipt (grinding fault) | 8 | 372 |
+| 9 Dec | Received from lot 4417 | 340 back | 32 |
+| 9 Dec | Alert | | 32 pieces still with vendor |
+
+Without software, those 32 pieces are a feeling. With it, they're a line on a screen, with a date, before the order ships.
+
+## Karigar payments without the arithmetic
+
+Most Sialkot units pay per piece per process. The software stores your rates:
+
+| Process | Item | Rate rule |
+|---|---|---|
+| Grinding | SC-1407 | Per accepted piece |
+| Polishing | SC-1407 | Per accepted piece |
+| Rejection, process fault | Any | Not paid, or deducted (your rule) |
+| Rejection, material fault | Any | Paid (your rule) |
+
+At the end of the week or month, it multiplies accepted pieces by the rate for each karigar and prints a payment sheet, with every lot listed. A karigar who questions the amount can see exactly which lots it came from. Most disputes end right there.
+
+The rules are yours. Software doesn't decide who pays for a rejection. It applies whatever you've agreed, the same way every time, which is more than most registers manage.
+
+## Rejection data you'll actually use
+
+Once rejections are recorded with a reason, patterns appear quickly. One polisher with twice the rejections of the others. One item that always fails at plating. A spike every time a certain raw material batch is used. That's information you can act on, and it feeds straight into traceability, covered in [EU MDR traceability](/blog/eu-mdr-traceability-surgical-instruments), and costing, covered in [which orders actually make money](/blog/product-costing-software-manufacturing).
+
+## How does it fit with lot tracking?
+
+[Job work tracking](/blog/job-work-tracking-software) answers "where is lot 4417?". Issue and receive answers "how many pieces of it, and who owes what?". They're the same data seen from two angles, so they should live in one system.
+
+## An honest opinion
+
+If you have five karigars and an owner who counts everything personally, you probably don't need this yet. The moment you have more vendors than you can visit in a day, or you're paying people for pieces nobody counted, it pays for itself in recovered pieces and fewer arguments. And no, software won't stop a dishonest vendor. It just makes the gap obvious within days instead of months.
+
+## What to prepare before talking to a developer
+
+- A real issue slip and receipt chit.
+- Your rate list per process and item.
+- Your rejection rules: who pays for what.
+- How often you pay karigars and vendors.
+- The format of the payment sheet you use today.
+
+For how this fits into the bigger picture, see [software for a surgical instruments company](/blog/software-for-surgical-instruments-company).
+
+Granyyte is a software company in Sialkot, Pakistan, that builds custom software, web and mobile apps, and AI automations for export businesses, including surgical instrument manufacturers.
+
+*Losing pieces between vendors? [Message us](/contact) and we'll map your issue and receive flow and your karigar rates. See our [custom software development in Sialkot](/software-development-sialkot).*
