@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { CalendarDays } from "lucide-react";
-import { AvailableBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CalendlyButton } from "@/components/ui/calendly-button";
 import { Reveal } from "@/components/ui/reveal";
@@ -62,11 +61,8 @@ export function Hero() {
         <div>
           <Reveal>
             <div className="flex flex-wrap items-center gap-4">
-              <AvailableBadge />
               <div className="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-widest text-faint md:flex">
                 <span>Building since 2021</span>
-                <span className="size-1 rounded-full bg-edge-strong" aria-hidden />
-                <span className="text-lime">Sialkot → Worldwide</span>
               </div>
             </div>
           </Reveal>
