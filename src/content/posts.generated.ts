@@ -1897,6 +1897,7 @@ export const generatedPosts: Post[] = [
     "title": "AI coding agents won't save a project nobody understands",
     "description": "AI coding agents for software development are fast, and they guess when the context runs out. What they change, what they don't, and who should steer them.",
     "date": "2026-11-24",
+    "updated": "2026-12-07",
     "readingTime": "5 min read",
     "tags": [
       "AI",
@@ -2101,7 +2102,8 @@ export const generatedPosts: Post[] = [
     "title": "Fixed price vs hourly app development: who carries the risk",
     "description": "Fixed price vs hourly app development, explained by who carries the risk: when each model works, how each goes wrong, and what the contract needs.",
     "date": "2026-11-23",
-    "readingTime": "4 min read",
+    "updated": "2026-12-07",
+    "readingTime": "5 min read",
     "tags": [
       "Offshore Hiring",
       "Pricing Models",
@@ -2147,7 +2149,8 @@ export const generatedPosts: Post[] = [
     "title": "Hire offshore developers: 6 questions that save you a rebuild",
     "description": "Before you hire offshore developers, ask these 6 questions. They catch the vanishing freelancer, hidden subcontractors and code you never get.",
     "date": "2026-11-23",
-    "readingTime": "5 min read",
+    "updated": "2026-12-07",
+    "readingTime": "6 min read",
     "tags": [
       "Offshore Hiring",
       "Outsourcing",
@@ -2247,6 +2250,7 @@ export const generatedPosts: Post[] = [
     "title": "Source code ownership in software development, explained",
     "description": "Source code ownership in software development is more than a contract line: the repository, accounts and handover you need, and how code goes missing.",
     "date": "2026-11-23",
+    "updated": "2026-12-07",
     "readingTime": "5 min read",
     "tags": [
       "Offshore Hiring",
@@ -2339,6 +2343,7 @@ export const generatedPosts: Post[] = [
     "title": "Inventory management system in Sialkot: what a godown needs",
     "description": "What an inventory management system in Sialkot must handle: cartons, production stages and stock reserved for export orders. Plus when Excel is honestly fine.",
     "date": "2026-11-20",
+    "updated": "2026-12-07",
     "readingTime": "6 min read",
     "tags": [
       "Sialkot",
@@ -2384,6 +2389,7 @@ export const generatedPosts: Post[] = [
     "title": "School management software in Sialkot, minus the chaos",
     "description": "School management software in Sialkot: fee vouchers that collect themselves, attendance alerts for parents, and when a ready-made package is enough.",
     "date": "2026-11-20",
+    "updated": "2026-12-07",
     "readingTime": "5 min read",
     "tags": [
       "Sialkot",
@@ -2716,6 +2722,7 @@ export const generatedPosts: Post[] = [
     "title": "Retail and wholesale on one website: how B2B ecommerce for clothing brands should work",
     "description": "A B2B wholesale ecommerce website that also sells retail: MOQ pricing, quote requests, currencies and trade specs, and when Shopify plus an app is enough.",
     "date": "2026-11-13",
+    "updated": "2026-12-07",
     "readingTime": "6 min read",
     "tags": [
       "Ecommerce",
@@ -2761,7 +2768,8 @@ export const generatedPosts: Post[] = [
     "title": "The 15,000 rupee website: what you're actually buying in Sialkot",
     "description": "Cheap website development in Sialkot looks like a bargain. Here's what's usually inside a 10,000 to 20,000 rupee website, and when it's genuinely fine to buy one.",
     "date": "2026-11-13",
-    "readingTime": "6 min read",
+    "updated": "2026-12-07",
+    "readingTime": "7 min read",
     "tags": [
       "Sialkot",
       "Web Design",
@@ -2974,7 +2982,7 @@ export const generatedPosts: Post[] = [
     "title": "Custom Software vs. Off-the-Shelf: A Decision Guide",
     "description": "Paying for five SaaS tools that almost fit? A practical framework for deciding when custom software pays for itself, plus why owning software you can ship in weeks changes the math.",
     "date": "2026-07-02",
-    "updated": "2026-11-25",
+    "updated": "2026-12-07",
     "readingTime": "3 min read",
     "tags": [
       "Custom Software",
@@ -2983,14 +2991,36 @@ export const generatedPosts: Post[] = [
     ],
     "hub": "custom-vs-saas",
     "targetKeyword": "custom software vs off the shelf",
-    "relatedService": "/services/custom-software"
+    "relatedService": "/services/custom-software",
+    "faqs": [
+      {
+        "question": "When should a business choose custom software over off-the-shelf?",
+        "answer": "When your team works around the tool instead of with it, subscriptions keep multiplying, your workflow is what makes you different, integrations keep breaking, or per-seat pricing grows faster than your business. If a ready-made tool fits about 90% and prices sensibly, buy it."
+      },
+      {
+        "question": "Is custom software more expensive than SaaS?",
+        "answer": "Upfront, usually yes. Over several years it can cost less than stacking subscriptions, especially as seat counts grow. Compare the full cost of both over three to five years, including the time your team loses to workarounds."
+      },
+      {
+        "question": "What are the risks of custom software?",
+        "answer": "Building the wrong thing from a poor scope, depending on one developer, and needing someone to maintain it. Reduce them with a written scope, code and accounts in your own name, and a phased build you can use early."
+      },
+      {
+        "question": "Can I combine off-the-shelf tools with custom software?",
+        "answer": "Yes, and it's often the best answer. Keep standard tools for standard jobs such as accounting or email, and build custom only for the part that makes your business different, connected to the rest."
+      },
+      {
+        "question": "How long does custom business software take to build?",
+        "answer": "With us, a focused tool or MVP usually takes 1 to 3 weeks, a full product 2 to 4 weeks, and larger software 3 to 6 weeks, built in phases against a written scope."
+      }
+    ]
   },
   {
     "slug": "flutterflow-vs-native-development",
     "title": "FlutterFlow vs. Native Development: What to Choose in 2026",
     "description": "Native means two separate codebases, more time, and more budget. With Flutter and FlutterFlow you ship the same product in roughly three times less time and money. Here's the honest breakdown from a certified FlutterFlow expert.",
     "date": "2026-07-02",
-    "updated": "2026-11-20",
+    "updated": "2026-12-07",
     "readingTime": "6 min read",
     "tags": [
       "FlutterFlow",
@@ -2999,6 +3029,28 @@ export const generatedPosts: Post[] = [
     ],
     "hub": "flutterflow",
     "targetKeyword": "flutterflow vs native development",
-    "relatedService": "/services/mobile-app-development"
+    "relatedService": "/services/mobile-app-development",
+    "faqs": [
+      {
+        "question": "Is FlutterFlow better than native development?",
+        "answer": "For most business apps, FlutterFlow or Flutter gets you to both stores faster and for less, because one codebase serves iOS and Android. Native is worth it when the app depends on heavy device features or platform-specific behaviour. The right answer depends on what the app has to do."
+      },
+      {
+        "question": "Can users tell the difference between a Flutter app and a native app?",
+        "answer": "For typical business apps, usually not. Flutter compiles to native code and renders smoothly on both platforms. Differences show up mainly in apps built around advanced device features or very platform-specific interfaces."
+      },
+      {
+        "question": "When should I choose native iOS and Android development?",
+        "answer": "When the app leans on deep platform features (advanced camera or Bluetooth work, complex background processing, platform-specific widgets), or when you already have separate iOS and Android teams. Otherwise, building the same app twice is usually a cost you don't need."
+      },
+      {
+        "question": "Should a new app be built in FlutterFlow or plain Flutter?",
+        "answer": "FlutterFlow is fast for simple apps and prototypes. For a new app you expect to grow for years, plain Flutter gives you more control and avoids paying for the platform as well as the developer. If your app is already in FlutterFlow and working, keep it there."
+      },
+      {
+        "question": "Can a FlutterFlow app be moved to Flutter later?",
+        "answer": "Yes. FlutterFlow can export Flutter code on paid plans, and a developer can continue from that code. Some cleanup is usually needed, so plan it as a small project rather than a button press."
+      }
+    ]
   }
 ];

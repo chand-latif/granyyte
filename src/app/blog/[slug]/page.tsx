@@ -14,6 +14,7 @@ import { Tag } from "@/components/ui/badge";
 import { JsonLd } from "@/components/ui/json-ld";
 import { RelatedPosts } from "@/components/sections/related-posts";
 import { CtaBand } from "@/components/sections/cta-band";
+import { AboutGranyyte } from "@/components/sections/about-granyyte";
 import { mdxComponents } from "@/mdx-components";
 
 // Frontmatter FAQs reuse the MDX typography so they look like the rest of the post.
@@ -195,6 +196,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 ))}
               </section>
             )}
+            <AboutGranyyte hub={post.hub} />
           </div>
         </Reveal>
       </article>

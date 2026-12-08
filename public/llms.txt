@@ -7,6 +7,7 @@
 - [Web development](https://www.granyyte.com/services/web-development): fast, SEO-first websites and web applications
 - [Custom software](https://www.granyyte.com/services/custom-software): CRMs, internal tools, inventory, school and attendance systems
 - [Certified FlutterFlow developer in Pakistan](https://www.granyyte.com/flutterflow-developer-pakistan)
+- [FlutterFlow expert for existing projects](https://www.granyyte.com/flutterflow-expert): rescue, finish, fix, add features to or migrate FlutterFlow apps
 - [Mobile app development in Pakistan](https://www.granyyte.com/mobile-app-development-pakistan)
 - [Website development in Pakistan](https://www.granyyte.com/web-development-pakistan)
 - [CRM development in Pakistan](https://www.granyyte.com/crm-development-pakistan)
@@ -28,7 +29,19 @@
 - [Portfolio](https://www.granyyte.com/work): Bilge AI (multi-model AI app, 15,000+ users in Turkey), a surveyor job management platform for a UK repairs firm, Meridian (concept retail + wholesale apparel store with MOQ pricing, RFQ and six currencies), AVC Dealer (US auto auction network), SCAMalicious (anti-scam app with AI assistant, 5,000+ Google Play downloads), Zwipe (UAE car marketplace), Poland Portal, MainXpert, Mindful Mantra, THAFATH, Sacred Diary
 
 ## Blog
-- [Blog](https://www.granyyte.com/blog): guides on Flutter and FlutterFlow, hiring offshore developers, custom software vs SaaS, industry software, and software for Sialkot businesses
+- [Blog](https://www.granyyte.com/blog): guides on Flutter and FlutterFlow, hiring developers, custom software vs SaaS, industry software, software for Sialkot businesses, and scam awareness
+- Topic hubs: [FlutterFlow](https://www.granyyte.com/blog/topic/flutterflow) · [Offshore hiring](https://www.granyyte.com/blog/topic/offshore-hiring) · [MVPs and startups](https://www.granyyte.com/blog/topic/mvp-startups) · [Industry software](https://www.granyyte.com/blog/topic/industry-software) · [Custom vs SaaS](https://www.granyyte.com/blog/topic/custom-vs-saas) · [Sialkot businesses](https://www.granyyte.com/blog/topic/sialkot-business) · [Surgical exporters](https://www.granyyte.com/blog/topic/surgical-exporters) · [Scam awareness](https://www.granyyte.com/blog/topic/scam-awareness)
+
+## Key guides
+- [FlutterFlow project takeover](https://www.granyyte.com/blog/flutterflow-project-takeover)
+- [FlutterFlow to Flutter migration](https://www.granyyte.com/blog/flutterflow-to-flutter-migration)
+- [App Store rejection reasons and fixes](https://www.granyyte.com/blog/app-store-rejection-reasons)
+- [How to hire a Flutter developer](https://www.granyyte.com/blog/hire-flutter-developer)
+- [Choosing an app development company for startups](https://www.granyyte.com/blog/app-development-company-for-startups)
+- [How long it takes to build an app](https://www.granyyte.com/blog/how-long-does-it-take-to-build-an-app)
+- [What owning your source code means](https://www.granyyte.com/blog/source-code-ownership-software-development)
+- [Custom software vs off the shelf](https://www.granyyte.com/blog/custom-software-vs-off-the-shelf)
+- [Vehicle inspection app development](https://www.granyyte.com/blog/vehicle-inspection-app-development)
 
 ## Contact
 - [Contact](https://www.granyyte.com/contact): chandlatif@granyyte.com, WhatsApp +92 318 728 9616
