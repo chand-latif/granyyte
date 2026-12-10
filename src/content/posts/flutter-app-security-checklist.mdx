@@ -1,0 +1,99 @@
+---
+title: "Mobile app security checklist for Flutter and FlutterFlow apps"
+description: "A Flutter app security checklist: keys inside the app, Firebase and Supabase rules, secure storage, App Check, obfuscation, and the FlutterFlow settings that matter."
+date: 2026-12-10
+tags: ["Security", "Flutter", "FlutterFlow", "Firebase"]
+hub: app-security
+targetKeyword: "flutter app security checklist"
+secondaryKeywords: ["flutterflow security", "is flutterflow secure", "firebase security rules best practices", "flutter secure storage", "flutter obfuscation", "firebase app check flutter", "flutter security best practices", "owasp masvs"]
+relatedService: "/mobile-app-security"
+relatedServiceLabel: "Mobile app security"
+faqs:
+  - question: "How do I secure a Flutter app?"
+    answer: "Treat everything inside the app as public. Keep secret keys on a server, lock down Firebase or Supabase rules so users only reach their own data, store tokens in secure storage, add Firebase App Check and rate limits against abuse, obfuscate release builds, and keep dependencies current. Most of the real protection lives in the backend."
+  - question: "Is it safe to put API keys in a Flutter app?"
+    answer: "Only keys designed to be public, such as Firebase's client configuration, a Supabase publishable key or a Maps key, and those should be restricted to your app and the APIs it needs. Keys that grant real power, such as AI provider keys, payment secret keys or a Supabase secret key, must stay on a server."
+  - question: "Is FlutterFlow secure?"
+    answer: "FlutterFlow produces normal Flutter code, so an app built with it is as secure as its backend rules and configuration. The common gaps are Firestore or Supabase rules left too open, API calls made from the app with secret keys instead of being marked private, and custom code that skips the checks set up in the visual builder."
+  - question: "Does Flutter obfuscation protect my app?"
+    answer: "It makes reverse engineering slower and more tedious, which is worth having, but it doesn't hide secrets. Strings, endpoints and keys can still be extracted from an obfuscated app. Build with --obfuscate and --split-debug-info, keep the symbol files for crash reports, and keep real secrets off the device entirely."
+  - question: "What is Firebase App Check and do I need it?"
+    answer: "App Check lets Firebase services confirm that requests come from your genuine app on a real device, using Play Integrity on Android and App Attest or DeviceCheck on Apple platforms. It cuts abuse from scripts and modified apps. It doesn't replace security rules, because a genuine app can still be used by a malicious user."
+  - question: "Do I need certificate pinning in my Flutter app?"
+    answer: "Most apps don't. Pinning helps apps that move money, handle health data or protect high-value accounts, but it adds maintenance: when a certificate changes and the pins aren't updated, the app stops connecting. For most apps, correct backend rules and keeping secrets off the device do far more."
+---
+
+Anything you ship inside your app, you've shipped to everyone who downloads it. Including the API key someone helpfully named `SECRET_KEY`.
+
+Here's the short answer. A Flutter app security checklist starts from one rule: the app is public, so the protection has to live on the server. Keep real secrets off the device, lock down Firebase or Supabase rules so each user reaches only their own data, store tokens in secure storage, add App Check and rate limits against abuse, obfuscate release builds, and keep packages current. The 18 checks below apply to plain Flutter and FlutterFlow apps alike.
+
+## The one rule: your app is public
+
+An app on the store is a file. Anyone can download it, unpack it and read the strings inside: API keys, endpoint addresses, collection names, feature flags. Free tools do this in minutes, obfuscated or not.
+
+So the question is never "can someone see this?" They can. The question is "what can they do with it?" If your Firestore rules let any signed-in user read every order, the app hasn't leaked anything by itself. It has just handed out the address.
+
+That's why most serious mobile security problems turn out to be backend problems. We've seen this pattern on client apps more often than any clever on-device attack.
+
+## The Flutter app security checklist
+
+### Keys and secrets
+
+1. **Only public-by-design keys in the app.** Firebase client configuration, a Supabase publishable key and a Maps key are meant to ship. Everything else stays on a server.
+2. **Powerful keys live behind your backend.** AI provider keys, payment secret keys, email API keys: call them from Cloud Functions or your API, never from the app. In FlutterFlow, mark API calls that carry a secret as private, which routes them through a cloud function instead of the phone.
+3. **Restrict the public keys.** Limit Google API keys to your Android package and signing certificate, your iOS bundle ID, and the specific APIs they need. In February 2026 Truffle Security reported 2,863 public Google API keys that could call Gemini because nobody had restricted them.
+4. **Rotate anything that ever shipped.** If a secret key was in any build, assume it's been extracted. Deleting it from the next version doesn't make the old one stop working.
+
+### Backend rules
+
+5. **No Firestore rules in test mode.** Test mode lets anyone read and write until a date about 30 days out, then locks everyone out. Either way you find out the hard way. Start from deny, then allow each collection only for the users who should have it, usually by matching `request.auth.uid` to the document's owner. The [Firebase rules docs](https://firebase.google.com/docs/rules) cover the syntax.
+6. **Validate data in the rules.** Users can write anything your rules allow, from any client, including ones that aren't your app. Check field names, types and sizes, and block writes to fields like `role` or `isAdmin`.
+7. **Supabase apps need Row Level Security on every table.** We wrote a full walkthrough: [how to check Supabase Row Level Security](/blog/supabase-row-level-security-check).
+8. **Every Cloud Function checks who's calling.** Callable functions should verify authentication and ownership, not trust the user ID the app sends.
+
+### On the device
+
+9. **Tokens go in secure storage.** Use `flutter_secure_storage` (Keychain on iOS, Keystore-backed storage on Android), not `SharedPreferences`, for refresh tokens and anything sensitive.
+10. **Nothing sensitive in logs.** `print` and `debugPrint` output can end up in device logs, and crash reports can carry request bodies. Strip tokens and personal data.
+11. **Deep links and WebViews are inputs.** Validate every parameter that arrives through a deep link, and don't expose JavaScript channels to pages you don't control.
+
+### Abuse
+
+12. **Turn on Firebase App Check.** It uses Play Integrity on Android and App Attest or DeviceCheck on Apple platforms to confirm requests come from your genuine app. See the [App Check docs](https://firebase.google.com/docs/app-check). It cuts scripted abuse. It doesn't replace rules, because a genuine app can still be in the hands of someone malicious.
+13. **Rate limits and budgets.** Sign-up, login, password reset and AI features get limits. Your cloud and AI accounts get spending alerts.
+
+### Build and release
+
+14. **Obfuscate release builds.** `flutter build appbundle --obfuscate --split-debug-info=build/symbols` (and the same for iOS). It slows reverse engineering down. Keep the symbol files, or your crash reports become unreadable.
+15. **Keep packages current.** Run `flutter pub outdated` regularly, prefer well-maintained packages, and update native SDKs inside plugins too.
+16. **Ship clean builds.** No debug flags, test endpoints, staging Firebase projects or demo accounts in the store version.
+
+### Hardening for high-risk apps
+
+17. **Certificate pinning,** if your app moves money or handles health data, and only with a plan for updating pins before certificates change.
+18. **Root, jailbreak and tamper checks,** for the same kind of app. They're speed bumps that determined attackers get past, so they sit on top of correct backend rules, never instead of them.
+
+## FlutterFlow: where to look first
+
+FlutterFlow produces normal Flutter code, so everything above applies. A few spots deserve extra attention because the visual builder makes them easy to miss:
+
+- **API calls without the private setting,** carrying secret keys straight from the phone.
+- **Conditional visibility treated as security.** Hiding a button for non-admins doesn't stop anyone calling the backend directly. Access control belongs in the rules.
+- **Custom code** that queries data in ways the visual setup never would.
+- **Supabase integrations** running on the public key with RLS never switched on.
+
+We go into the wider tradeoffs in [FlutterFlow limitations we actually run into](/blog/flutterflow-limitations). If your app has an AI assistant, the key-handling side is covered in [adding an AI chat assistant to a mobile app](/blog/ai-chatbot-in-mobile-app).
+
+## A standard to measure against
+
+The [OWASP Mobile Application Security Verification Standard](https://mas.owasp.org/MASVS/) (MASVS) is the reference checklist for mobile apps. Use it scaled to your risk: a recipe app and a banking app shouldn't get the same treatment, and pretending otherwise just burns money.
+
+## The honest tradeoff
+
+Most apps don't need pinning, jailbreak detection and heavy anti-tampering. They add cost and maintenance, and they protect against attacks most apps will never see. Correct backend rules, keys kept off the device and secure token storage deliver almost all of the real protection. Do those first, properly, and only then think about the rest.
+
+That's also the order we follow in a [mobile app security review](/mobile-app-security): backend rules and secrets first, then the device, then hardening if your app's risk justifies it. Building on Lovable or Bolt for the web side as well? Pair this with the [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist).
+
+And please rename `SECRET_KEY`. Better yet, move it to a server and rotate it.
+
+*Want a second pair of eyes on your Flutter or FlutterFlow app? [Send us the project](/mobile-app-security) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

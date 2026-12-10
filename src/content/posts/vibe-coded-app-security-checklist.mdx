@@ -1,0 +1,100 @@
+---
+title: "Vibe-coded app security checklist: 20 checks before real users arrive"
+description: "A vibe-coded app security checklist for Lovable, Bolt, Replit and Cursor apps: database rules, leaked keys, permissions, payments and AI bills, in 20 checks."
+date: 2026-12-10
+tags: ["Security", "Vibe Coding", "AI", "Supabase"]
+hub: vibe-coding-security
+targetKeyword: "vibe coded app security checklist"
+secondaryKeywords: ["vibe coding security", "is my vibe coded app secure", "vibe coded app vulnerabilities", "vibe coding checklist", "secure ai generated app", "vibe coding security risks", "vibe coding security best practices", "ai app builder security"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "Are vibe-coded apps secure?"
+    answer: "Some are, many aren't, and the app builder doesn't decide which. A passive scan of 30,998 live vibe-coded apps in August 2026 found that 57% of the reachable Supabase-backed apps allowed database tables to be read without logging in. The gaps are fixable, but someone has to look for them."
+  - question: "What are the biggest security risks in vibe-coded apps?"
+    answer: "Database rules that let anyone read or change data, secret keys shipped in the website code, routes that check a user is logged in but not whether the record is theirs, payment webhooks that aren't verified, and AI features with no rate limits that run up large bills."
+  - question: "How do I secure an app built with Lovable or Bolt?"
+    answer: "Turn on Row Level Security for every Supabase table and write policies that limit rows to their owner, move every secret key to the server, add ownership checks to every function that reads or changes data, verify payment webhooks, add rate limits, and test it all as a stranger and as the wrong signed-in user on your own project."
+  - question: "Can I ask the AI to make my app secure?"
+    answer: "You can ask, and it will help with specific fixes if you describe them precisely. It won't reliably find what it didn't think about in the first place, and it will happily tell you the app is secure. Treat its answer as a draft and check the result yourself, or have someone check it."
+  - question: "When should a vibe-coded app get a security review?"
+    answer: "Before it handles real personal data, real payments or real customers. A prototype that only you use can wait. The moment strangers can sign up, the checklist stops being optional."
+  - question: "Do I need to rebuild my vibe-coded app to make it secure?"
+    answer: "Usually not. Most issues are configuration and a handful of missing checks, which can be fixed inside the existing project. A rebuild only makes sense when the data model is wrong for the business or the code is too tangled to change safely."
+---
+
+Your app took a weekend to build. Your database rules took zero minutes. Guess which one strangers find first.
+
+Here's the short answer. A vibe-coded app is usually fine on the surface and open underneath. Before real users arrive, check five areas: your database rules, where your secret keys live, whether every action checks that the record belongs to the user, how payments are confirmed, and whether anything stops a bot from hammering your AI features. The 20 checks below cover all of them, and most take minutes each.
+
+We use AI coding agents every day, so this isn't a lecture about vibe coding. It's the review step the tools skip, written down.
+
+## Why vibe-coded apps leak
+
+The AI builds what you asked for. You asked for a working app. You didn't ask for "and make sure user 41 can't read user 42's invoices", so nobody wrote that rule.
+
+The numbers from 2026 are blunt:
+
+- **August 2026:** a passive scan by Reeve of 30,998 live vibe-coded apps (reported in [VibeEval's August roundup](https://vibe-eval.com/updates/vibe-coding-security-monthly-aug-2026/)) found that 57% of the reachable Supabase-backed apps, 2,096 of 3,680, allowed tables to be read without logging in. And 1,332 apps, about 1 in 23, shipped a secret in their public code.
+- **September 2026:** [UpGuard reported](https://www.upguard.com/blog/everything-everywhere-systemic-data-exposure-in-supabase-apps) 16,326 Supabase databases exposing readable tables, with personal data in more than half of them.
+- **April 2026:** a researcher showed that Lovable's API had exposed the code and chats of public projects for weeks, including database credentials some users had pasted straight into their code. Lovable fixed it and says private projects weren't affected. The lesson still applies everywhere: code you think is private often isn't, so secrets never belong in it.
+
+None of that required hacking. Somebody looked. That's the bar now.
+
+## The vibe-coded app security checklist
+
+Run these on your own project, ideally on a staging copy first.
+
+### Your data
+
+1. **Row Level Security is on for every table.** In Supabase, a table without RLS in the public schema is readable by anyone with your public key. In Firebase, rules still in "test mode" mean the same thing with an expiry date.
+2. **Policies limit rows to their owner.** "Any signed-in user can read everything" is barely better than no rule. Match rows to the user's ID, and add checks on inserts and updates so nobody can write rows as someone else.
+3. **Storage buckets are private** unless the files are genuinely public, and each user can only reach their own folder.
+4. **No secret key in the browser.** Search your built site for `sb_secret_` and `sk_live_`, and compare any long key starting with `eyJ` against the service role key in your Supabase dashboard. If anything matches, it's a leak, not a configuration.
+5. **You've tested it as a stranger.** Log out, try to read data. Then sign in as a second test user and try to read the first user's records. We walk through this properly in [how to check Supabase Row Level Security](/blog/supabase-row-level-security-check).
+
+### Your keys
+
+6. **Every secret lives on the server:** AI provider keys, payment secret keys, email API keys. In edge functions or server routes, read from environment variables, never from the code.
+7. **Anything that was ever exposed gets rotated.** In the code, in git history, in a screenshot, in a chat with the AI. Deleting the line doesn't un-leak the key.
+8. **Public keys are restricted.** Some keys are meant to be public, like a Supabase publishable key or a Google Maps key. Restrict the Google ones to your app and the APIs it needs. In February 2026 Truffle Security found 2,863 public Google API keys that could call Gemini because nobody had restricted them.
+9. **`.env` files aren't in the repository,** and never were. Check the history as well as the current files.
+
+### Logins and permissions
+
+10. **Every action checks ownership.** "Is this user logged in?" is the easy half. "Does this order belong to this user?" is the half AI tools skip.
+11. **Admin powers are checked on the server.** Hiding the admin button isn't access control. Anyone can call the endpoint directly.
+12. **Password reset and email verification work properly:** links expire, can't be reused, and don't reveal whether an email address has an account.
+13. **Your own accounts have MFA.** Supabase or Firebase, hosting, GitHub, your domain registrar, Stripe. The easiest way into your app is often through your dashboard.
+
+### Payments
+
+14. **Webhooks verify their signature.** A Stripe webhook that trusts any request means anyone can mark an order as paid.
+15. **Prices come from the server.** If the browser sends the price, the browser can send a different one.
+
+### Abuse and bills
+
+16. **Rate limits on sign-up, login, password reset and every AI endpoint.** One script can create ten thousand accounts or run ten thousand AI requests overnight.
+17. **Spending caps and alerts** on your AI provider and cloud accounts. In March 2026 The Register reported a developer facing an $82,000 Gemini bill after a stolen key was abused. A cap turns that story into an email.
+
+### Production basics
+
+18. **Errors are logged and someone reads them,** with no passwords, tokens or full card details in the logs.
+19. **Backups exist and you've restored one.** Once. On purpose. Before you need to.
+20. **Leftovers are gone:** test accounts, demo data, debug routes, unused packages. Then update the packages you kept.
+
+## How to use the checklist without breaking things
+
+Work on a copy if you can. Change one thing, test the app, then move on, because tightening a database rule is exactly the kind of change that makes a screen go mysteriously empty. That's not the rule being wrong, it's the rule working, and the app needing a proper query. When something breaks, fix the query, don't loosen the rule.
+
+And when you ask your AI tool to help, be precise. "Make it secure" gets you a confident paragraph. "Write an RLS policy so users can only select and update rows where user_id equals their own ID" gets you something you can actually check. The same principle runs through [what AI coding agents change, and what they don't](/blog/ai-coding-agents-software-development).
+
+## The honest tradeoff
+
+If your app is a prototype that only you and a few friends use, with no personal data and no payments, most of this can wait. Seriously. Learn what people want first.
+
+The day strangers can sign up, pay or upload something personal, the checklist stops being optional. If you'd rather not spend a week learning Postgres policies, that's exactly what our [vibe-coded app fix](/fix-vibe-coded-app) is for: we go through your project, fix what's open, and leave it in your accounts. Building on Flutter or FlutterFlow instead? Use the [mobile app version of this checklist](/blog/flutter-app-security-checklist).
+
+The AI said it was secure. The AI also said it was a great idea to put the admin key in the frontend.
+
+*Built something that's about to meet real users? [Send us the project](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

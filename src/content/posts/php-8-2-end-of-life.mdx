@@ -1,0 +1,103 @@
+---
+title: "PHP 8.2 end of life is 31 December 2026: what to do before it lands"
+description: "PHP 8.2 end of life is 31 December 2026. What stops, which version to move to, what usually breaks in the upgrade, and what to do if you can't make the date."
+date: 2026-12-10
+tags: ["Security", "PHP", "Upgrades"]
+hub: upgrades-maintenance
+targetKeyword: "php 8.2 end of life"
+secondaryKeywords: ["php 8.2 eol", "php 8.2 security support", "upgrade php 8.2 to 8.4", "php supported versions", "php 8.4 upgrade", "php 8.6 release", "wordpress php version", "php end of life dates"]
+relatedService: "/legacy-software-modernization"
+relatedServiceLabel: "Legacy software modernization"
+faqs:
+  - question: "When is PHP 8.2 end of life?"
+    answer: "PHP 8.2 stops receiving security fixes from the PHP project on 31 December 2026. Active support, meaning regular bug fixes, already ended on 31 December 2024. After the end-of-life date, any newly discovered vulnerability in PHP 8.2 stays unpatched."
+  - question: "Will my website stop working when PHP 8.2 reaches end of life?"
+    answer: "No. Nothing switches off on 1 January 2027. The site keeps running exactly as before. What changes is that new security holes found in PHP 8.2 won't be fixed, and some hosts will start charging extra or moving you to a newer version on their own schedule."
+  - question: "Which PHP version should I upgrade to from 8.2?"
+    answer: "PHP 8.4 is the sensible target for most sites: it has security support until the end of 2028 and broad support from WordPress, Laravel and the major libraries. PHP 8.5 (supported until the end of 2029) is a good choice if your code and plugins are current. PHP 8.6, released in November 2026, is very new, so check your dependencies first."
+  - question: "What breaks when upgrading from PHP 8.2 to 8.4?"
+    answer: "Usually not much in your own code, and more in old plugins and libraries. The common issues are deprecation warnings that fill the logs, functions that relied on extensions removed from the core (PHP 8.4 moved IMAP out to PECL, for example), and abandoned plugins that were never updated for newer PHP versions."
+  - question: "How do I check which PHP version my site uses?"
+    answer: "Look in your hosting control panel (often under a PHP version or MultiPHP section), run php -v on the server if you have shell access, or in WordPress open Tools then Site Health and check the Server section. Check the version the website itself runs as well as the command-line one, because they can differ."
+  - question: "Can I pay for extended PHP 8.2 security support?"
+    answer: "Yes. A few commercial vendors and some hosts sell extended security fixes for end-of-life PHP versions. It's a reasonable bridge if an upgrade can't happen in time, but it's a cost that keeps recurring, and it doesn't help with plugins or frameworks that drop support for old PHP."
+---
+
+On 1 January 2027, your PHP 8.2 website will keep working perfectly. That's the bad news.
+
+Here's the short answer. PHP 8.2 end of life is 31 December 2026, the day the PHP project stops shipping security fixes for it. Your site won't break that day. It just stops getting patched, so every vulnerability found afterwards stays open for good. Move to PHP 8.4 or newer, test the upgrade on a copy first, and check your plugins and libraries, because that's where upgrades actually break.
+
+"But it still works" is the most expensive sentence in software. It's true right up until it isn't, and with AI tools now finding bugs in widely used code faster than ever (we wrote about that in [what Project Glasswing means for app owners](/blog/project-glasswing-app-owners)), the gap between "still works" and "still safe" is getting wider every month.
+
+## What PHP 8.2 end of life actually means
+
+PHP versions get two years of active support and then two years of security-only fixes, with each phase ending on 31 December. PHP 8.2 left active support at the end of 2024 and leaves security support at the end of 2026. You can check the official dates on the [PHP supported versions page](https://www.php.net/supported-versions.php).
+
+After that:
+
+- **No more security patches** from the PHP project. Not for small bugs, not for serious ones.
+- **Your host may act for you.** Some hosting companies move customers to a newer version on their own schedule, some charge for keeping old versions running, and a few just leave you there and say nothing.
+- **Libraries move on.** Frameworks and plugins gradually drop old PHP versions, so staying on 8.2 slowly locks you out of their security updates too.
+
+Nothing dramatic happens on the day. That's exactly why so many sites are still running PHP versions that ended years ago. It still works, you see.
+
+## How to check which PHP version you're on
+
+Three ways, depending on how you run the site:
+
+1. **Hosting control panel.** Look for a PHP version or "MultiPHP" setting. It shows the version per domain.
+2. **WordPress.** Go to Tools, then Site Health, then the Info tab, and open the Server section.
+3. **Server access.** Run `php -v`. Careful though: the command line and the web server can run different versions, so confirm the one serving your pages too.
+
+If the answer is 8.2 or older, keep reading. If it's 8.1 or older, you're already past end of life (8.1's security support ended on 31 December 2025), so this post is a bit late for you, and a bit more urgent.
+
+## Which version to move to
+
+| Version | Security fixes until | Our take |
+|---|---|---|
+| PHP 8.3 | 31 December 2027 | Buys one year. Only if a dependency blocks anything newer |
+| PHP 8.4 | 31 December 2028 | The sensible default for most sites and apps |
+| PHP 8.5 | 31 December 2029 | Good if your code and plugins are current |
+| PHP 8.6 | 31 December 2030 | Released 19 November 2026. Great once your dependencies support it |
+
+For WordPress, the official [hosting handbook](https://make.wordpress.org/hosting/handbook/server-environment/) recommends PHP 8.4 or later for production, and WordPress itself fully supports 8.4 and 8.5. The core is rarely the problem. The 30 plugins you installed in 2021 and never updated are another matter.
+
+Jumping straight from 8.2 to 8.4 is normal. You don't need to stop at 8.3 on the way.
+
+## What usually breaks in a PHP 8.2 upgrade
+
+In our experience upgrading live systems, it's almost never the code you wrote recently. It's the old corners:
+
+- **Abandoned plugins and packages.** A plugin last updated four years ago is the most likely thing to fall over. Replace it before the upgrade, not after.
+- **Removed extensions.** PHP 8.4 moved a few extensions out of the core into PECL, including IMAP. If your app reads a mailbox with `imap_*` functions, that code needs a replacement or the extension installed separately.
+- **Deprecations becoming noise.** Things that were deprecated in 8.2, like creating properties on the fly, still work in 8.4 but fill your logs with warnings. In PHP 8.4, function parameters that are implicitly nullable (a typed parameter with a default of `null` and no `?`) also became deprecated. Not urgent, but fix them now so the next upgrade is boring.
+- **Old framework versions.** An old Laravel or Symfony release may not support newer PHP at all. Then the framework upgrade comes first, and that's the bigger job.
+
+## A safe PHP 8.2 upgrade, step by step
+
+1. **Take a full backup** of files and database, and check that you can actually restore it. A backup you've never restored is a hope, not a backup.
+2. **Make a copy** of the site (a staging site) running the new PHP version.
+3. **Update everything first**: CMS core, plugins, themes, Composer packages. Most compatibility fixes have already been shipped by their authors.
+4. **Turn on error logging** on the copy and click through everything that matters: login, checkout, forms, admin screens, scheduled jobs, emails.
+5. **Fix or replace** what breaks. Abandoned plugins get replaced, not patched by hand.
+6. **Switch production** at a quiet time, keep the old version available for a quick rollback, and watch the error log for a few days.
+
+For a small WordPress site this can be an afternoon. For a custom app with old dependencies it's a proper project, which is the kind of thing we plan as stages in [legacy software modernization](/legacy-software-modernization).
+
+## When you can't upgrade by 31 December
+
+Sometimes a dependency blocks you, or the date simply comes too fast. Options, roughly in order of preference:
+
+- **Move to PHP 8.3 as a stopgap.** It's still supported until the end of 2027 and is usually the smallest jump.
+- **Buy extended support.** A few commercial vendors and some hosts sell security fixes for end-of-life PHP. It's a bridge that costs money every year, so set an end date for it.
+- **Reduce exposure meanwhile.** Keep the admin area behind extra protection, remove plugins you don't use, and put a web application firewall in front of the site. These help. They don't replace patches.
+
+The option that isn't on the list: doing nothing and hoping. It still works, after all.
+
+## The honest tradeoff
+
+If you run a simple WordPress site with a handful of well-maintained plugins, you may not need anyone. Update everything, switch the PHP version in your hosting panel, test your forms, done. Honestly, try that first.
+
+If the site is a custom PHP application, runs an old framework version, or nobody remembers who built it, that's where an upgrade turns into archaeology. It's also where we come in, along with [monthly maintenance](/app-maintenance) so you're never this close to a deadline again. And if your servers are as old as your PHP, read [what Windows Server 2016 end of support means](/blog/windows-server-2016-end-of-support) next.
+
+*Stuck on PHP 8.2, or something older? [Tell us what you're running](/legacy-software-modernization) and you'll get a written upgrade plan and a fixed-price proposal within 1 to 2 days.*

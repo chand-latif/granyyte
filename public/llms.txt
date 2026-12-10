@@ -1,6 +1,6 @@
 # Granyyte
 
-> Granyyte is a software development agency in Sialkot, Pakistan, founded by Chand Latif (senior software engineer, certified FlutterFlow expert). We build mobile apps (Flutter and FlutterFlow, iOS and Android), SEO-first websites and web apps (Next.js), and custom business software for clients in Turkey, the UAE, Poland, the UK, the US and Pakistan. Projects are quoted as a fixed price against a written scope, and most ship in 2-4 weeks (a focused MVP in 1-3 weeks, large software in 3-6 weeks). Clients own the full source code.
+> Granyyte is a software development agency in Sialkot, Pakistan, founded by Chand Latif (senior software engineer, certified FlutterFlow expert). We build mobile apps (Flutter and FlutterFlow, iOS and Android), SEO-first websites and web apps (Next.js), and custom business software for clients in Turkey, the UAE, Poland, the UK, the US and Pakistan. We also fix, secure and upgrade software that's already live: AI-built (vibe-coded) app rescue, security reviews, vulnerability fixes, legacy modernization, AI agent security and monthly maintenance. Projects are quoted as a fixed price against a written scope, and most ship in 2-4 weeks (a focused MVP in 1-3 weeks, large software in 3-6 weeks). Clients own the full source code.
 
 ## Services
 - [Mobile app development](https://www.granyyte.com/services/mobile-app-development): Flutter and FlutterFlow apps for iOS and Android from one codebase
@@ -13,6 +13,19 @@
 - [CRM development in Pakistan](https://www.granyyte.com/crm-development-pakistan)
 - [Affordable app development](https://www.granyyte.com/affordable-app-development)
 - [Surveyor job management software](https://www.granyyte.com/surveyor-management-software)
+
+## Security and modernization
+We review, fix and upgrade existing software. We don't sell penetration tests; we fix what testers and scanners find. We only work on systems the client owns or is authorized to change, under a written scope.
+- [Security and modernization](https://www.granyyte.com/services/security-and-modernization): overview of the service line
+- [Fix a vibe-coded app](https://www.granyyte.com/fix-vibe-coded-app): secure Lovable, Bolt, Replit and Cursor apps (Supabase RLS, exposed keys, missing permission checks)
+- [App security audit](https://www.granyyte.com/app-security-audit): security review for web and mobile apps, ending in a ranked fix list
+- [Vulnerability remediation](https://www.granyyte.com/vulnerability-remediation): fixes for pentest, scanner, SOC 2 and security questionnaire findings
+- [Legacy software modernization](https://www.granyyte.com/legacy-software-modernization): upgrades off end-of-life PHP, .NET, Node.js, Windows Server, AngularJS and Xamarin, rebuilt in stages
+- [AI agent security](https://www.granyyte.com/ai-agent-security): least-privilege access, prompt injection defenses, human approval and logging for chatbots and agents
+- [App maintenance](https://www.granyyte.com/app-maintenance): monthly patches, App Store and Google Play deadlines, monitoring and backup restore tests
+- [Mobile app security](https://www.granyyte.com/mobile-app-security): Flutter, FlutterFlow and Firebase app security reviews and fixes
+- [Deepfake fraud prevention](https://www.granyyte.com/deepfake-fraud-prevention): payment approval and bank-detail verification controls built into business systems
+- [Cyber Resilience Act readiness](https://www.granyyte.com/cyber-resilience-act-compliance): SBOMs, vulnerability handling, security updates and reporting runbooks for software sold in the EU
 
 ## In Sialkot
 - [Software house in Sialkot](https://www.granyyte.com/software-house-sialkot)
@@ -29,8 +42,9 @@
 - [Portfolio](https://www.granyyte.com/work): Bilge AI (multi-model AI app, 15,000+ users in Turkey), a surveyor job management platform for a UK repairs firm, Meridian (concept retail + wholesale apparel store with MOQ pricing, RFQ and six currencies), AVC Dealer (US auto auction network), SCAMalicious (anti-scam app with AI assistant, 5,000+ Google Play downloads), Zwipe (UAE car marketplace), Poland Portal, MainXpert, Mindful Mantra, THAFATH, Sacred Diary
 
 ## Blog
-- [Blog](https://www.granyyte.com/blog): guides on Flutter and FlutterFlow, hiring developers, custom software vs SaaS, industry software, software for Sialkot businesses, and scam awareness
+- [Blog](https://www.granyyte.com/blog): guides on Flutter and FlutterFlow, hiring developers, custom software vs SaaS, industry software, software security and upgrades, software for Sialkot businesses, and scam awareness
 - Topic hubs: [FlutterFlow](https://www.granyyte.com/blog/topic/flutterflow) · [Offshore hiring](https://www.granyyte.com/blog/topic/offshore-hiring) · [MVPs and startups](https://www.granyyte.com/blog/topic/mvp-startups) · [Industry software](https://www.granyyte.com/blog/topic/industry-software) · [Custom vs SaaS](https://www.granyyte.com/blog/topic/custom-vs-saas) · [Sialkot businesses](https://www.granyyte.com/blog/topic/sialkot-business) · [Surgical exporters](https://www.granyyte.com/blog/topic/surgical-exporters) · [Scam awareness](https://www.granyyte.com/blog/topic/scam-awareness)
+- Security topic hubs: [Securing AI-built apps](https://www.granyyte.com/blog/topic/vibe-coding-security) · [App security for owners](https://www.granyyte.com/blog/topic/app-security) · [AI agent and chatbot security](https://www.granyyte.com/blog/topic/ai-security) · [Upgrades and end-of-life software](https://www.granyyte.com/blog/topic/upgrades-maintenance) · [Deepfakes and payment fraud](https://www.granyyte.com/blog/topic/business-fraud) · [Security rules and regulations](https://www.granyyte.com/blog/topic/security-compliance)
 
 ## Key guides
 - [FlutterFlow project takeover](https://www.granyyte.com/blog/flutterflow-project-takeover)
@@ -42,6 +56,17 @@
 - [What owning your source code means](https://www.granyyte.com/blog/source-code-ownership-software-development)
 - [Custom software vs off the shelf](https://www.granyyte.com/blog/custom-software-vs-off-the-shelf)
 - [Vehicle inspection app development](https://www.granyyte.com/blog/vehicle-inspection-app-development)
+- [Software security in the AI era: the 2027 guide for business owners](https://www.granyyte.com/blog/software-security-ai-era-guide)
+- [Vibe-coded app security checklist](https://www.granyyte.com/blog/vibe-coded-app-security-checklist)
+- [How to check Supabase Row Level Security](https://www.granyyte.com/blog/supabase-row-level-security-check)
+- [Flutter and FlutterFlow app security checklist](https://www.granyyte.com/blog/flutter-app-security-checklist)
+- [Prompt injection explained](https://www.granyyte.com/blog/prompt-injection-explained)
+- [What a security audit should include](https://www.granyyte.com/blog/what-a-security-audit-should-include)
+- [Turning a pentest report into fixes](https://www.granyyte.com/blog/pentest-report-findings-fix)
+- [PHP 8.2 end of life](https://www.granyyte.com/blog/php-8-2-end-of-life)
+- [App store requirements and maintenance deadlines for 2027](https://www.granyyte.com/blog/app-maintenance-2027-deadlines)
+- [Deepfake CEO fraud and payment controls](https://www.granyyte.com/blog/deepfake-ceo-fraud)
+- [Does the EU Cyber Resilience Act apply to your app?](https://www.granyyte.com/blog/cyber-resilience-act-apps)
 
 ## Contact
 - [Contact](https://www.granyyte.com/contact): chandlatif@granyyte.com, WhatsApp +92 318 728 9616

@@ -1,0 +1,78 @@
+---
+title: "Windows Server 2016 end of support: what it means for the apps running on it"
+description: "Windows Server 2016 end of support is 12 January 2027. What stops, what Extended Security Updates cover, and your real options for the apps running on it."
+date: 2026-12-10
+tags: ["Security", "Windows Server", "Upgrades"]
+hub: upgrades-maintenance
+targetKeyword: "windows server 2016 end of support"
+secondaryKeywords: ["windows server 2016 end of life", "windows server 2016 extended security updates", "windows server 2016 esu", "migrate from windows server 2016", "windows server 2016 support end date", "upgrade windows server 2016 to 2025", "windows server 2016 security risks"]
+relatedService: "/legacy-software-modernization"
+relatedServiceLabel: "Legacy software modernization"
+faqs:
+  - question: "When does Windows Server 2016 support end?"
+    answer: "Extended support for Windows Server 2016 ends on 12 January 2027, according to Microsoft's lifecycle pages. Mainstream support already ended in January 2022. After the end date, Microsoft stops releasing security updates for it unless you pay for Extended Security Updates."
+  - question: "Can I keep using Windows Server 2016 after January 2027?"
+    answer: "It will keep running, but it won't get security updates unless you buy Extended Security Updates. Running an unpatched server that's reachable from the internet, or that holds business data, is a risk most insurers and auditors will ask about."
+  - question: "Are Extended Security Updates available for Windows Server 2016?"
+    answer: "Yes. Microsoft announced paid Extended Security Updates for Windows Server 2016 for up to three years, enabled through Azure Arc for servers outside Azure. They cover Critical and Important security updates only, no new features or general fixes. Check Microsoft's current pricing before you budget."
+  - question: "Should I upgrade Windows Server 2016 in place or migrate?"
+    answer: "An in-place upgrade is quicker when the server runs one well-understood workload and you have a tested backup. Migrating to a fresh server or to the cloud is cleaner when the box has accumulated years of roles, scheduled tasks and undocumented settings. For old applications, migration is often the moment to modernize the app itself."
+  - question: "What about SQL Server 2016?"
+    answer: "SQL Server 2016 reached the end of extended support on 14 July 2026, so if it runs on the same server it's already past its end date. Plan the database upgrade alongside the operating system, and test your application against the newer SQL Server version first."
+  - question: "Who should handle a Windows Server 2016 migration?"
+    answer: "The infrastructure side, such as domain controllers, file shares and user accounts, is your IT provider's job. The applications on the server, such as custom .NET apps, web portals, databases and integrations, need a software team that can test and if necessary update them. Many migrations need both."
+---
+
+Every company has one. The server in the corner that nobody's allowed to reboot, running the app that nobody wrote down, on Windows Server 2016. It has a name like PHOENIX or the founder's dog.
+
+Here's the short answer. Windows Server 2016 end of support is 12 January 2027. After that date Microsoft stops shipping security updates for it unless you pay for Extended Security Updates, a paid bridge that runs for up to three years. The machine keeps working, it just stops being patched. Your real options are to upgrade the operating system, move the workload to a newer server or the cloud, or modernize the application that's keeping you there.
+
+## What Windows Server 2016 end of support actually changes
+
+Microsoft lists the date on its [2027 end of support page](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027). Mainstream support ended back in January 2022, so for the last five years the server has only been getting security and critical fixes. On 12 January 2027 those stop too.
+
+The server will boot on the 13th. Your app will load. Nobody will notice anything at all, which is the whole problem. Vulnerabilities found after that date get fixed in newer versions of Windows Server and stay open in yours.
+
+If the server also runs SQL Server 2016, that's already past its own end date: extended support for SQL Server 2016 ended on 14 July 2026.
+
+## What Extended Security Updates cover
+
+Microsoft has said it will sell [Extended Security Updates](https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates) (ESUs) for Windows Server 2016 for up to three years, enabled through Azure Arc for servers that aren't already in Azure. What you get, and what you don't:
+
+- **You get** Critical and Important security updates.
+- **You don't get** new features, general bug fixes or help with the apps running on the server.
+- **You pay** per core, billed through Azure for as long as you use it, and the bill doesn't shrink while you wait.
+
+ESUs are a perfectly sensible bridge when a migration needs a few more months. They're a poor destination. Microsoft's own advice is to move to Windows Server 2025.
+
+## Your three real options
+
+**1. Upgrade the operating system.** Microsoft supports in-place upgrades from 2016 to newer versions. This works best when the server does one job, you know what that job is, and you have a backup you've actually restored. It's the quickest route and the one most likely to carry old problems along with you.
+
+**2. Move the workload.** Build a fresh server (on-premises or in the cloud), install the application cleanly, move the data, and switch over. Slower than an in-place upgrade, but you find out exactly what the old box was doing, which is usually more than anyone thought.
+
+**3. Modernize the application.** Sometimes the server isn't the problem, the app is. An old ASP.NET Web Forms portal, a desktop tool that needs Remote Desktop to use, or an integration that only runs on that one machine. Moving those to a modern web stack removes the dependency on the old server altogether, and often on Windows Server too.
+
+We typically recommend option 1 or 2 for infrastructure that's in good shape, and option 3 when the application is the thing nobody can maintain anymore.
+
+## Before you touch anything: make the inventory
+
+Half the risk in a Windows Server migration is the stuff nobody knew was there. Write down:
+
+- **Every role and service** running on the box (IIS sites, SQL Server, file shares, print, scheduled tasks).
+- **Every application,** who uses it, and who can change it.
+- **Every integration:** other systems that connect to it, by name, IP address or shared folder.
+- **Certificates and licenses** that expire or are tied to the machine.
+- **The backups,** and the date someone last restored one.
+
+That list turns a scary weekend into a plan.
+
+## The honest tradeoff
+
+If the server is a domain controller, a file server or a print server, you don't need a software company. Call your IT provider; that's their bread and butter, and they'll do it well.
+
+If the server runs a custom application, an old database or an internal web portal that the business depends on, the operating system is the easy part. The app needs someone who can read its code, test it against the new environment and, where it makes sense, rebuild it properly. That's our side of the job, covered in [legacy software modernization](/legacy-software-modernization). Old PHP sitting on the same server? Read [PHP 8.2 end of life](/blog/php-8-2-end-of-life) too, and consider [ongoing maintenance](/app-maintenance) so the next end date doesn't arrive as a surprise.
+
+PHOENIX had a good run. Let it retire.
+
+*Got an application stuck on Windows Server 2016? [Send us what's on it](/legacy-software-modernization) and you'll get a written migration plan and a fixed-price proposal within 1 to 2 days.*

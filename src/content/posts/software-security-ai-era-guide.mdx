@@ -1,0 +1,117 @@
+---
+title: "Software security in the AI era: the 2027 guide for business owners"
+description: "Software security in the AI era, for business owners: what changed in 2026, the threats that reach companies like yours, and a 2027 plan in priority order."
+date: 2026-12-10
+tags: ["Security", "AI", "Guide", "Modernization"]
+hub: app-security
+targetKeyword: "software security in the ai era"
+secondaryKeywords: ["software security for small business", "ai cyber threats 2027", "ai-enabled cyber attacks", "how to protect business software", "cybersecurity priorities 2027", "app security for business owners", "security plan for software companies"]
+relatedService: "/services/security-and-modernization"
+relatedServiceLabel: "Security & modernization"
+faqs:
+  - question: "How has AI changed software security?"
+    answer: "It made finding vulnerabilities fast and cheap, for defenders and attackers alike. In 2026 Anthropic reported that partners using one AI model had found more than ten thousand serious vulnerabilities in widely used software, and IBM found that one in four malicious breaches were AI-enabled. Fixing still takes engineers, so the speed of applying fixes now matters most."
+  - question: "What are the biggest software security risks for businesses in 2027?"
+    answer: "Apps built quickly with AI tools that leave databases open, leaked API keys, poisoned open-source packages, software running on end-of-life versions, AI assistants that can be manipulated through content they read, deepfake payment fraud, and new reporting duties such as the EU Cyber Resilience Act for companies that sell software in Europe."
+  - question: "Where should a small business start with software security?"
+    answer: "With an inventory: what software you run, who built it, what versions it's on and where the data lives. Then move anything off end-of-life versions, turn on MFA for every admin account, check who can access which data, and make sure your backups restore. Those steps cover a large share of real-world risk for little cost."
+  - question: "Do I need a penetration test or a security audit?"
+    answer: "If a customer contract or certification asks for a penetration test, get one from a certified firm. If you want to know what's wrong and fix it, a security review of your code and configuration finds more of the design problems. Many companies do a review and fixes first, then a penetration test that has less to find."
+  - question: "Can anyone promise that my software won't be hacked?"
+    answer: "No, and be wary of anyone who says otherwise. Good security reduces the chance of a breach and limits the damage when something goes wrong. The honest goal is fewer, smaller incidents that you notice quickly and recover from cleanly."
+  - question: "Who should handle software security in a small company?"
+    answer: "Split it by job. Your IT provider handles laptops, email and staff accounts. A software team handles the code, databases, cloud setup and upgrades of the apps you run. A certified testing firm handles formal penetration tests, and a lawyer handles regulation. Someone inside the company should own the overall list."
+---
+
+AI finds the holes in minutes. Fixing them still takes an engineer. That's this whole guide in two sentences. The rest is detail, and the detail is where the money is.
+
+Here's the short answer. Software security in the AI era comes down to speed and basics. Vulnerabilities are now found faster than ever, by defenders and attackers both, so the companies that do well in 2027 are the ones that can apply fixes quickly and have the basics in place: they know what software they run, stay on supported versions, control who can reach which data, protect their keys and admin accounts, keep backups that restore, put limits on AI features, enforce payment checks, and know their regulatory deadlines. This guide covers each, in priority order, and links to the detailed guides.
+
+## What changed in 2026: finding got cheap
+
+For decades, finding a serious vulnerability took a skilled person a lot of time. That scarcity quietly protected a lot of mediocre software. In 2026 it ended.
+
+- In April 2026 Anthropic launched [Project Glasswing](https://www.anthropic.com/glasswing), giving major tech companies and open-source maintainers an unreleased model to hunt for bugs. By its 22 May update, the roughly 50 partners had found more than ten thousand high- or critical-severity vulnerabilities. Of the 530 serious bugs Anthropic had itself reported by then, 75 had been patched. We unpack what that means in [Project Glasswing for app owners](/blog/project-glasswing-app-owners).
+- IBM's [2026 Cost of a Data Breach report](https://www.ibm.com/reports/data-breach) found one in four malicious breaches were AI-enabled, costing an average of $6 million each.
+- In [BCG's December 2025 survey](https://www.bcg.com/press/18december2025-ai-cyber-threats-outpacing-defense-capabilities) of 500 senior leaders, 60% believed their company had faced an AI-powered attack in the past year, and only 7% said they used AI in their defense.
+
+Put those together and the shape is clear. The bottleneck has moved from finding problems to fixing them. A business that takes a quarter to apply a security update is now slower than the people looking for it.
+
+## The threats that actually reach businesses like yours
+
+Forget the movie version. These are the ones showing up in 2026's reports.
+
+**Apps built fast, with the doors open.** AI app builders and coding agents produce working software quickly, and leave databases readable by anyone surprisingly often. A passive scan in August 2026 found 57% of reachable Supabase-backed vibe-coded apps allowed tables to be read without logging in. Start with the [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist).
+
+**Leaked keys and surprise bills.** API keys shipped in website or app code get found and abused, sometimes for data, sometimes just to run up an AI bill on your account. The [Flutter and FlutterFlow security checklist](/blog/flutter-app-security-checklist) covers the mobile side.
+
+**Poisoned packages.** Through 2026, self-spreading worms hit the npm registry repeatedly, publishing poisoned versions of popular packages to steal developer tokens. Your app is mostly other people's code, so this is your problem too. See [app maintenance in 2027](/blog/app-maintenance-2027-deadlines).
+
+**Software past its end date.** PHP 8.2 stops getting security fixes on 31 December 2026, and Windows Server 2016 on 12 January 2027. Old software doesn't break. It just stops being patched. Read [PHP 8.2 end of life](/blog/php-8-2-end-of-life) and [Windows Server 2016 end of support](/blog/windows-server-2016-end-of-support).
+
+**AI assistants that can be talked into things.** Chatbots and agents with access to your data can be manipulated through content they read. [Prompt injection explained](/blog/prompt-injection-explained) covers how, and the design fixes that work.
+
+**Deepfake payment fraud.** A cloned voice or a fake video call asking finance for an urgent transfer. The fix is process, built into how you pay: [deepfake CEO fraud](/blog/deepfake-ceo-fraud).
+
+**Rules with deadlines.** If you sell apps or software in the EU, the Cyber Resilience Act's reporting duties already apply: [does the CRA apply to your app?](/blog/cyber-resilience-act-apps)
+
+## Your 2027 security plan, in priority order
+
+**1. Make the inventory.** Every app, website, server and SaaS tool the business depends on: who built it, what versions it runs, where its data lives, and who has admin access. Most companies discover at least one system nobody remembered owning.
+
+**2. Get off end-of-life software.** Anything past its support date goes to the top of the list. Upgrade where you can, rebuild in stages where you can't, and pay for extended support only as a bridge with an end date.
+
+**3. Check who can reach which data.** Database rules, API permissions and admin panels. "Logged in" isn't the same as "allowed", and that gap is where most real data leaks start.
+
+**4. Protect keys and admin accounts.** MFA on every admin account, including hosting, code, domain and payment dashboards. Secrets out of code and into a secrets store. Rotate anything that was ever exposed.
+
+**5. Make updating routine.** Dependency alerts switched on, small updates every month, tests around login, payments and data access so updates are safe to ship, and a fast lane for urgent security fixes.
+
+**6. Backups that restore.** Automated, stored separately from the systems they protect, and actually restored on a schedule. Ransomware turns untested backups into a very expensive surprise.
+
+**7. Put limits on AI.** Every AI feature gets the least access its job needs, human approval for risky actions, rate limits and spending caps.
+
+**8. Lock down how money leaves.** Second approvals above a limit and verified bank-detail changes, enforced by your systems rather than remembered by people.
+
+Then, once those are moving: a security review of your most important app, a penetration test if a customer or certification asks for one, and a look at any regulation that applies to what you sell.
+
+## What to do yourself, and who to call
+
+| Job | Who usually does it |
+|---|---|
+| Laptops, phones, email security, staff accounts | Your IT provider |
+| Code, databases, cloud setup, upgrades and fixes in your apps | A software team (in-house or outside) |
+| Formal penetration tests for contracts and certifications | A certified testing firm |
+| How regulation applies to you | A lawyer or compliance adviser |
+| Owning the overall list and the priorities | Someone inside your company |
+
+The last row matters most. Security work spread across four outside parties with nobody inside owning the list is how important things fall through the gaps.
+
+## Five questions to ask your developer or agency
+
+1. What versions are our systems on, and when does each stop getting security fixes?
+2. If a critical vulnerability is announced tomorrow, how quickly can a fix reach production?
+3. Who has admin access to our hosting, code and databases, and is MFA on for all of them?
+4. When were our backups last restored?
+5. What can our AI features see and do, and what stops them doing more?
+
+Vague answers aren't a disaster. They're a to-do list.
+
+## The honest tradeoff
+
+We fix, harden and upgrade software: security reviews, vulnerability fixes, legacy modernization, AI guardrails and monthly maintenance. We don't sell penetration tests, endpoint protection or legal advice, and we'll tell you when one of those is what you actually need.
+
+Nobody can honestly promise that your software will never be breached. What good security does is make incidents rarer and smaller, and make sure you notice them quickly and recover cleanly. Anyone promising more is selling something.
+
+## Guides by topic
+
+- [Securing AI-built apps](/blog/topic/vibe-coding-security): Lovable, Bolt, Replit and Cursor apps, Supabase and Firebase rules.
+- [App security for owners](/blog/topic/app-security): audits, pentest reports, mobile apps and the basics.
+- [AI agent and chatbot security](/blog/topic/ai-security): prompt injection, MCP and data leaks.
+- [Upgrades and end-of-life software](/blog/topic/upgrades-maintenance): deadlines, upgrade paths and maintenance.
+- [Deepfakes and payment fraud](/blog/topic/business-fraud): the scams aimed at businesses, and the controls that stop them.
+- [Security rules and regulations](/blog/topic/security-compliance): the Cyber Resilience Act and friends, in plain English.
+
+AI finds the holes in minutes. Fixing them still takes an engineer. Better that the engineer works for you.
+
+*Not sure where your software stands? [Tell us what you run](/services/security-and-modernization) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

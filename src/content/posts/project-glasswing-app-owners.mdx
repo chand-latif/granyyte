@@ -1,0 +1,72 @@
+---
+title: "AI now finds bugs faster than teams can fix them: Project Glasswing for app owners"
+description: "What is Project Glasswing, and what does AI finding thousands of vulnerabilities mean for your app? The plain version, and the five things to change now."
+date: 2026-12-10
+tags: ["Security", "AI", "Vulnerabilities"]
+hub: app-security
+targetKeyword: "what is project glasswing"
+secondaryKeywords: ["project glasswing", "claude mythos preview", "ai vulnerability discovery", "ai finding software vulnerabilities", "patch management for small business", "dependency updates", "vulnerability backlog"]
+relatedService: "/vulnerability-remediation"
+relatedServiceLabel: "Vulnerability remediation"
+faqs:
+  - question: "What is Project Glasswing?"
+    answer: "Project Glasswing is an Anthropic program launched in April 2026 that gives a group of large technology companies and open-source organizations access to an unreleased AI model, Claude Mythos Preview, to find and fix security vulnerabilities in widely used software. Anthropic also committed usage credits and donations to open-source security groups."
+  - question: "How many vulnerabilities has Project Glasswing found?"
+    answer: "In its update of 22 May 2026, Anthropic said its roughly 50 partners had found more than ten thousand high- or critical-severity vulnerabilities. Of the 530 serious bugs Anthropic itself had reported to maintainers at that point, 75 had been patched."
+  - question: "Does Project Glasswing scan my app?"
+    answer: "No. It focuses on widely used software, such as operating systems, browsers and open-source libraries. Your own application code isn't part of it. What does affect you is that the libraries your app depends on will receive more security fixes, and you need to apply them."
+  - question: "What should app owners do about AI finding vulnerabilities faster?"
+    answer: "Make updating cheap and routine. Keep a list of what your app depends on, turn on automated dependency alerts, add tests around login, payments and data access so updates are safe to ship, stay on supported versions of your platform, and make sure someone owns security fixes with a fast path to production."
+  - question: "Can attackers use AI to find vulnerabilities too?"
+    answer: "Yes. IBM's 2026 Cost of a Data Breach report found that one in four malicious breaches were AI-enabled. The same kind of tools that help defenders find bugs can help attackers, which is why the speed of applying fixes matters more than it used to."
+---
+
+For about thirty years, the hard part of software security was finding the holes. In 2026 AI made that part cheap. Fixing them didn't get the memo.
+
+Here's the short answer. Project Glasswing is an Anthropic program, launched in April 2026, that lets big technology companies and open-source maintainers use an unreleased AI model to find and fix vulnerabilities in widely used software. It found them by the thousand. For app owners, the lesson isn't "panic". It's that security fixes for the libraries you depend on will keep arriving faster, and your ability to apply them quickly now matters more than almost anything else.
+
+## What is Project Glasswing, in plain English
+
+Anthropic gave early access to a model called Claude Mythos Preview to a group of partners that includes AWS, Apple, Google, Microsoft, Cisco, CrowdStrike and the Linux Foundation, plus dozens of organizations that maintain critical software. The idea: let defenders use the model to find bugs in the code everyone relies on before attackers find them. You can read Anthropic's own description on the [Project Glasswing page](https://www.anthropic.com/glasswing).
+
+The numbers from Anthropic's update on 22 May 2026 are the interesting part:
+
+- **More than ten thousand** high- or critical-severity vulnerabilities found by roughly 50 partners.
+- **530** serious bugs reported to maintainers by Anthropic itself at that point.
+- **75** of those 530 patched.
+
+Read that last pair again. Finding 530 serious bugs is now a project. Fixing them is a queue. Anthropic called that imbalance "a major challenge for cybersecurity", which is a polite way of saying the maintainers have a lot of homework.
+
+## Why this lands on your desk too
+
+Your app is mostly other people's code. A typical web or mobile app pulls in hundreds of open-source packages, and those packages are exactly what programs like Glasswing examine. Three things follow:
+
+**1. More security updates, more often.** Every bug found and fixed upstream becomes an update you need to install. If your dependencies are two years out of date, you can't take this month's fix without taking two years of other changes with it.
+
+**2. A published fix is also a map.** When a library ships a security fix, attackers can compare the old and new code to see exactly what was wrong. The window between "fix released" and "people are exploiting it" is when unpatched apps get hit.
+
+**3. Attackers have AI too.** IBM's [2026 Cost of a Data Breach report](https://www.ibm.com/reports/data-breach) found that one in four malicious breaches were AI-enabled, and those cost an average of $6 million. The tools that help defenders find bugs aren't exclusive to defenders.
+
+Notice what's missing from that list: your own code. Glasswing looks at shared, widely used software. The custom code that runs your business, including whatever an AI assistant wrote for you last spring, isn't on anyone's list unless you put it there.
+
+## The five changes worth making now
+
+**1. Know what you run.** A list of your app's dependencies and their versions. Your package manager already has it (`package.json`, `composer.json`, `pubspec.yaml`), and a software bill of materials (SBOM) makes it formal. You can't patch what you can't see.
+
+**2. Turn on alerts.** Dependabot, Renovate or your platform's equivalent will tell you when a dependency has a known vulnerability. Free, ten minutes to set up, and the most useful security tool most small teams aren't using.
+
+**3. Make updating boring.** Updates feel dangerous when nothing tests them. A handful of automated tests around login, payments and data access turns "we're scared to update" into "the tests passed, ship it". Small updates every month beat one terrifying upgrade a year.
+
+**4. Stay on supported versions.** Libraries only fix supported versions of your platform. If you're on an end-of-life runtime, you're cut off from upstream fixes entirely (see [PHP 8.2 end of life](/blog/php-8-2-end-of-life) if that's you).
+
+**5. Give security fixes a fast lane.** Someone owns the alerts, decides what's urgent, and can get a fix to production the same week. Not the same quarter.
+
+## The honest tradeoff
+
+You probably don't need to buy an AI security scanner. Most small teams already have more known findings than they can fix: a page of Dependabot alerts, last year's [pentest report](/blog/pentest-report-findings-fix), a customer's security questionnaire with three uncomfortable "no" answers. Adding more findings to a queue nobody works through is just a more expensive way of not fixing things.
+
+Spend on the fixing side first. That might be your own developers with protected time, a [maintenance plan](/app-maintenance) that applies updates every month, or a team like ours that works through the backlog for you.
+
+Finding got cheap. Fixing is still the bill. Better to pay it on your schedule than on an attacker's.
+
+*Sitting on a backlog of findings or alerts? [Send them over](/vulnerability-remediation) and you'll get a fixed-price proposal to clear them within 1 to 2 days.*

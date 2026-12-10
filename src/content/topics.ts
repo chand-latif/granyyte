@@ -122,6 +122,116 @@ export const topics: Topic[] = [
     relatedService: "/services/custom-software",
     relatedServiceLabel: "See our custom software service",
   },
+  // Security & modernization hubs (Chand, 2026-12-10). International. Follow
+  // the "Security & modernization copy rules" in CLAUDE.md: no project names.
+  {
+    slug: "vibe-coding-security",
+    name: "Securing AI-built apps",
+    metaTitle: "Vibe Coding Security: Guides to Securing AI-Built Apps",
+    metaDescription:
+      "Practical guides to securing apps built with Lovable, Bolt, Replit and Cursor: Supabase RLS, exposed keys, missing auth checks and what to fix before launch.",
+    title: "Securing apps that",
+    accent: "AI built for you.",
+    headerDescription:
+      "Lovable, Bolt, Replit and Cursor get an app working in an afternoon. These guides cover what they leave open, and how to close it before real users arrive.",
+    intro: [
+      "AI app builders have done something remarkable: people who've never written code are shipping real products. The catch is that a working app and a safe app are different things, and the difference doesn't show up in the demo. It shows up when a stranger opens the browser's developer tools.",
+      "These guides cover the gaps that keep appearing in AI-built apps: database rules that let anyone read everything, secret keys shipped to the browser, routes that check you're logged in but not whether you're allowed, payment webhooks nobody verified, and AI features with no rate limits. Each one explains how to check your own app, in plain language.",
+      "We use AI coding agents every day and fix vibe-coded apps for clients, so none of this is anti-AI. It's the review step the tools skip. If you'd rather someone else did it, that's what our vibe-coded app rescue is for.",
+    ],
+    relatedService: "/fix-vibe-coded-app",
+    relatedServiceLabel: "Get your vibe-coded app fixed",
+  },
+  {
+    slug: "app-security",
+    name: "App security for owners",
+    metaTitle: "App Security Guides for Founders and Business Owners",
+    metaDescription:
+      "Plain-English app security for founders and owners: audits vs pentests, leaked keys, dependency attacks, backups, MFA and what to do when something goes wrong.",
+    title: "App security,",
+    accent: "minus the jargon.",
+    headerDescription:
+      "Security guides for the people who own the app and sign off the budget, written so you can act on them without a security degree.",
+    intro: [
+      "Most security writing is aimed at security teams. Most apps don't have one. They have a founder, a developer or two, maybe an agency, and a vague feeling that someone should be checking this. These guides are for that feeling.",
+      "They cover what an audit should include and what it won't, the difference between an audit and a penetration test, leaked keys and what to do in the first hour, the npm attacks that hit developers in 2026, backups that actually restore, MFA and single sign-on, and the moment you realize something has already gone wrong.",
+      "Every guide says what you can check yourself, for free, before you pay anyone, including us. When the answer is to bring in a certified tester or your IT provider instead, we say that too.",
+    ],
+    relatedService: "/app-security-audit",
+    relatedServiceLabel: "Get a security review of your app",
+  },
+  {
+    slug: "ai-security",
+    name: "AI agent and chatbot security",
+    metaTitle: "AI Agent and Chatbot Security Guides: Prompt Injection, MCP and Data Leaks",
+    metaDescription:
+      "How AI chatbots and agents get tricked, leak data or overreach, and the design fixes that stop it: prompt injection, MCP, least privilege and human approval.",
+    title: "AI that does",
+    accent: "what you meant.",
+    headerDescription:
+      "Prompt injection, MCP, chatbots that leak, agents that overreach. What actually goes wrong with AI features, and the plain engineering that prevents it.",
+    intro: [
+      "An AI chatbot that answers questions from your help docs is low risk. An agent that can read customer records, send emails or call your APIs is a new kind of user, one that believes most of what it reads. That's the whole problem in one sentence.",
+      "These guides explain prompt injection without the hype, what connecting tools over MCP really exposes, how to keep one customer's data out of another customer's chat, when an agent should need a person's approval, and what to log so you can see what it did.",
+      "We build AI features into apps and put guardrails on them for clients, and the lesson keeps repeating: the fix is rarely a cleverer prompt. It's least access, untrusted input treated as untrusted, and a person in the loop for anything that matters.",
+    ],
+    relatedService: "/ai-agent-security",
+    relatedServiceLabel: "Secure your AI agent or chatbot",
+  },
+  {
+    slug: "upgrades-maintenance",
+    name: "Upgrades and end-of-life software",
+    metaTitle: "End-of-Life Software and Upgrade Guides for App Owners",
+    metaDescription:
+      "End-of-life dates, upgrade paths and modernization guides: PHP, .NET, Node.js, Windows Server, AngularJS, Xamarin, and the app store deadlines you can't skip.",
+    title: "Software gets old.",
+    accent: "Plan for it.",
+    headerDescription:
+      "End-of-life dates, upgrade paths and app store deadlines, with what each one means for the app or system you run.",
+    intro: [
+      "Every framework, language and operating system your software runs on has a date after which it stops getting security fixes. Nothing breaks on that date. The app keeps running, quietly collecting vulnerabilities that will never be patched, until the day one of them matters.",
+      "These guides track those dates and explain the way forward: PHP, .NET and Node.js versions, Windows Server, old Access and VB6 systems, AngularJS front ends, Xamarin apps, and the yearly Apple and Google requirements that decide whether your next app update can ship at all.",
+      "We upgrade and rebuild legacy systems for clients, and our advice usually starts smaller than people expect. An upgrade beats a rewrite whenever it can get you to a supported version. When it can't, rebuild in stages, never in one weekend.",
+    ],
+    relatedService: "/legacy-software-modernization",
+    relatedServiceLabel: "Modernize your legacy system",
+  },
+  {
+    slug: "business-fraud",
+    name: "Deepfakes and payment fraud",
+    metaTitle: "Business Fraud Guides: Deepfake CEO Fraud, Fake Invoices and Payment Controls",
+    metaDescription:
+      "How deepfake calls, fake invoices and bank-detail change scams target businesses, and the payment approval and verification controls that stop them.",
+    title: "Fraud that targets",
+    accent: "your business.",
+    headerDescription:
+      "Deepfake CEO calls, fake invoices and changed bank details. How the scams aimed at companies work, and the controls that make them fail.",
+    intro: [
+      "The scams aimed at businesses aren't cleverer than the ones aimed at individuals. They're bigger. A cloned voice of the managing director, an email from a supplier whose bank account has suddenly changed, an invoice that looks exactly like last month's. One rushed payment can cost more than a year of profit.",
+      "These guides explain how each scam works and, more usefully, the process controls that stop it: second approvals above a limit, verifying bank-detail changes through contacts already on file, call-backs to known numbers, and building those rules into the systems your team uses so they can't be skipped.",
+      "We write consumer scam guides too, and the lesson carries over: you can't rely on spotting the fake. You rely on a process that works even when the fake is perfect.",
+    ],
+    relatedService: "/deepfake-fraud-prevention",
+    relatedServiceLabel: "Build fraud controls into your payments",
+  },
+  {
+    slug: "security-compliance",
+    name: "Security rules and regulations",
+    metaTitle: "Security Regulation Guides: Cyber Resilience Act, SOC 2, PCI DSS and More",
+    metaDescription:
+      "Plain-English guides to the security rules software makers face: the EU Cyber Resilience Act, SOC 2, PCI DSS, the EU AI Act and cyber insurance requirements.",
+    title: "Security rules,",
+    accent: "in plain English.",
+    headerDescription:
+      "The Cyber Resilience Act, SOC 2, PCI DSS, the EU AI Act and what insurers now ask for. What each one means for the people building and selling software.",
+    intro: [
+      "Regulation used to be something large companies worried about. Now a two-person team selling an app in Europe has reporting duties under the Cyber Resilience Act, a startup's first enterprise customer sends a security questionnaire, and the cyber insurance form asks for proof rather than promises.",
+      "These guides translate those rules into engineering terms: what has to exist in your code, pipeline and processes, which deadlines are real (some have moved), and what evidence you'll be asked for. Each one links to the official text so you can check our reading.",
+      "They're plain-English summaries, not legal advice. Your lawyer or auditor decides how a rule applies to you. We build what they say is needed.",
+    ],
+    relatedService: "/cyber-resilience-act-compliance",
+    relatedServiceLabel: "Get ready for the Cyber Resilience Act",
+  },
   {
     slug: "sialkot-business",
     name: "Software for Sialkot businesses",

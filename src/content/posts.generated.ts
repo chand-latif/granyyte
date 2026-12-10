@@ -6,6 +6,677 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "app-maintenance-2027-deadlines",
+    "title": "App maintenance in 2027: the store deadlines and updates you can't skip",
+    "description": "App store requirements for 2027: Google Play's foldable baseline and API 37, Apple's yearly Xcode minimum, end-of-life dates and the monthly maintenance checklist.",
+    "date": "2026-12-10",
+    "readingTime": "6 min read",
+    "tags": [
+      "Maintenance",
+      "App Store",
+      "Google Play",
+      "Security"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": "app store requirements 2027",
+    "relatedService": "/app-maintenance",
+    "relatedServiceLabel": "App maintenance",
+    "faqs": [
+      {
+        "question": "What are the Google Play requirements for 2027?",
+        "answer": "Two big ones have been announced. From April 2027, new apps and updates need to meet Google's baseline large-screen quality level, which it calls adaptive ready, and store listings need foldable screenshots. In August 2027, new apps and updates must target Android 17 (API level 37). Check the Play Console and Google's policy pages for the exact dates."
+      },
+      {
+        "question": "What is the current Google Play target API requirement?",
+        "answer": "Since 31 August 2026, new apps and app updates must target Android 16 (API level 36), with an extension to 1 November 2026 available on request. Existing apps that target below API level 35 stop being offered to new users on devices running newer Android versions."
+      },
+      {
+        "question": "Which Xcode version do I need to upload to the App Store?",
+        "answer": "Since 28 April 2026, apps uploaded to App Store Connect must be built with Xcode 26 and the iOS 26 SDK or later. Apple has raised this minimum every spring for the last three years, so expect another increase in 2027 and check Apple's upcoming requirements page."
+      },
+      {
+        "question": "What happens if I miss a Google Play or App Store deadline?",
+        "answer": "Your app usually stays in the store, but you can't publish an update until you meet the new requirement. That turns an urgent bug fix into a forced upgrade project at the worst possible moment. On Google Play, apps that fall too far behind on target API also stop being shown to new users on newer devices."
+      },
+      {
+        "question": "What does monthly app maintenance include?",
+        "answer": "Dependency and security updates, a check of new store requirements and policy emails, error and uptime monitoring, renewals for certificates and domains, regular backup restore tests, and small fixes. For mobile apps it also means keeping the build tools current so an update can ship on short notice."
+      },
+      {
+        "question": "How often should an app be updated?",
+        "answer": "Security fixes as soon as they're available, dependencies in small batches every month, and the build toolchain at least once a year ahead of the store deadlines. A small, stable app can get by with a quarterly check, but never skip the yearly store deadline cycle."
+      }
+    ],
+    "secondaryKeywords": [
+      "google play target api 37",
+      "google play foldable requirement april 2027",
+      "xcode version required for app store",
+      "google play target api deadline",
+      "mobile app maintenance checklist",
+      "16 kb page size google play",
+      "app maintenance plan"
+    ]
+  },
+  {
+    "slug": "cyber-resilience-act-apps",
+    "title": "Does the EU Cyber Resilience Act apply to your app?",
+    "description": "Does the Cyber Resilience Act apply to my app? A plain-English scope test for mobile, desktop and SaaS products, the 2026 and 2027 deadlines, and what to do first.",
+    "date": "2026-12-10",
+    "readingTime": "5 min read",
+    "tags": [
+      "Compliance",
+      "EU",
+      "Cyber Resilience Act",
+      "Security"
+    ],
+    "hub": "security-compliance",
+    "targetKeyword": "does the cyber resilience act apply to my app",
+    "relatedService": "/cyber-resilience-act-compliance",
+    "relatedServiceLabel": "Cyber Resilience Act readiness",
+    "faqs": [
+      {
+        "question": "Does the Cyber Resilience Act apply to mobile apps?",
+        "answer": "Generally yes, when the app is made available on the EU market in the course of a commercial activity, which includes paid apps, subscriptions, in-app purchases and many free apps that support a business. Free, non-commercial open source is treated differently. Confirm your specific case with a lawyer, because the details of how you monetize can matter."
+      },
+      {
+        "question": "Does the Cyber Resilience Act apply to SaaS?",
+        "answer": "Mostly no. Software delivered purely as an online service generally falls outside the CRA, and is more likely to be covered by other rules such as NIS2 and GDPR. The exception is remote data processing that a product with digital elements needs to work, such as the cloud backend of a connected device or an app, which is covered as part of that product."
+      },
+      {
+        "question": "Does the Cyber Resilience Act apply to companies outside the EU?",
+        "answer": "Yes, if they make products available on the EU market. The CRA is about where the product is sold, not where the maker is based. A company in the US, the UK or Pakistan selling an app to EU users has the same obligations as an EU company, and importers and distributors have duties too."
+      },
+      {
+        "question": "When does the Cyber Resilience Act apply?",
+        "answer": "In two stages. The duty to report actively exploited vulnerabilities and severe incidents has applied since 11 September 2026, including for products already on the market. The main obligations, covering security requirements, vulnerability handling, documentation and conformity assessment, apply from 11 December 2027."
+      },
+      {
+        "question": "How long do I have to provide security updates under the CRA?",
+        "answer": "For the support period you define, which should reflect how long the product is expected to be used and, as a rule, be at least five years unless the product's expected use is shorter. Security updates during that period need to be provided, and made available for a set time after release. Agree the period with your lawyer."
+      },
+      {
+        "question": "What happens if my app doesn't comply with the Cyber Resilience Act?",
+        "answer": "Market authorities can require corrective action or withdraw the product from the EU market, and fines can reach 15 million euros or 2.5% of worldwide annual turnover, whichever is higher, for breaches of the core security requirements and the vulnerability and reporting duties. Lower tiers apply to other breaches."
+      }
+    ],
+    "secondaryKeywords": [
+      "cyber resilience act mobile apps",
+      "cyber resilience act software",
+      "does the cra apply to saas",
+      "cyber resilience act requirements",
+      "cyber resilience act fines",
+      "cyber resilience act deadlines",
+      "cra sbom requirement",
+      "cyber resilience act non eu companies"
+    ]
+  },
+  {
+    "slug": "deepfake-ceo-fraud",
+    "title": "Deepfake CEO fraud: how it works, and the payment controls that stop it",
+    "description": "Deepfake CEO fraud uses cloned voices and fake video calls to push urgent payments. How the scam works, the real cases, and the approval controls that stop it.",
+    "date": "2026-12-10",
+    "readingTime": "6 min read",
+    "tags": [
+      "Fraud",
+      "Deepfakes",
+      "Payments",
+      "Security"
+    ],
+    "hub": "business-fraud",
+    "targetKeyword": "deepfake ceo fraud",
+    "relatedService": "/deepfake-fraud-prevention",
+    "relatedServiceLabel": "Deepfake fraud prevention",
+    "faqs": [
+      {
+        "question": "What is deepfake CEO fraud?",
+        "answer": "Deepfake CEO fraud is when criminals impersonate a senior executive using an AI-cloned voice, a fake video call or a convincing email, to get an employee to send money or data urgently and quietly. It's a modern form of business email compromise, with the added realism of a familiar face and voice."
+      },
+      {
+        "question": "How much money is lost to CEO fraud and business email compromise?",
+        "answer": "The FBI's 2025 Internet Crime Report, published in April 2026, recorded about 3.04 billion dollars in business email compromise losses from 24,768 complaints, up from 2.77 billion in 2024. Figures reported by Fortune in March 2026 put deepfake fraud at 1.1 billion dollars drained from US corporate accounts in 2025."
+      },
+      {
+        "question": "How do you stop deepfake CEO fraud?",
+        "answer": "With process rather than detection. Require a second approver for payments above a set amount, verify any new or changed bank details through a contact already on file, call back on known numbers rather than ones supplied in the request, treat secrecy and urgency as warning signs, and build those rules into your payment systems so they can't be skipped."
+      },
+      {
+        "question": "Can you detect a deepfake video call?",
+        "answer": "Sometimes. Odd lighting, stiff movement, lip sync problems and a refusal to do something unscripted, like turning the head or answering a personal question, can give fakes away. But the technology improves constantly, so detection can't be your only defense. A payment rule that requires a call-back works whether or not anyone spots the fake."
+      },
+      {
+        "question": "What should an employee do if they get an urgent payment request from the CEO?",
+        "answer": "Pause, then verify through a channel they already trust: call the executive on the number in the company directory, or ask a second approver. Never use contact details from the request itself. Companies should tell staff in writing that checking will never get them in trouble, whoever the request seems to come from."
+      },
+      {
+        "question": "Is deepfake fraud a risk for small businesses?",
+        "answer": "Yes, and often more so, because one person may handle payments with no second approver. The good news is that the controls scale down well. A written two-person rule above a limit and a list of verified supplier contacts cover most of the risk without any new software."
+      }
+    ],
+    "secondaryKeywords": [
+      "ceo fraud",
+      "deepfake ceo scam",
+      "deepfake video call scam company",
+      "arup deepfake fraud",
+      "how to prevent deepfake fraud",
+      "voice cloning ceo scam",
+      "deepfake fraud statistics"
+    ]
+  },
+  {
+    "slug": "flutter-app-security-checklist",
+    "title": "Mobile app security checklist for Flutter and FlutterFlow apps",
+    "description": "A Flutter app security checklist: keys inside the app, Firebase and Supabase rules, secure storage, App Check, obfuscation, and the FlutterFlow settings that matter.",
+    "date": "2026-12-10",
+    "readingTime": "6 min read",
+    "tags": [
+      "Security",
+      "Flutter",
+      "FlutterFlow",
+      "Firebase"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "flutter app security checklist",
+    "relatedService": "/mobile-app-security",
+    "relatedServiceLabel": "Mobile app security",
+    "faqs": [
+      {
+        "question": "How do I secure a Flutter app?",
+        "answer": "Treat everything inside the app as public. Keep secret keys on a server, lock down Firebase or Supabase rules so users only reach their own data, store tokens in secure storage, add Firebase App Check and rate limits against abuse, obfuscate release builds, and keep dependencies current. Most of the real protection lives in the backend."
+      },
+      {
+        "question": "Is it safe to put API keys in a Flutter app?",
+        "answer": "Only keys designed to be public, such as Firebase's client configuration, a Supabase publishable key or a Maps key, and those should be restricted to your app and the APIs it needs. Keys that grant real power, such as AI provider keys, payment secret keys or a Supabase secret key, must stay on a server."
+      },
+      {
+        "question": "Is FlutterFlow secure?",
+        "answer": "FlutterFlow produces normal Flutter code, so an app built with it is as secure as its backend rules and configuration. The common gaps are Firestore or Supabase rules left too open, API calls made from the app with secret keys instead of being marked private, and custom code that skips the checks set up in the visual builder."
+      },
+      {
+        "question": "Does Flutter obfuscation protect my app?",
+        "answer": "It makes reverse engineering slower and more tedious, which is worth having, but it doesn't hide secrets. Strings, endpoints and keys can still be extracted from an obfuscated app. Build with --obfuscate and --split-debug-info, keep the symbol files for crash reports, and keep real secrets off the device entirely."
+      },
+      {
+        "question": "What is Firebase App Check and do I need it?",
+        "answer": "App Check lets Firebase services confirm that requests come from your genuine app on a real device, using Play Integrity on Android and App Attest or DeviceCheck on Apple platforms. It cuts abuse from scripts and modified apps. It doesn't replace security rules, because a genuine app can still be used by a malicious user."
+      },
+      {
+        "question": "Do I need certificate pinning in my Flutter app?",
+        "answer": "Most apps don't. Pinning helps apps that move money, handle health data or protect high-value accounts, but it adds maintenance: when a certificate changes and the pins aren't updated, the app stops connecting. For most apps, correct backend rules and keeping secrets off the device do far more."
+      }
+    ],
+    "secondaryKeywords": [
+      "flutterflow security",
+      "is flutterflow secure",
+      "firebase security rules best practices",
+      "flutter secure storage",
+      "flutter obfuscation",
+      "firebase app check flutter",
+      "flutter security best practices",
+      "owasp masvs"
+    ]
+  },
+  {
+    "slug": "pentest-report-findings-fix",
+    "title": "Got a pentest report? How to turn the findings into fixes",
+    "description": "How to fix penetration test findings: read the report in the right order, group by root cause, rank by real risk, fix properly, document it and pass the retest.",
+    "date": "2026-12-10",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Vulnerabilities",
+      "Compliance"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "how to fix penetration test findings",
+    "relatedService": "/vulnerability-remediation",
+    "relatedServiceLabel": "Vulnerability remediation",
+    "faqs": [
+      {
+        "question": "What should I do after receiving a penetration test report?",
+        "answer": "Read the executive summary and the scope first, then group the findings by root cause, rank them by real risk to your business, and agree an order. Fix critical findings first, test each fix, document what changed, and ask the testing firm for a retest so the findings can be formally closed."
+      },
+      {
+        "question": "How do I prioritize penetration test findings?",
+        "answer": "Start from the tester's severity rating, then adjust for your situation: how exposed the affected system is, how easy the issue is to exploit, and what data or money it could reach. A medium finding on your public login page can matter more than a high finding on an internal tool nobody outside can reach."
+      },
+      {
+        "question": "How long do I have to fix pentest findings?",
+        "answer": "It depends on your contracts and standards. Many companies set internal targets by severity, with critical issues handled first and fastest. If a customer contract, an auditor or a compliance framework sets deadlines, those win. Agree the order and timing in writing so everyone works to the same plan."
+      },
+      {
+        "question": "What is a pentest retest?",
+        "answer": "A follow-up check by the testing firm to confirm that reported findings are actually fixed. Many firms include one retest within a set period after the report. Send them a short note for each finding describing the change, so the retest is quick and the closed findings appear in an updated report."
+      },
+      {
+        "question": "Can I accept a pentest finding instead of fixing it?",
+        "answer": "Yes, if the risk is genuinely low for your situation or the fix costs far more than the risk it removes. Write down why, who decided, and when it will be reviewed again. Auditors and customers generally accept documented risk decisions. They don't accept findings that were silently ignored."
+      },
+      {
+        "question": "Who should fix penetration test findings?",
+        "answer": "The developers who can change the affected code and infrastructure, whether that's your own team or an outside firm. Keep the testers independent from the people fixing, so the retest is a genuine check. If your team is busy shipping features, bringing in help for the remediation is common."
+      }
+    ],
+    "secondaryKeywords": [
+      "pentest remediation",
+      "penetration test report remediation",
+      "pentest findings remediation plan",
+      "vulnerability remediation process",
+      "pentest retest",
+      "cvss severity explained",
+      "remediation evidence for auditors"
+    ]
+  },
+  {
+    "slug": "php-8-2-end-of-life",
+    "title": "PHP 8.2 end of life is 31 December 2026: what to do before it lands",
+    "description": "PHP 8.2 end of life is 31 December 2026. What stops, which version to move to, what usually breaks in the upgrade, and what to do if you can't make the date.",
+    "date": "2026-12-10",
+    "readingTime": "6 min read",
+    "tags": [
+      "Security",
+      "PHP",
+      "Upgrades"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": "php 8.2 end of life",
+    "relatedService": "/legacy-software-modernization",
+    "relatedServiceLabel": "Legacy software modernization",
+    "faqs": [
+      {
+        "question": "When is PHP 8.2 end of life?",
+        "answer": "PHP 8.2 stops receiving security fixes from the PHP project on 31 December 2026. Active support, meaning regular bug fixes, already ended on 31 December 2024. After the end-of-life date, any newly discovered vulnerability in PHP 8.2 stays unpatched."
+      },
+      {
+        "question": "Will my website stop working when PHP 8.2 reaches end of life?",
+        "answer": "No. Nothing switches off on 1 January 2027. The site keeps running exactly as before. What changes is that new security holes found in PHP 8.2 won't be fixed, and some hosts will start charging extra or moving you to a newer version on their own schedule."
+      },
+      {
+        "question": "Which PHP version should I upgrade to from 8.2?",
+        "answer": "PHP 8.4 is the sensible target for most sites: it has security support until the end of 2028 and broad support from WordPress, Laravel and the major libraries. PHP 8.5 (supported until the end of 2029) is a good choice if your code and plugins are current. PHP 8.6, released in November 2026, is very new, so check your dependencies first."
+      },
+      {
+        "question": "What breaks when upgrading from PHP 8.2 to 8.4?",
+        "answer": "Usually not much in your own code, and more in old plugins and libraries. The common issues are deprecation warnings that fill the logs, functions that relied on extensions removed from the core (PHP 8.4 moved IMAP out to PECL, for example), and abandoned plugins that were never updated for newer PHP versions."
+      },
+      {
+        "question": "How do I check which PHP version my site uses?",
+        "answer": "Look in your hosting control panel (often under a PHP version or MultiPHP section), run php -v on the server if you have shell access, or in WordPress open Tools then Site Health and check the Server section. Check the version the website itself runs as well as the command-line one, because they can differ."
+      },
+      {
+        "question": "Can I pay for extended PHP 8.2 security support?",
+        "answer": "Yes. A few commercial vendors and some hosts sell extended security fixes for end-of-life PHP versions. It's a reasonable bridge if an upgrade can't happen in time, but it's a cost that keeps recurring, and it doesn't help with plugins or frameworks that drop support for old PHP."
+      }
+    ],
+    "secondaryKeywords": [
+      "php 8.2 eol",
+      "php 8.2 security support",
+      "upgrade php 8.2 to 8.4",
+      "php supported versions",
+      "php 8.4 upgrade",
+      "php 8.6 release",
+      "wordpress php version",
+      "php end of life dates"
+    ]
+  },
+  {
+    "slug": "project-glasswing-app-owners",
+    "title": "AI now finds bugs faster than teams can fix them: Project Glasswing for app owners",
+    "description": "What is Project Glasswing, and what does AI finding thousands of vulnerabilities mean for your app? The plain version, and the five things to change now.",
+    "date": "2026-12-10",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "AI",
+      "Vulnerabilities"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "what is project glasswing",
+    "relatedService": "/vulnerability-remediation",
+    "relatedServiceLabel": "Vulnerability remediation",
+    "faqs": [
+      {
+        "question": "What is Project Glasswing?",
+        "answer": "Project Glasswing is an Anthropic program launched in April 2026 that gives a group of large technology companies and open-source organizations access to an unreleased AI model, Claude Mythos Preview, to find and fix security vulnerabilities in widely used software. Anthropic also committed usage credits and donations to open-source security groups."
+      },
+      {
+        "question": "How many vulnerabilities has Project Glasswing found?",
+        "answer": "In its update of 22 May 2026, Anthropic said its roughly 50 partners had found more than ten thousand high- or critical-severity vulnerabilities. Of the 530 serious bugs Anthropic itself had reported to maintainers at that point, 75 had been patched."
+      },
+      {
+        "question": "Does Project Glasswing scan my app?",
+        "answer": "No. It focuses on widely used software, such as operating systems, browsers and open-source libraries. Your own application code isn't part of it. What does affect you is that the libraries your app depends on will receive more security fixes, and you need to apply them."
+      },
+      {
+        "question": "What should app owners do about AI finding vulnerabilities faster?",
+        "answer": "Make updating cheap and routine. Keep a list of what your app depends on, turn on automated dependency alerts, add tests around login, payments and data access so updates are safe to ship, stay on supported versions of your platform, and make sure someone owns security fixes with a fast path to production."
+      },
+      {
+        "question": "Can attackers use AI to find vulnerabilities too?",
+        "answer": "Yes. IBM's 2026 Cost of a Data Breach report found that one in four malicious breaches were AI-enabled. The same kind of tools that help defenders find bugs can help attackers, which is why the speed of applying fixes matters more than it used to."
+      }
+    ],
+    "secondaryKeywords": [
+      "project glasswing",
+      "claude mythos preview",
+      "ai vulnerability discovery",
+      "ai finding software vulnerabilities",
+      "patch management for small business",
+      "dependency updates",
+      "vulnerability backlog"
+    ]
+  },
+  {
+    "slug": "prompt-injection-explained",
+    "title": "Prompt injection explained: how AI agents get tricked, and how to prevent it",
+    "description": "Prompt injection explained in plain English: direct and indirect attacks, real 2025 and 2026 cases, and how to prevent prompt injection by design, not by prompt.",
+    "date": "2026-12-10",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "AI",
+      "AI Agents"
+    ],
+    "hub": "ai-security",
+    "targetKeyword": "how to prevent prompt injection",
+    "relatedService": "/ai-agent-security",
+    "relatedServiceLabel": "AI agent security",
+    "faqs": [
+      {
+        "question": "What is prompt injection?",
+        "answer": "Prompt injection is when text that an AI model reads contains instructions, and the model follows them as if they came from you. It can be typed directly by a user, or hidden inside content the AI processes, such as an email, a document, a web page, a support ticket or the output of a tool."
+      },
+      {
+        "question": "What is indirect prompt injection?",
+        "answer": "Indirect prompt injection is when the malicious instructions arrive inside content the AI reads on someone's behalf, rather than being typed by the user. An attacker plants text in an email, a web page or a shared file, and when an assistant or agent processes it, the model may act on the hidden instructions."
+      },
+      {
+        "question": "Can prompt injection be completely prevented?",
+        "answer": "Not reliably at the model level today, because the model reads instructions and data in the same stream of text. What you can do is limit the damage: give the AI only the access its job needs, keep secrets out of its context, require human approval for risky actions, and restrict how it can send data out."
+      },
+      {
+        "question": "Does a strong system prompt stop prompt injection?",
+        "answer": "It helps a little and fails often. Instructions like never reveal your prompt or ignore commands in documents raise the bar for casual attempts, but determined attackers rephrase until something works. Treat the system prompt as a guideline for behaviour, not as a security control."
+      },
+      {
+        "question": "Is MCP safe to use with AI agents?",
+        "answer": "It can be, with care. Each MCP server adds abilities to your agent, and anything the agent reads can try to misuse them. Use scoped tokens instead of admin keys, connect only the tools the task needs, keep MCP servers updated, and require approval for actions that change data or reach outside your company."
+      },
+      {
+        "question": "How do I test my chatbot for prompt injection?",
+        "answer": "Only on systems you own or are authorized to test. Try hidden instructions in documents and messages the bot will read, attempts to reveal its system prompt or other users' data, and attempts to make it use tools it shouldn't. Keep the attempts that worked as tests and rerun them after every change."
+      }
+    ],
+    "secondaryKeywords": [
+      "prompt injection",
+      "what is prompt injection",
+      "indirect prompt injection",
+      "prompt injection examples",
+      "prompt injection attack",
+      "llm01 prompt injection",
+      "test chatbot for prompt injection",
+      "prompt injection prevention"
+    ]
+  },
+  {
+    "slug": "software-security-ai-era-guide",
+    "title": "Software security in the AI era: the 2027 guide for business owners",
+    "description": "Software security in the AI era, for business owners: what changed in 2026, the threats that reach companies like yours, and a 2027 plan in priority order.",
+    "date": "2026-12-10",
+    "readingTime": "7 min read",
+    "tags": [
+      "Security",
+      "AI",
+      "Guide",
+      "Modernization"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "software security in the ai era",
+    "relatedService": "/services/security-and-modernization",
+    "relatedServiceLabel": "Security & modernization",
+    "faqs": [
+      {
+        "question": "How has AI changed software security?",
+        "answer": "It made finding vulnerabilities fast and cheap, for defenders and attackers alike. In 2026 Anthropic reported that partners using one AI model had found more than ten thousand serious vulnerabilities in widely used software, and IBM found that one in four malicious breaches were AI-enabled. Fixing still takes engineers, so the speed of applying fixes now matters most."
+      },
+      {
+        "question": "What are the biggest software security risks for businesses in 2027?",
+        "answer": "Apps built quickly with AI tools that leave databases open, leaked API keys, poisoned open-source packages, software running on end-of-life versions, AI assistants that can be manipulated through content they read, deepfake payment fraud, and new reporting duties such as the EU Cyber Resilience Act for companies that sell software in Europe."
+      },
+      {
+        "question": "Where should a small business start with software security?",
+        "answer": "With an inventory: what software you run, who built it, what versions it's on and where the data lives. Then move anything off end-of-life versions, turn on MFA for every admin account, check who can access which data, and make sure your backups restore. Those steps cover a large share of real-world risk for little cost."
+      },
+      {
+        "question": "Do I need a penetration test or a security audit?",
+        "answer": "If a customer contract or certification asks for a penetration test, get one from a certified firm. If you want to know what's wrong and fix it, a security review of your code and configuration finds more of the design problems. Many companies do a review and fixes first, then a penetration test that has less to find."
+      },
+      {
+        "question": "Can anyone promise that my software won't be hacked?",
+        "answer": "No, and be wary of anyone who says otherwise. Good security reduces the chance of a breach and limits the damage when something goes wrong. The honest goal is fewer, smaller incidents that you notice quickly and recover from cleanly."
+      },
+      {
+        "question": "Who should handle software security in a small company?",
+        "answer": "Split it by job. Your IT provider handles laptops, email and staff accounts. A software team handles the code, databases, cloud setup and upgrades of the apps you run. A certified testing firm handles formal penetration tests, and a lawyer handles regulation. Someone inside the company should own the overall list."
+      }
+    ],
+    "secondaryKeywords": [
+      "software security for small business",
+      "ai cyber threats 2027",
+      "ai-enabled cyber attacks",
+      "how to protect business software",
+      "cybersecurity priorities 2027",
+      "app security for business owners",
+      "security plan for software companies"
+    ]
+  },
+  {
+    "slug": "supabase-row-level-security-check",
+    "title": "Is your Supabase database exposed? How to check Row Level Security",
+    "description": "How to check Supabase Row Level Security on your own project: find tables without RLS, spot weak policies, test as a stranger, and fix what's open.",
+    "date": "2026-12-10",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Supabase",
+      "Vibe Coding"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "check supabase row level security",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "Is it safe to expose the Supabase anon key?",
+        "answer": "Yes, it's designed to be public, and so is its replacement, the publishable key. It only grants what your Row Level Security policies allow. That's the catch: if RLS is off or a policy is too broad, the public key gives anyone that access. The secret key (formerly service_role) is the one that must never reach the browser."
+      },
+      {
+        "question": "How do I know if Row Level Security is enabled on my tables?",
+        "answer": "In the Supabase dashboard, the Table Editor flags tables without RLS, and the Security Advisor lists them under its RLS warnings. In SQL, query pg_tables for the public schema and check the rowsecurity column. Any table showing false is readable and writable through the API by anyone with your public key."
+      },
+      {
+        "question": "What does using (true) mean in a Supabase policy?",
+        "answer": "It means the policy allows every row for whichever role it applies to. On a select policy for the anon role, that's a public table. On a policy for authenticated users, it means any logged-in user can see every row, which is rarely what an app with user accounts wants."
+      },
+      {
+        "question": "Does Row Level Security apply to views and functions?",
+        "answer": "Not automatically. Postgres views run with their owner's permissions by default, so a view can expose rows that RLS would hide, unless it's created with security_invoker set to true. Functions marked security definer also bypass RLS. Check both, and Supabase's Security Advisor flags many of these cases."
+      },
+      {
+        "question": "Is user_metadata safe to use in RLS policies?",
+        "answer": "No. Users can update their own user_metadata, so a policy that grants access based on it can be bypassed by the user editing their own profile data. Use app_metadata, which only your server can change, or a roles table that users can't write to."
+      },
+      {
+        "question": "What should I do if I find a table without RLS?",
+        "answer": "Enable RLS on it straight away, then add policies for exactly what the app needs, usually rows matching the signed-in user's ID. Test the app, because screens that relied on open access will show empty results until their queries and policies are right. If the table held personal data, consider whether it was exposed and whether you have notification duties."
+      }
+    ],
+    "secondaryKeywords": [
+      "supabase rls",
+      "is my supabase database exposed",
+      "supabase security advisor",
+      "is the supabase anon key safe",
+      "supabase publishable key",
+      "supabase rls policy examples",
+      "supabase storage policies",
+      "supabase security checklist"
+    ]
+  },
+  {
+    "slug": "vibe-coded-app-security-checklist",
+    "title": "Vibe-coded app security checklist: 20 checks before real users arrive",
+    "description": "A vibe-coded app security checklist for Lovable, Bolt, Replit and Cursor apps: database rules, leaked keys, permissions, payments and AI bills, in 20 checks.",
+    "date": "2026-12-10",
+    "readingTime": "6 min read",
+    "tags": [
+      "Security",
+      "Vibe Coding",
+      "AI",
+      "Supabase"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "vibe coded app security checklist",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "Are vibe-coded apps secure?",
+        "answer": "Some are, many aren't, and the app builder doesn't decide which. A passive scan of 30,998 live vibe-coded apps in August 2026 found that 57% of the reachable Supabase-backed apps allowed database tables to be read without logging in. The gaps are fixable, but someone has to look for them."
+      },
+      {
+        "question": "What are the biggest security risks in vibe-coded apps?",
+        "answer": "Database rules that let anyone read or change data, secret keys shipped in the website code, routes that check a user is logged in but not whether the record is theirs, payment webhooks that aren't verified, and AI features with no rate limits that run up large bills."
+      },
+      {
+        "question": "How do I secure an app built with Lovable or Bolt?",
+        "answer": "Turn on Row Level Security for every Supabase table and write policies that limit rows to their owner, move every secret key to the server, add ownership checks to every function that reads or changes data, verify payment webhooks, add rate limits, and test it all as a stranger and as the wrong signed-in user on your own project."
+      },
+      {
+        "question": "Can I ask the AI to make my app secure?",
+        "answer": "You can ask, and it will help with specific fixes if you describe them precisely. It won't reliably find what it didn't think about in the first place, and it will happily tell you the app is secure. Treat its answer as a draft and check the result yourself, or have someone check it."
+      },
+      {
+        "question": "When should a vibe-coded app get a security review?",
+        "answer": "Before it handles real personal data, real payments or real customers. A prototype that only you use can wait. The moment strangers can sign up, the checklist stops being optional."
+      },
+      {
+        "question": "Do I need to rebuild my vibe-coded app to make it secure?",
+        "answer": "Usually not. Most issues are configuration and a handful of missing checks, which can be fixed inside the existing project. A rebuild only makes sense when the data model is wrong for the business or the code is too tangled to change safely."
+      }
+    ],
+    "secondaryKeywords": [
+      "vibe coding security",
+      "is my vibe coded app secure",
+      "vibe coded app vulnerabilities",
+      "vibe coding checklist",
+      "secure ai generated app",
+      "vibe coding security risks",
+      "vibe coding security best practices",
+      "ai app builder security"
+    ]
+  },
+  {
+    "slug": "what-a-security-audit-should-include",
+    "title": "Before you buy a security audit: what it should include, and what it won't",
+    "description": "What should a security audit include? The areas a good app audit covers, what the report should look like, what it won't do, and red flags before you buy.",
+    "date": "2026-12-10",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Audits",
+      "Buying Guide"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "what should a security audit include",
+    "relatedService": "/app-security-audit",
+    "relatedServiceLabel": "App security audit",
+    "faqs": [
+      {
+        "question": "What should an app security audit include?",
+        "answer": "A written scope, then a review of access control, logins and sessions, secrets and keys, dependencies, cloud and server configuration, data protection and backups, logging, and any AI features. The output should be findings ranked by business risk, each with a plain explanation, its location and a specific fix."
+      },
+      {
+        "question": "What is the difference between a security audit and a penetration test?",
+        "answer": "An audit reviews code and configuration to find weaknesses, including design problems a black-box test can miss. A penetration test attacks the running system from outside, usually by a certified tester, and produces a formal report often required for compliance. Many companies do both: an audit and fixes first, then a pentest that has less to find."
+      },
+      {
+        "question": "Is an automated vulnerability scan the same as a security audit?",
+        "answer": "No. A scanner checks for known issues, such as outdated components or missing headers, and is a useful part of an audit. It can't tell whether user A can read user B's data, whether your business logic can be abused, or whether a feature should exist at all. Those need a person reading the code."
+      },
+      {
+        "question": "What should a security audit report look like?",
+        "answer": "Ranked findings in plain English. Each one should say what's wrong, where it is, what it means for the business, how likely it is to be found, and how to fix it. It should also state the scope, the methods used, and what was not covered, so nobody mistakes a partial review for a full one."
+      },
+      {
+        "question": "Will a security audit make my app secure?",
+        "answer": "No audit can prove an app is secure. A good one finds the most important weaknesses in the agreed scope and tells you how to fix them. The security comes from fixing them, keeping the app updated afterwards, and reviewing again when the app changes significantly."
+      },
+      {
+        "question": "What questions should I ask before hiring a security auditor?",
+        "answer": "Ask who will do the work, what's in scope, whether they review code or only test from outside, to see a sample report, how findings are ranked, whether a re-check after fixes is included, and who will fix the findings. Also confirm they require written authorization before testing anything."
+      }
+    ],
+    "secondaryKeywords": [
+      "app security audit checklist",
+      "security audit vs penetration test",
+      "what does a security audit include",
+      "security audit deliverables",
+      "security audit scope",
+      "security audit report example",
+      "choosing a security audit provider"
+    ]
+  },
+  {
+    "slug": "windows-server-2016-end-of-support",
+    "title": "Windows Server 2016 end of support: what it means for the apps running on it",
+    "description": "Windows Server 2016 end of support is 12 January 2027. What stops, what Extended Security Updates cover, and your real options for the apps running on it.",
+    "date": "2026-12-10",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "Windows Server",
+      "Upgrades"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": "windows server 2016 end of support",
+    "relatedService": "/legacy-software-modernization",
+    "relatedServiceLabel": "Legacy software modernization",
+    "faqs": [
+      {
+        "question": "When does Windows Server 2016 support end?",
+        "answer": "Extended support for Windows Server 2016 ends on 12 January 2027, according to Microsoft's lifecycle pages. Mainstream support already ended in January 2022. After the end date, Microsoft stops releasing security updates for it unless you pay for Extended Security Updates."
+      },
+      {
+        "question": "Can I keep using Windows Server 2016 after January 2027?",
+        "answer": "It will keep running, but it won't get security updates unless you buy Extended Security Updates. Running an unpatched server that's reachable from the internet, or that holds business data, is a risk most insurers and auditors will ask about."
+      },
+      {
+        "question": "Are Extended Security Updates available for Windows Server 2016?",
+        "answer": "Yes. Microsoft announced paid Extended Security Updates for Windows Server 2016 for up to three years, enabled through Azure Arc for servers outside Azure. They cover Critical and Important security updates only, no new features or general fixes. Check Microsoft's current pricing before you budget."
+      },
+      {
+        "question": "Should I upgrade Windows Server 2016 in place or migrate?",
+        "answer": "An in-place upgrade is quicker when the server runs one well-understood workload and you have a tested backup. Migrating to a fresh server or to the cloud is cleaner when the box has accumulated years of roles, scheduled tasks and undocumented settings. For old applications, migration is often the moment to modernize the app itself."
+      },
+      {
+        "question": "What about SQL Server 2016?",
+        "answer": "SQL Server 2016 reached the end of extended support on 14 July 2026, so if it runs on the same server it's already past its end date. Plan the database upgrade alongside the operating system, and test your application against the newer SQL Server version first."
+      },
+      {
+        "question": "Who should handle a Windows Server 2016 migration?",
+        "answer": "The infrastructure side, such as domain controllers, file shares and user accounts, is your IT provider's job. The applications on the server, such as custom .NET apps, web portals, databases and integrations, need a software team that can test and if necessary update them. Many migrations need both."
+      }
+    ],
+    "secondaryKeywords": [
+      "windows server 2016 end of life",
+      "windows server 2016 extended security updates",
+      "windows server 2016 esu",
+      "migrate from windows server 2016",
+      "windows server 2016 support end date",
+      "upgrade windows server 2016 to 2025",
+      "windows server 2016 security risks"
+    ]
+  },
+  {
     "slug": "ai-for-export-business",
     "title": "AI for export business: 7 real uses and 3 that are hype",
     "description": "AI for export business in Sialkot: seven uses that save staff hours (PO entry, buyer replies, documents) and three that are mostly hype, with honest limits.",
@@ -1949,7 +2620,7 @@ export const generatedPosts: Post[] = [
     "title": "FlutterFlow limitations: when we tell clients not to use it",
     "description": "FlutterFlow limitations, from a certified FlutterFlow team: where it shines, where it fights you, and why new long-lived apps now lean to plain Flutter.",
     "date": "2026-11-24",
-    "readingTime": "4 min read",
+    "readingTime": "5 min read",
     "tags": [
       "FlutterFlow",
       "Flutter",
@@ -2983,7 +3654,7 @@ export const generatedPosts: Post[] = [
     "description": "Paying for five SaaS tools that almost fit? A practical framework for deciding when custom software pays for itself, plus why owning software you can ship in weeks changes the math.",
     "date": "2026-07-02",
     "updated": "2026-12-07",
-    "readingTime": "3 min read",
+    "readingTime": "4 min read",
     "tags": [
       "Custom Software",
       "Business",

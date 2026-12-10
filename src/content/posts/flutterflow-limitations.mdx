@@ -63,6 +63,10 @@ Code has decades of tooling for several people working on the same thing: branch
 
 You can export the code and keep editing it by hand. Once you do, those hand edits don't flow back into the visual builder. That's fine if you planned it. It's a nasty surprise if you didn't.
 
+### 6. Security settings live outside the canvas
+
+An API call made from the app carries its key inside the app unless you mark the call private, which routes it through a cloud function instead. Firebase and Supabase rules sit outside the visual builder altogether, so a project can look finished while its database is wide open. Neither is really FlutterFlow's fault, and both turn up on projects we take over. It's the first thing we check in a [mobile app security review](/mobile-app-security).
+
 ## Why AI agents moved the line
 
 This is the newer argument, and it's one Chand makes bluntly: for a brand-new project, starting in low-code is now often the wrong bet.

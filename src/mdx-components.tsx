@@ -43,6 +43,14 @@ export const mdxComponents = {
     code: (props) => (
       <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-lime" {...props} />
     ),
+    // Fenced blocks arrive as <pre><code className="language-x">. That className
+    // replaces the inline-code styles above, so the box styling lives here.
+    pre: (props) => (
+      <pre
+        className="mt-6 overflow-x-auto rounded-xl border border-edge bg-surface p-5 font-mono text-[13px] leading-relaxed text-fg"
+        {...props}
+      />
+    ),
     hr: () => <hr className="my-10 border-edge" />,
     table: (props) => (
       <div className="mt-6 overflow-x-auto">

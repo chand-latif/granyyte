@@ -1,0 +1,142 @@
+---
+title: "Is your Supabase database exposed? How to check Row Level Security"
+description: "How to check Supabase Row Level Security on your own project: find tables without RLS, spot weak policies, test as a stranger, and fix what's open."
+date: 2026-12-10
+tags: ["Security", "Supabase", "Vibe Coding"]
+hub: vibe-coding-security
+targetKeyword: "check supabase row level security"
+secondaryKeywords: ["supabase rls", "is my supabase database exposed", "supabase security advisor", "is the supabase anon key safe", "supabase publishable key", "supabase rls policy examples", "supabase storage policies", "supabase security checklist"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "Is it safe to expose the Supabase anon key?"
+    answer: "Yes, it's designed to be public, and so is its replacement, the publishable key. It only grants what your Row Level Security policies allow. That's the catch: if RLS is off or a policy is too broad, the public key gives anyone that access. The secret key (formerly service_role) is the one that must never reach the browser."
+  - question: "How do I know if Row Level Security is enabled on my tables?"
+    answer: "In the Supabase dashboard, the Table Editor flags tables without RLS, and the Security Advisor lists them under its RLS warnings. In SQL, query pg_tables for the public schema and check the rowsecurity column. Any table showing false is readable and writable through the API by anyone with your public key."
+  - question: "What does using (true) mean in a Supabase policy?"
+    answer: "It means the policy allows every row for whichever role it applies to. On a select policy for the anon role, that's a public table. On a policy for authenticated users, it means any logged-in user can see every row, which is rarely what an app with user accounts wants."
+  - question: "Does Row Level Security apply to views and functions?"
+    answer: "Not automatically. Postgres views run with their owner's permissions by default, so a view can expose rows that RLS would hide, unless it's created with security_invoker set to true. Functions marked security definer also bypass RLS. Check both, and Supabase's Security Advisor flags many of these cases."
+  - question: "Is user_metadata safe to use in RLS policies?"
+    answer: "No. Users can update their own user_metadata, so a policy that grants access based on it can be bypassed by the user editing their own profile data. Use app_metadata, which only your server can change, or a roles table that users can't write to."
+  - question: "What should I do if I find a table without RLS?"
+    answer: "Enable RLS on it straight away, then add policies for exactly what the app needs, usually rows matching the signed-in user's ID. Test the app, because screens that relied on open access will show empty results until their queries and policies are right. If the table held personal data, consider whether it was exposed and whether you have notification duties."
+---
+
+The Supabase anon key is public by design. Your customer table isn't supposed to be. Row Level Security is the only thing standing between those two facts.
+
+Here's the short answer. To check Supabase Row Level Security, confirm RLS is enabled on every table in your public schema, read every policy for rules that allow more than you meant, run the Security Advisor, and then test your own project as an outsider: once with only the public key, and once signed in as the wrong user. If you can see rows that aren't yours, so can anyone.
+
+Everything below is for your own project, or one you're authorized to test. That's the only kind of database you should be poking at.
+
+## How a Supabase database ends up exposed
+
+Supabase gives every table in your public schema an instant API. Your app calls it with a public key (the anon key, or on newer projects the publishable key, which starts with `sb_publishable_`). That key is meant to sit in your website code where anyone can read it.
+
+So the key isn't the lock. The lock is Row Level Security: rules inside Postgres that decide which rows each request can see or change. Supabase's [RLS guide](https://supabase.com/docs/guides/database/postgres/row-level-security) says it plainly: RLS must always be enabled on tables in an exposed schema.
+
+Here's the trap. Tables you create in the dashboard's Table Editor get RLS switched on by default. Tables created with raw SQL, a migration, or an AI tool that writes SQL for you don't. They arrive wide open, and the app works perfectly, because the app can read everything. So can everybody else.
+
+How common is this? A passive scan by Reeve in August 2026 found that 57% of the reachable Supabase-backed vibe-coded apps it checked allowed tables to be read without logging in. In September 2026 UpGuard counted 16,326 Supabase databases exposing readable tables. Supabase's response, reported by TechCrunch, was that projects are secure by default and security is a shared responsibility. Both things are true. The default is safe, and a lot of projects aren't on the default anymore.
+
+## Step 1: find tables without RLS
+
+Two ways. In the dashboard, open **Advisors, then Security Advisor**. It lists tables in public schemas without RLS, policies that exist on tables where RLS is off, and views that bypass it.
+
+Or run this in the SQL editor:
+
+```sql
+select tablename, rowsecurity
+from pg_tables
+where schemaname = 'public'
+order by tablename;
+```
+
+Every row showing `false` is a table anyone with your public key can read and write through the API. Fix those before anything else:
+
+```sql
+alter table public.your_table enable row level security;
+```
+
+Enabling RLS with no policies blocks everything for API users. That's the safe starting point. Then add back exactly what the app needs.
+
+## Step 2: read every policy
+
+List them:
+
+```sql
+select tablename, policyname, cmd, roles, qual, with_check
+from pg_policies
+where schemaname = 'public'
+order by tablename;
+```
+
+What to look for:
+
+- **`using (true)`** means every row. On the `anon` role it's a public table. On `authenticated` it means any logged-in user can see all users' rows.
+- **Inserts and updates without a `with_check`.** Without it, a user may be able to write rows that claim to belong to someone else, or change the `user_id` on an existing row.
+- **Policies based on `user_metadata`.** Users can edit their own user metadata. Granting access based on it is like letting people write their own security badge. Use `app_metadata` or a roles table they can't touch.
+- **Policies that check the wrong column,** like comparing `auth.uid()` to an `id` that isn't the owner. AI tools get this one wrong surprisingly often.
+
+A typical owner-only policy looks like this:
+
+```sql
+create policy "Users read their own orders"
+on public.orders for select
+to authenticated
+using ((select auth.uid()) = user_id);
+```
+
+## Step 3: check the side doors
+
+RLS covers tables. A few things go around it:
+
+- **Views.** Postgres views run with their owner's permissions by default, so a view over a protected table can quietly expose it. Create views with `security_invoker = true`, or keep them out of the public schema.
+- **Functions.** A function marked `security definer` runs with its owner's permissions and bypasses RLS. If it's callable from the API, make sure it checks who's calling.
+- **Storage.** Buckets marked public serve files to anyone with the link. Private buckets need policies on `storage.objects` so users can only reach their own folder.
+- **The secret key.** The secret key (`sb_secret_...`, or the legacy service_role key) bypasses RLS entirely. It belongs in server code and edge functions only. If it's in your frontend, nothing else on this page matters until you've rotated it.
+
+Supabase is moving projects from the legacy anon and service_role keys to publishable and secret keys. The [API keys guide](https://supabase.com/docs/guides/api/api-keys) has the current timeline. The security model doesn't change: public key plus RLS, secret key on the server.
+
+## Step 4: test it like a stranger
+
+On your own project, with your own test accounts, run a tiny script using your public key:
+
+```js
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  "https://YOUR-PROJECT.supabase.co",
+  "YOUR_PUBLIC_KEY"
+);
+
+// 1. As nobody at all
+const { data: anonRows } = await supabase
+  .from("orders")
+  .select("*")
+  .limit(5);
+console.log("anonymous:", anonRows);
+
+// 2. As test user B, trying to read test user A's rows
+await supabase.auth.signInWithPassword({
+  email: "user-b@example.com",
+  password: "...",
+});
+const { data: otherRows } = await supabase
+  .from("orders")
+  .select("*")
+  .eq("user_id", "USER_A_ID");
+console.log("wrong user:", otherRows);
+```
+
+An empty array means the rules blocked you, which is what you want. RLS filters rows silently, so "no error" doesn't mean "allowed". Rows in either result mean real users can do the same. Repeat for every table that holds anything personal, and try an insert pretending to be someone else too.
+
+## The honest tradeoff
+
+If your project has a handful of tables and you're comfortable with SQL, you can do all of this yourself in an afternoon. Genuinely. The steps above are the same ones we follow.
+
+Where it gets harder: dozens of tables, policies that reference other tables, multi-tenant setups where teams share data, and apps where business rules are split between the frontend and the database. That's when a wrong policy either leaks data or breaks the app, and usually you only notice one of those. If that's you, our [vibe-coded app fix](/fix-vibe-coded-app) covers RLS and the rest of the [20-point checklist](/blog/vibe-coded-app-security-checklist). Running Supabase behind a Flutter app? The same rules apply, plus a few mobile ones in the [Flutter and FlutterFlow security checklist](/blog/flutter-app-security-checklist).
+
+The anon key stays public. That's fine. Just make sure it's the only thing that is.
+
+*Found tables without RLS, or not sure what your policies actually allow? [Send us the project](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

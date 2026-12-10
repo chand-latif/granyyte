@@ -1,0 +1,90 @@
+---
+title: "App maintenance in 2027: the store deadlines and updates you can't skip"
+description: "App store requirements for 2027: Google Play's foldable baseline and API 37, Apple's yearly Xcode minimum, end-of-life dates and the monthly maintenance checklist."
+date: 2026-12-10
+tags: ["Maintenance", "App Store", "Google Play", "Security"]
+hub: upgrades-maintenance
+targetKeyword: "app store requirements 2027"
+secondaryKeywords: ["google play target api 37", "google play foldable requirement april 2027", "xcode version required for app store", "google play target api deadline", "mobile app maintenance checklist", "16 kb page size google play", "app maintenance plan"]
+relatedService: "/app-maintenance"
+relatedServiceLabel: "App maintenance"
+faqs:
+  - question: "What are the Google Play requirements for 2027?"
+    answer: "Two big ones have been announced. From April 2027, new apps and updates need to meet Google's baseline large-screen quality level, which it calls adaptive ready, and store listings need foldable screenshots. In August 2027, new apps and updates must target Android 17 (API level 37). Check the Play Console and Google's policy pages for the exact dates."
+  - question: "What is the current Google Play target API requirement?"
+    answer: "Since 31 August 2026, new apps and app updates must target Android 16 (API level 36), with an extension to 1 November 2026 available on request. Existing apps that target below API level 35 stop being offered to new users on devices running newer Android versions."
+  - question: "Which Xcode version do I need to upload to the App Store?"
+    answer: "Since 28 April 2026, apps uploaded to App Store Connect must be built with Xcode 26 and the iOS 26 SDK or later. Apple has raised this minimum every spring for the last three years, so expect another increase in 2027 and check Apple's upcoming requirements page."
+  - question: "What happens if I miss a Google Play or App Store deadline?"
+    answer: "Your app usually stays in the store, but you can't publish an update until you meet the new requirement. That turns an urgent bug fix into a forced upgrade project at the worst possible moment. On Google Play, apps that fall too far behind on target API also stop being shown to new users on newer devices."
+  - question: "What does monthly app maintenance include?"
+    answer: "Dependency and security updates, a check of new store requirements and policy emails, error and uptime monitoring, renewals for certificates and domains, regular backup restore tests, and small fixes. For mobile apps it also means keeping the build tools current so an update can ship on short notice."
+  - question: "How often should an app be updated?"
+    answer: "Security fixes as soon as they're available, dependencies in small batches every month, and the build toolchain at least once a year ahead of the store deadlines. A small, stable app can get by with a quarterly check, but never skip the yearly store deadline cycle."
+---
+
+Software is milk, not wine. Nobody touched your app all year, and it still went off.
+
+Here's the short answer. In 2027 the app stores raise the bar again. From April, Google Play wants new apps and updates to meet its large-screen baseline and show foldable screenshots, and in August it wants them to target Android 17 (API level 37). Apple has raised its minimum Xcode and SDK for uploads every spring for three years running. Add a run of end-of-life dates for servers and runtimes, and a year of supply chain attacks on npm, and "we'll update it when something breaks" becomes the expensive option. The calendar and the monthly checklist below cover what to do.
+
+## The app store requirements for 2027
+
+### Google Play
+
+- **Now (since 31 August 2026):** new apps and updates must target Android 16, API level 36. Existing apps targeting below API 35 aren't offered to new users on newer Android versions. Details on the [target API page](https://developer.android.com/google/play/requirements/target-sdk).
+- **April 2027:** Google announced in November 2026 that new apps and updates must meet its baseline quality level for large screens and foldables, which it calls "adaptive ready", and that foldable screenshots become a standard part of publishing. If your app breaks when the screen unfolds or rotates, that's now a publishing blocker. Google's own [announcement](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) has the details.
+- **August 2027:** new apps and updates must target Android 17, API level 37. That also ends the developer opt-out from Android's large-screen orientation and resizing behaviour. Google's policy page hadn't listed the exact day at the time of writing. Previous years landed on 31 August, so plan for the end of the month and earlier if you can.
+- **Already in force:** since November 2025, apps targeting Android 15 and above must support 16 KB memory page sizes. If your app uses native libraries and you haven't rebuilt them, your next update will tell you.
+
+### Apple
+
+- **Now (since 28 April 2026):** uploads to App Store Connect must be built with Xcode 26 and the iOS 26 SDK or later.
+- **Expected in 2027:** Apple set the new minimum in late April in 2024, 2025 and 2026. If the pattern holds, expect Xcode 27 and the iOS 27 SDK to become the minimum around the same time in 2027. That's our expectation, not an announcement, so watch Apple's [upcoming requirements page](https://developer.apple.com/news/upcoming-requirements/).
+
+The trap isn't the requirement itself. It's that an app nobody has touched for two years can't simply be rebuilt with the new tools. The Flutter or React Native version is too old for the new Xcode, the Android Gradle setup is too old for the new target API, a plugin was abandoned, and suddenly a one-line bug fix needs a week of upgrades first. Usually on the day a customer is shouting about the bug.
+
+## The rest of the 2027 calendar
+
+| When | What | Who it affects |
+|---|---|---|
+| 12 January 2027 | Windows Server 2016 extended support ends | Apps and databases hosted on it |
+| April 2027 | Google Play large-screen baseline and foldable screenshots | Android new apps and updates |
+| Late April 2027 (expected) | Apple's next minimum Xcode and SDK for uploads | iOS app updates |
+| 30 April 2027 | Node.js 22 reaches end of life | Backends, APIs and build tools on Node 22 |
+| August 2027 | Google Play target API level 37 | Android new apps and updates |
+| 11 December 2027 | EU Cyber Resilience Act main obligations apply | Apps and software sold in the EU |
+| 31 December 2027 | PHP 8.3 security support ends | PHP websites and APIs |
+
+Already behind? PHP 8.2 reaches end of life on 31 December 2026 (our guide on [PHP 8.2 end of life](/blog/php-8-2-end-of-life) covers it), and if your app runs on an old Windows box, read [Windows Server 2016 end of support](/blog/windows-server-2016-end-of-support). Selling in Europe? [Does the Cyber Resilience Act apply to your app](/blog/cyber-resilience-act-apps) is worth ten minutes now.
+
+## The year npm attacked its own users
+
+The other half of maintenance is the code inside your app. Palo Alto Networks' Unit 42 tracked a run of self-spreading attacks on the npm registry through 2026: a third wave of the Shai-Hulud worm in April, a May wave involving TanStack packages that Unit 42 counted at 373 malicious versions across 169 packages, and the ChainDrop worm in August, which hit more than 400 packages. The pattern was similar each time: steal a maintainer's publishing token, push a poisoned version, let it spread through everyone who installs the latest release.
+
+Two lessons pull in opposite directions, which is why maintenance needs a person:
+
+- **Stay current,** because old packages carry known vulnerabilities.
+- **Don't install the newest release the minute it appears,** because that's exactly how poisoned versions spread. Use lockfiles, give new versions a few days before adopting them, and review what changed in anything that handles credentials.
+
+## What a good month of maintenance looks like
+
+1. **Dependencies:** apply security updates now, regular updates in small tested batches.
+2. **Advisories:** check the alerts from Dependabot or your equivalent, and decide what's urgent.
+3. **Store inboxes:** read the Play Console and App Store Connect messages. Requirements are announced there, often months ahead.
+4. **Toolchain:** keep Flutter, React Native, Xcode, Gradle and your SDK targets close to current, so a deadline is a small step, not a leap.
+5. **Monitoring:** review crashes, errors and uptime. Fix the top few.
+6. **Renewals:** certificates, domains, signing keys, push notification credentials. The boring things that expire on a Saturday.
+7. **Backups:** restore one on a schedule. A backup that's never been restored is a hope, not a backup.
+8. **Small fixes:** a few minor improvements, so the app gets better rather than just older.
+
+None of this is difficult. It's just never urgent until it's an emergency, which is why it so rarely gets done. If you've already hit a store rejection, our list of [App Store rejection reasons and fixes](/blog/app-store-rejection-reasons) covers the usual culprits.
+
+## The honest tradeoff
+
+If your app is small, stable and doesn't handle payments or personal data, a monthly plan is probably more than you need. A check every quarter plus one planned upgrade ahead of each store deadline will do, and you can schedule that yourself.
+
+If the app makes money, handles customer data or has to ship fixes quickly, monthly is the sensible minimum. That's what our [app maintenance](/app-maintenance) plans are: patches, store deadlines, monitoring and restore tests, handled every month without you having to remember.
+
+Milk has a date on it. So does your app. The difference is that nobody prints it on the label.
+
+*Want the 2027 deadlines handled for you? [Tell us about your app](/app-maintenance) and you'll get a fixed monthly plan, scoped after a short review, within 1 to 2 days.*

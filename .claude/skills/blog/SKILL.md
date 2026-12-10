@@ -35,8 +35,17 @@ Body rules:
 - End with a short italic CTA to the money page or `/contact`. Don't write a FAQ section in the body; `faqs` renders after it automatically.
 - Local (Sialkot) posts use the "10-20k PKR template" positioning; market prices only, never ours.
 
+**Security posts** (hubs vibe-coding-security, app-security, ai-security, upgrades-maintenance, business-fraud, security-compliance) follow the "Security & modernization copy rules" in CLAUDE.md and these instead of the "real story" rule:
+- No project or client names anywhere in a security claim. Experience is stated generally ("on client apps we've reviewed").
+- Every fact comes from a primary or named source, with an "as of" date in the text for anything that changes (deadlines, CVEs, statistics). Re-verify on the day you write. Never reuse a number from memory or an old post.
+- Deadlines in titles and the first paragraph use exact dates. When a deadline passes, add `updated` and rewrite the opening to say what changed.
+- Describe testing only on systems the reader owns. Never suggest scanning someone else's site.
+- No "unhackable", "guarantee" or "100% secure". No claim that we run penetration tests.
+- Regulation posts say they're plain-English summaries, not legal advice, and link the official text.
+
 ## 5. Checks
 Run the CLAUDE.md dash + banned-word greps, plus `grep -nE "(\$|Rs\.?|PKR) ?[0-9]"` on the new file (any hit must be a third-party market figure).
+Security posts also: `grep -niE "unhackable|100% secure|bulletproof|guarantee|penetration test|pentest"` (each hit must be the reader's own report or our "we don't do pentests" line) and a grep for every project name in `src/content/projects.ts` (must return nothing).
 
 ## 6. Build
 `npm run build` (the manifest guard catches duplicate keywords, bad hubs and malformed faqs).

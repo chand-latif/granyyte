@@ -47,6 +47,8 @@ The app never talks to OpenAI or Anthropic directly. It talks to your backend, a
 
 We covered the key-safety side in detail in [adding an AI chat assistant to a mobile app](/blog/ai-chatbot-in-mobile-app). For a multi-model app it matters four times over.
 
+If the assistant can also read your data or take actions, keys are only the start. Prompt injection and agents holding more access than they need are the next problems, and they're what our [AI agent security](/ai-agent-security) work covers.
+
 ### One shape for every model
 
 Each provider has its own API, its own message format and its own quirks. The [OpenAI](https://platform.openai.com/docs), [Anthropic](https://docs.anthropic.com/) and [Gemini](https://ai.google.dev/gemini-api/docs) docs are all good, and all different. Your backend's job is to hide that. The app sends "here's the conversation, here's the model", and gets back a stream of text in one consistent format, whichever model answered.

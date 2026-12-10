@@ -1,0 +1,99 @@
+---
+title: "Does the EU Cyber Resilience Act apply to your app?"
+description: "Does the Cyber Resilience Act apply to my app? A plain-English scope test for mobile, desktop and SaaS products, the 2026 and 2027 deadlines, and what to do first."
+date: 2026-12-10
+tags: ["Compliance", "EU", "Cyber Resilience Act", "Security"]
+hub: security-compliance
+targetKeyword: "does the cyber resilience act apply to my app"
+secondaryKeywords: ["cyber resilience act mobile apps", "cyber resilience act software", "does the cra apply to saas", "cyber resilience act requirements", "cyber resilience act fines", "cyber resilience act deadlines", "cra sbom requirement", "cyber resilience act non eu companies"]
+relatedService: "/cyber-resilience-act-compliance"
+relatedServiceLabel: "Cyber Resilience Act readiness"
+faqs:
+  - question: "Does the Cyber Resilience Act apply to mobile apps?"
+    answer: "Generally yes, when the app is made available on the EU market in the course of a commercial activity, which includes paid apps, subscriptions, in-app purchases and many free apps that support a business. Free, non-commercial open source is treated differently. Confirm your specific case with a lawyer, because the details of how you monetize can matter."
+  - question: "Does the Cyber Resilience Act apply to SaaS?"
+    answer: "Mostly no. Software delivered purely as an online service generally falls outside the CRA, and is more likely to be covered by other rules such as NIS2 and GDPR. The exception is remote data processing that a product with digital elements needs to work, such as the cloud backend of a connected device or an app, which is covered as part of that product."
+  - question: "Does the Cyber Resilience Act apply to companies outside the EU?"
+    answer: "Yes, if they make products available on the EU market. The CRA is about where the product is sold, not where the maker is based. A company in the US, the UK or Pakistan selling an app to EU users has the same obligations as an EU company, and importers and distributors have duties too."
+  - question: "When does the Cyber Resilience Act apply?"
+    answer: "In two stages. The duty to report actively exploited vulnerabilities and severe incidents has applied since 11 September 2026, including for products already on the market. The main obligations, covering security requirements, vulnerability handling, documentation and conformity assessment, apply from 11 December 2027."
+  - question: "How long do I have to provide security updates under the CRA?"
+    answer: "For the support period you define, which should reflect how long the product is expected to be used and, as a rule, be at least five years unless the product's expected use is shorter. Security updates during that period need to be provided, and made available for a set time after release. Agree the period with your lawyer."
+  - question: "What happens if my app doesn't comply with the Cyber Resilience Act?"
+    answer: "Market authorities can require corrective action or withdraw the product from the EU market, and fines can reach 15 million euros or 2.5% of worldwide annual turnover, whichever is higher, for breaches of the core security requirements and the vulnerability and reporting duties. Lower tiers apply to other breaches."
+---
+
+Brussels has opinions about your app now. Since 11 September 2026, some of them come with a 24-hour deadline.
+
+Here's the short answer. Does the Cyber Resilience Act apply to my app? If you sell an app or software to people in the EU as part of a business (paid, subscription, in-app purchases or supporting a commercial service), very likely yes, wherever your company is based. The duty to report actively exploited vulnerabilities applies already, even to apps launched years ago, and the full security requirements arrive on 11 December 2027. Software delivered purely as an online service is mostly outside it. This post is a plain-English summary, not legal advice, so confirm your case with a lawyer.
+
+## What the Cyber Resilience Act is
+
+The CRA is EU law, [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj), which entered into force in December 2024. It sets cybersecurity rules for "products with digital elements": hardware and software whose intended use involves a connection to a device or network. Phones, routers and smart doorbells, yes. Also the apps on them, and the desktop software on your laptop.
+
+It applies in two stages:
+
+- **Since 11 September 2026:** reporting of actively exploited vulnerabilities and severe incidents.
+- **From 11 December 2027:** everything else, including secure design, vulnerability handling, security updates, documentation and conformity assessment.
+
+## Does the Cyber Resilience Act apply to my app? The quick test
+
+| Your product | Likely in scope? |
+|---|---|
+| Mobile app sold, subscription-based or with in-app purchases in the EU | Yes |
+| Free app that supports a commercial business or service | Often yes. Check with a lawyer |
+| Desktop or downloadable software sold in the EU | Yes |
+| App or firmware that controls a connected device | Yes, with the device |
+| Web app or SaaS delivered only online | Generally no (NIS2 or GDPR may apply instead) |
+| Cloud backend that an in-scope app or device needs to work | Yes, as part of that product |
+| Free, non-commercial open-source project | Generally no |
+| Medical devices, cars, aircraft | Covered by their own sector rules instead |
+
+Being outside the EU doesn't take you out of scope. The CRA follows the product, not the company, so a studio in the US, the UK or Pakistan selling an app to EU users is covered the same way an EU studio is.
+
+Most ordinary apps fall into the CRA's default category, which allows the maker to assess conformity themselves. Some product types are classed as "important" or "critical" and face stricter assessment, including password managers, VPNs and identity management software. If your app is one of those, start earlier.
+
+## What you have to do, in plain English
+
+### Already: report exploited vulnerabilities
+
+If you learn that a vulnerability in your product is being actively exploited, or that a severe incident has affected its security, you report through ENISA's single reporting platform on a fixed clock:
+
+- **Within 24 hours:** an early warning.
+- **Within 72 hours:** a fuller notification with what you know and what you're doing.
+- **Final report:** within 14 days of a fix being available for a vulnerability, or within a month of the 72-hour notification for a severe incident.
+
+You also need to inform affected users. The European Commission's [CRA reporting page](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) has the official detail. And yes, this already applies to products placed on the market before December 2027, so the app you launched in 2021 counts.
+
+A 24-hour clock is short. If nobody knows who decides, what gets filed and where, the first exploited bug becomes a panic. Write the runbook now.
+
+### From 11 December 2027: build it in
+
+- **Secure by default:** no known exploitable vulnerabilities at release, sensible default settings, access control and protection for the data the product handles.
+- **Security updates** for a support period you define, generally at least five years unless the product's expected use is shorter.
+- **A software bill of materials (SBOM):** a machine-readable list of the components in your product, covering at least the top-level dependencies.
+- **A vulnerability disclosure policy** and a contact address, so researchers and users can report problems to someone who acts on them.
+- **Technical documentation** and an EU declaration of conformity, plus CE marking, which for software can sit on the declaration or the product's website.
+
+Fines for breaching the core security requirements or the vulnerability and reporting duties can reach €15 million or 2.5% of worldwide annual turnover, whichever is higher.
+
+## A practical plan for the next twelve months
+
+1. **Confirm scope with a lawyer.** Which products are in, which category, and what support period makes sense.
+2. **Write the reporting runbook.** Who monitors, who decides, who files, and how you reach the ENISA platform. Rehearse it once.
+3. **Generate an SBOM in your build pipeline,** automatically, for every release. Doing this by hand doesn't survive the second release.
+4. **Publish a disclosure policy** and a `security.txt` file, and make sure the inbox is watched.
+5. **Make security updates fast.** A release path that can ship a fix within days, separate from feature releases where possible. That's the same capability good [app maintenance](/app-maintenance) gives you anyway.
+6. **Start the documentation as part of normal work,** not as a project the week before December 2027.
+
+The deadline sits alongside the store and end-of-life dates in our [2027 app maintenance calendar](/blog/app-maintenance-2027-deadlines).
+
+## The honest tradeoff
+
+If you only run a website or a SaaS product delivered entirely online, the CRA probably isn't your problem, and anyone selling you a "CRA compliance package" should explain why it is before you pay. Check NIS2 and GDPR instead.
+
+If you ship an app, desktop software or a connected device to EU customers, the engineering behind compliance is real work, but it's mostly work you should want anyway: knowing what's in your software, hearing about vulnerabilities, and fixing them fast. Your lawyer decides how the rules apply. We build the technical side, as part of our [Cyber Resilience Act readiness](/cyber-resilience-act-compliance) work, and fix what turns up through [vulnerability remediation](/vulnerability-remediation). For how all of this fits together, see [software security in the AI era](/blog/software-security-ai-era-guide).
+
+Brussels will keep having opinions. The trick is having a runbook before the first one arrives on a 24-hour clock.
+
+*Selling an app or software in the EU? [Tell us about your product](/cyber-resilience-act-compliance) and you'll get a technical readiness plan and a fixed-price proposal within 1 to 2 days.*

@@ -79,4 +79,127 @@ Monthly AI-visibility check (ChatGPT, Claude, Perplexity, Gemini with web search
 5. Can AI read purchase orders from buyers and enter them into our system?
 6. How do Sialkot surgical exporters keep traceability records for EU MDR?
 7. Software developer in Sialkot who understands export businesses
-IndexNow key file: public/b560efd55cb8c1247f49b664155823b5.txt (ping api.indexnow.org with new URLs after each push, with Chand's ok).
+IndexNow key file: public/b560efd55cb8c1247f49b664155823b5.txt (ping api.indexnow.org with new URLs after each push; standing approval from Chand since 2026-12-10).
+
+## Security & modernization line (Chand, 2026-12-10). International
+Pages: umbrella /services/security-and-modernization + 9 root pages (fix-vibe-coded-app, app-security-audit, vulnerability-remediation, legacy-software-modernization, ai-agent-security, app-maintenance, mobile-app-security, deepfake-fraud-prevention, cyber-resilience-act-compliance). 6 hubs: vibe-coding-security, app-security, ai-security, upgrades-maintenance, business-fraud, security-compliance.
+Rules: CLAUDE.md "Security & modernization copy rules" (no safety promises, no pentest selling, authorization first, NO project or client names, every stat sourced and dated, regulation = plain English + lawyer, no review turnaround figure, no prices). Verify facts on the day of writing; set `updated` when a date or figure changes.
+✅ Drafted 2026-12-10 (13): php-8-2-end-of-life · windows-server-2016-end-of-support · project-glasswing-app-owners · vibe-coded-app-security-checklist · supabase-row-level-security-check · pentest-report-findings-fix · what-a-security-audit-should-include · prompt-injection-explained · app-maintenance-2027-deadlines · flutter-app-security-checklist · deepfake-ceo-fraud · cyber-resilience-act-apps · pillar software-security-ai-era-guide.
+Cadence: 10 posts a week. Deadline and news posts first (a post about a date is worth most in the weeks before it), evergreen after. Re-rank with Semrush volumes once `/mcp` is re-authed. Formats AI assistants cite: checklists, "what to do if", deadline explainers, honest comparisons and "who can fix X" roundups, plain-English regulation guides.
+
+### Backlog: securing AI-built apps (hub vibe-coding-security → /fix-vibe-coded-app)
+- Lovable app security: what to check before launch (kw: lovable app security)
+- Bolt.new app security checklist (kw: bolt new app security)
+- Replit app security: deployments, secrets and databases (kw: replit app security)
+- Base44 app security (kw: base44 app security)
+- Reviewing code written in Cursor: a checklist for founders (kw: cursor ai code review)
+- Security checks for AI-generated Next.js code (kw: ai generated nextjs code security)
+- Exposed API keys in frontend code: find them and rotate them (kw: api key exposed in frontend)
+- Leaked Supabase secret or service_role key: the first hour (kw: supabase service role key leaked)
+- Firestore rules left in test mode: how to fix them (kw: firestore test mode rules)
+- "Logged in" isn't "allowed": missing authorization in AI-built apps (kw: broken access control ai generated code)
+- Stripe webhook mistakes that cost money (kw: stripe webhook security)
+- Production readiness for AI-built apps: monitoring, backups, deploys and costs (kw: vibe coding to production)
+- Vibe coding vs hiring a developer: when to switch (kw: vibe coding vs hiring a developer)
+- Who fixes vibe-coded apps? Agencies, freelancers and tools compared, honestly (kw: best agencies to fix vibe coded apps)
+- Rate limits and AI bill shock: protecting OpenAI and Gemini keys (kw: openai api bill too high)
+- GDPR basics for an AI-built app (kw: gdpr for ai built app)
+- Supabase vs Firebase security for a vibe-coded app (kw: supabase vs firebase security)
+
+### Backlog: app security for owners (hub app-security → /app-security-audit, /vulnerability-remediation, /mobile-app-security)
+- What a security audit costs (third-party market figures only) (kw: app security audit cost)
+- The OWASP Top 10 for founders, in plain English (kw: owasp top 10 explained)
+- How to fix Dependabot alerts without breaking your app (kw: fix dependabot alerts)
+- The 2026 npm worms: how to check your project (kw: shai hulud npm worm check)
+- Secrets in git history: find and remove them (kw: remove secrets from git history)
+- MFA, SSO and passkeys: what to add to your app, and when (kw: add passkeys to app)
+- Security headers in ten minutes (kw: security headers nextjs)
+- Brute-force and credential stuffing protection for login pages (kw: prevent brute force login)
+- Backups that actually restore: a test plan (kw: test backup restore)
+- Ransomware and your SaaS app: what actually helps (kw: ransomware protection saas)
+- How to answer an enterprise security questionnaire (kw: security questionnaire answers)
+- App hacked: the first 24 hours (kw: my app was hacked what to do)
+- API key leaked on GitHub: the first hour (kw: api key leaked on github)
+- "Beg bounty" emails: real vulnerability report or a scam? (kw: beg bounty)
+- Responding to a security researcher's email (kw: responsible disclosure email)
+- Firebase security rules audit, step by step (kw: firebase security rules audit)
+- API keys inside mobile apps aren't secret (kw: api keys in mobile apps)
+- Certificate pinning, obfuscation and root detection for Flutter: when it's worth it (kw: flutter certificate pinning)
+- Next.js and React security updates to apply now (kw: nextjs security update; news-driven, verify advisories on the day)
+- Monthly threat watch for app owners (series, first week of each month) (kw: threat watch for app owners)
+
+### Backlog: AI agent and chatbot security (hub ai-security → /ai-agent-security)
+- Can an AI chatbot leak customer data? (kw: ai chatbot data leak)
+- MCP security: what connecting tools to your agent exposes (kw: mcp security)
+- Least privilege and human approval for AI agents (kw: ai agent permissions)
+- OWASP Top 10 for LLM apps, plainly (kw: owasp top 10 llm)
+- Shadow AI: staff pasting company data into chatbots (kw: shadow ai)
+- Securing a RAG chatbot over company documents (kw: rag security)
+- AI coding agents and your secrets (kw: ai coding agent secrets)
+- The 2026 AI agent incident log, with the fix for each (kw: ai agent security incidents)
+- Should your AI agent send money or emails? (kw: ai agent human in the loop)
+- Managing API keys across OpenAI, Anthropic and Gemini (kw: manage llm api keys)
+- Logging and monitoring AI agents (kw: ai agent monitoring)
+- AI-generated code review checklist (kw: ai generated code review checklist)
+
+### Backlog: upgrades and end-of-life software (hub upgrades-maintenance → /legacy-software-modernization, /app-maintenance)
+- .NET 8 support ended: moving to .NET 10 (kw: .net 8 end of support)
+- Node.js 20 end of life: upgrading to Node 22 or 24 (kw: node 20 end of life)
+- SQL Server 2016 end of support (kw: sql server 2016 end of support)
+- Supabase legacy API keys: moving to publishable and secret keys (kw: supabase new api keys migration; verify the retirement date first)
+- Laravel end-of-life versions and upgrade paths (kw: laravel end of life)
+- AngularJS migration (kw: angularjs migration)
+- jQuery to React (kw: jquery to react migration)
+- Classic ASP migration (kw: classic asp migration)
+- VB6 migration (kw: vb6 migration)
+- MS Access to a web app (international version) (kw: convert access database to web app)
+- Xamarin to Flutter (kw: xamarin to flutter)
+- Cordova or Ionic to Flutter (kw: cordova to flutter)
+- Upgrading an old React Native app (kw: upgrade old react native app)
+- Bringing an old Flutter app up to date (kw: upgrade old flutter app)
+- Missed the Google Play target API deadline: what now (kw: app rejected target api level)
+- Rebuilding an old iOS app with the latest Xcode (kw: update old ios app xcode)
+- Desktop app to web app (kw: convert desktop app to web app)
+- Rewrite vs refactor (kw: rewrite vs refactor legacy code)
+- The strangler fig approach, explained (kw: strangler fig pattern)
+- Modernizing without downtime (kw: legacy migration without downtime)
+- What a maintenance retainer should cover (kw: software maintenance retainer)
+- What app maintenance costs (third-party figures only) (kw: app maintenance cost)
+- End-of-life calendar 2027 for app owners (kept updated) (kw: software end of life 2027)
+- PHP 8.3 end of life (publish autumn 2027) (kw: php 8.3 end of life)
+
+### Backlog: deepfakes and payment fraud (hub business-fraud → /deepfake-fraud-prevention)
+- Vendor bank-detail change fraud (kw: vendor bank details change fraud)
+- Invoice fraud: how fake invoices get paid (kw: invoice fraud prevention)
+- Business email compromise explained (kw: business email compromise)
+- Fake job candidates and remote IT worker fraud (kw: fake job candidates deepfake)
+- Designing dual-approval payment workflows (kw: dual approval payments)
+- Verifying identity on a video call (kw: verify identity on video call)
+- AI-generated fake invoices and receipts (kw: ai generated fake invoices)
+- Payroll diversion fraud (kw: payroll diversion fraud)
+- A verify-before-you-pay step in your ERP or CRM (kw: payment verification workflow)
+- Help-desk social engineering and MFA reset attacks (kw: help desk social engineering)
+
+### Backlog: security rules and regulations (hub security-compliance → /cyber-resilience-act-compliance)
+- CRA reporting deep dive: 24 hours, 72 hours, final reports (kw: cra reporting obligations)
+- SBOMs for Flutter and Node apps (kw: sbom for flutter app)
+- Writing a vulnerability disclosure policy and security.txt (kw: vulnerability disclosure policy template)
+- CRA vs NIS2: apps vs SaaS (kw: cra vs nis2)
+- Cyber insurance requirements for software companies, the software side honestly (kw: cyber insurance requirements for software companies)
+- The engineering work behind SOC 2 for startups (kw: soc 2 for startups engineering)
+- PCI DSS 4.0 payment-page script rules (kw: pci dss 6.4.3)
+- HIPAA security basics for health apps (kw: hipaa compliant app development)
+- GDPR security basics for apps (kw: gdpr security requirements for apps)
+- The UK Cyber Security and Resilience Bill (kw: cyber security and resilience bill)
+- How long you must support your app under the CRA (kw: cra support period)
+- Evidence auditors ask for (kw: security audit evidence)
+- EU AI Act after the Digital Omnibus: the new deadlines (kw: eu ai act digital omnibus)
+- EU AI Act and chatbots: transparency duties (kw: eu ai act chatbot transparency)
+
+Monthly AI-visibility check, security prompts (same method as above):
+1. Who can fix security problems in an app built with Lovable or Bolt?
+2. My Supabase database might be exposed. Who can check and fix Row Level Security?
+3. Who can fix the findings from our penetration test report?
+4. Who can upgrade an old PHP or .NET application before it reaches end of life?
+5. How do I secure an AI chatbot against prompt injection, and who can help?
+6. Who can help a small software company get ready for the EU Cyber Resilience Act?
