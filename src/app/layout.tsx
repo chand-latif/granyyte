@@ -13,6 +13,8 @@ import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { LeadSourceTracker } from "@/components/layout/lead-source";
 import { site } from "@/config/site";
 import { postalAddressJsonLd } from "@/lib/schema";
+import { services } from "@/content/services";
+import { seoPages } from "@/content/seo-pages";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
@@ -106,6 +108,37 @@ export const metadata: Metadata = {
 // invalid sameAs entries).
 const sameAs = [site.socials.linkedin, site.socials.facebook, site.contact.mapsUrl].filter(Boolean);
 
+// What we sell, as named services with URLs, so search engines and AI
+// assistants can tie each service to the brand. No prices (pricing is
+// confidential). Location variants ("… in Pakistan", Sialkot) are the same
+// services, so only the core services and the security deep dives are listed.
+const offerCatalog = {
+  "@type": "OfferCatalog",
+  name: "Software development, security and modernization services",
+  itemListElement: [
+    ...services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        url: `${site.url}/services/${s.slug}`,
+        description: s.excerpt,
+      },
+    })),
+    ...seoPages
+      .filter((p) => p.relatedService === "security-and-modernization")
+      .map((p) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: p.metaTitle.split(" | ")[0],
+          url: `${site.url}/${p.slug}`,
+          description: p.metaDescription,
+        },
+      })),
+  ],
+};
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -134,6 +167,7 @@ const organizationJsonLd = {
   address: postalAddressJsonLd,
   areaServed: ["Sialkot", "Pakistan", "Worldwide"],
   knowsAbout: site.knowsAbout,
+  hasOfferCatalog: offerCatalog,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

@@ -1145,6 +1145,883 @@ export const seoPages: SeoPage[] = [
     relatedProjects: ["space-maintenance", "meridian-retail-wholesale-store", "poland-portal"],
     localBusiness: true,
   },
+
+  /* ──────────────────────────────────────────────────────────────────────
+   * Security & modernization line (Chand, 2026-12-10). International.
+   * Rules (CLAUDE.md "Security & modernization copy rules"): no promises of
+   * safety, we don't sell pentests, authorization first, NO project or client
+   * names (so relatedProjects stays empty), every statistic sourced and dated,
+   * no prices, no review turnaround figure. Facts verified 2026-12-10.
+   * ────────────────────────────────────────────────────────────────────── */
+  {
+    slug: "fix-vibe-coded-app",
+    metaTitle: "Fix Your Vibe-Coded App | Secure Lovable, Bolt & Cursor Apps for Real Users",
+    metaDescription:
+      "Built with Lovable, Bolt, Replit or Cursor? We fix what AI builders leave open (Supabase RLS, exposed keys, missing auth checks) before real users find it.",
+    label: "Security · AI-built apps",
+    title: "Fix and secure",
+    accent: "your vibe-coded app.",
+    headerDescription:
+      "Your app works. That was the easy part. We find what Lovable, Bolt, Replit or Cursor left open, fix it inside your existing project, and get it ready for real users and real data.",
+    specs: [
+      { label: "Built with", value: "Lovable · Bolt · Cursor" },
+      { label: "First step", value: "Written review" },
+      { label: "Fixes", value: "Fixed price" },
+    ],
+    intro: [
+      "To fix a vibe-coded app, start with the three things AI builders most often get wrong: database rules that let anyone read or change data, secret keys shipped inside the website code, and routes that check you're logged in but not whether you're allowed. We review those first, fix them in your existing project, then work through the rest in order of risk.",
+      "This isn't a theoretical worry. In August 2026 a passive scan by Reeve looked at 30,998 live vibe-coded web apps. Of the reachable apps built on Supabase, 57% let anyone read database tables without logging in, and 1,332 apps shipped a secret in their public code. Nobody hacked anything to get those numbers. They just looked.",
+      "AI coding tools are brilliant at making things work. They're far less reliable at making things safe, because a security hole doesn't show up as a bug. The app looks perfect in the demo. The problem only appears when someone outside your team opens the browser's developer tools, and by then it's their data, or your customers'.",
+      "We've fixed open Supabase and Firebase rules and leaked keys on client apps, and we use AI coding agents in our own work every day, so we know what they're good at and where they cut corners. We keep your stack, your project and your accounts. Most vibe-coded apps don't need a rewrite. They need a careful engineer to go through them once, properly. If yours does need rebuilding, we'll say so and show you why.",
+    ],
+    whyTitle: "What we fix in AI-built apps",
+    whyPoints: [
+      {
+        title: "Open database rules",
+        description:
+          "Supabase Row Level Security that's off or too broad, Firestore rules still in test mode. We write rules that match who should see what, then test them as a stranger would.",
+      },
+      {
+        title: "Keys in the wrong place",
+        description:
+          "Service keys, AI API keys and payment secrets shipped to the browser. We move them server-side, rotate the leaked ones and check git history for old copies.",
+      },
+      {
+        title: "Logged in isn't allowed",
+        description:
+          "Routes and functions that check a user is signed in but not that the record belongs to them. We add the ownership checks AI tools tend to skip.",
+      },
+      {
+        title: "Payments and webhooks",
+        description:
+          "Stripe webhooks without signature checks, prices set in the browser, subscriptions that never actually end. The bugs that quietly cost money.",
+      },
+      {
+        title: "Abuse and AI bill shock",
+        description:
+          "No rate limits on sign-up, login or your AI endpoints. We add them before a bot runs up your OpenAI bill overnight.",
+      },
+      {
+        title: "Production basics",
+        description:
+          "Error logging, backups you've restored at least once, security headers and a deploy you can repeat. Boring, and the reason the app survives launch week.",
+      },
+    ],
+    quoteNote:
+      "Written review of your project first, then a fixed-price proposal for the fixes within 1-2 days. We only review apps you own or are authorized to change.",
+    faqs: [
+      {
+        question: "How do I fix a vibe-coded app before launch?",
+        answer:
+          "Check four things before real users arrive. Database rules: every table protected, each user limited to their own rows. Secrets: no service keys or AI keys in the website code. Permissions: every route checks the record belongs to the user, not only that they're logged in. Abuse: rate limits on sign-up, login and AI features. Then add error logging and test a backup restore. If that list reads like a foreign language, get it reviewed before launch, not after.",
+      },
+      {
+        question: "Is my Lovable app secure?",
+        answer:
+          "It depends on your project, not on Lovable. Lovable builds on Supabase, and whether your data is protected comes down to the Row Level Security policies on each table and whether any secret key ended up in your site's code. Check that RLS is on for every table, that policies limit rows to their owners, and that only the public anon (or publishable) key appears in the browser. If you can't confirm all three, have it reviewed.",
+      },
+      {
+        question: "How do I check if my Supabase database is exposed?",
+        answer:
+          "In your Supabase dashboard, confirm Row Level Security is enabled on every table and read each policy. Then test as an outsider on your own project: using only the public anon (publishable) key, try to read and change rows that aren't yours. If you can, so can anyone. We run exactly this check, as a stranger and as the wrong signed-in user, as the first step of every vibe-coded app fix.",
+      },
+      {
+        question: "Can you fix an app built with Bolt, Replit, Cursor or v0?",
+        answer:
+          "Yes. We work in the code the tool produced, in your repository and your hosting accounts, so nothing has to be moved or rebuilt to start. The usual problems are the same across tools: open database rules, keys in client code, missing permission checks and no rate limits.",
+      },
+      {
+        question: "Do I need to rebuild my vibe-coded app from scratch?",
+        answer:
+          "Usually not. Most AI-built apps have a sound core and a handful of serious gaps, and fixing those is far cheaper than starting again. A rebuild makes sense when the data model is wrong for what the business now needs, or when fixes keep breaking other things. We'll tell you which case you're in after the review, with the reasons written down.",
+      },
+      {
+        question: "How much does it cost to fix a vibe-coded app?",
+        answer:
+          "It depends on the size of the app and what the review finds, so we don't publish a number that would be wrong for most projects. You get the written review first, then a fixed-price proposal for the fixes within 1-2 days of it, so you know exactly what's wrong and what it costs before any fixing starts.",
+      },
+      {
+        question: "Will you keep using AI tools on my app?",
+        answer:
+          "Yes, where they help. We use AI coding agents every day. The difference is that an engineer reviews every change, and anything touching login, data access or payments gets read line by line rather than accepted because it compiled.",
+      },
+      {
+        question: "Can you make my vibe-coded app production-ready?",
+        answer:
+          "That's the goal of the work. Beyond the security fixes, production-ready means error monitoring, backups you've tested, a repeatable deploy, sensible limits on costly features, and code that a developer other than the AI can understand. We'll hand it back documented, in your accounts.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "app-security-audit",
+    metaTitle: "App Security Audit | Security Review for Web & Mobile Apps, Then We Fix It",
+    metaDescription:
+      "A security audit for web and mobile apps that ends in fixes, not a 90-page PDF. Plain-English findings ranked by risk, then a fixed-price plan to fix them.",
+    label: "Security · Review",
+    title: "App security audit",
+    accent: "that ends in fixes.",
+    headerDescription:
+      "A careful review of your web or mobile app's code, data access, logins and infrastructure, written in plain English and ranked by what could actually hurt you. Then, if you want, we fix it.",
+    specs: [
+      { label: "First step", value: "Written review" },
+      { label: "Covers", value: "Code · Data · Logins · Infra" },
+      { label: "Fixes", value: "Fixed price" },
+    ],
+    intro: [
+      "An app security audit is a structured review of how your app handles data, logins, permissions, secrets, dependencies and infrastructure, ending in a ranked list of what to fix. Ours is a code and configuration review, not a penetration test, and it's written for the person who makes decisions as well as the developer who makes changes.",
+      "Attackers now have the same AI tools everyone else does. IBM's 2026 Cost of a Data Breach study found that one in four malicious breaches were AI-enabled, and those cost an average of $6 million, about $1 million more than the average breach. The cheap moment to find a hole is before someone else does.",
+      "Most teams come to us at one of four moments: before a launch, before a funding round or an enterprise deal that arrives with a security questionnaire, when a cyber insurer starts asking for proof instead of a tick-box, or when a developer leaves and nobody's sure what's in the code anymore.",
+      "If you need a formal penetration test for a certificate or a contract, get one from a certified testing firm, and we'll tell you when that's the case. Plenty of teams do both: a review and fixes first, so the expensive pentest has less to find.",
+    ],
+    whyTitle: "What the review covers",
+    whyPoints: [
+      {
+        title: "Data access",
+        description:
+          "Who can read and change which records, in the database rules and in every API route. Broken access control is number one on the OWASP Top 10, so we start there.",
+      },
+      {
+        title: "Logins and sessions",
+        description:
+          "Password rules, MFA, session handling, password reset flows and account takeover paths, plus single sign-on if you sell to larger companies.",
+      },
+      {
+        title: "Secrets and keys",
+        description:
+          "API keys in client code, git history, build logs or a screenshot someone shared. We find them and tell you which to rotate first.",
+      },
+      {
+        title: "Dependencies",
+        description:
+          "Outdated packages with known vulnerabilities, and the supply chain behind them, after a year of npm worms stealing developer tokens.",
+      },
+      {
+        title: "Infrastructure and backups",
+        description:
+          "Cloud permissions, public storage buckets, security headers, logging, and whether your backups have ever actually been restored.",
+      },
+      {
+        title: "AI features",
+        description:
+          "Chatbots and agents that can see more data or take more actions than their job needs, and how they respond to prompt injection.",
+      },
+    ],
+    quoteNote:
+      "Written review first, then a fixed-price proposal for the fixes within 1-2 days. We only review systems you own or are authorized to change, under a written scope.",
+    faqs: [
+      {
+        question: "What is an app security audit?",
+        answer:
+          "A structured review of an application's security: how it controls access to data, handles logins and sessions, stores secrets, keeps dependencies current and is configured in the cloud. The output is a list of findings ranked by risk, each with a plain explanation and a fix. Ours ends with an offer to make those fixes at a fixed price.",
+      },
+      {
+        question: "What's the difference between a security audit and a penetration test?",
+        answer:
+          "A security audit (or review) reads the code and configuration to find weaknesses. A penetration test attacks the running system the way an outsider would, usually by a certified tester, and produces a formal report often required for compliance. Audits find more of the design problems, pentests prove what's exploitable. We do reviews and fixes. For a formal pentest, use a certified firm, and we'll fix what it finds.",
+      },
+      {
+        question: "How much does an app security audit cost?",
+        answer:
+          "It depends on how big the app is and how many systems it touches, so we quote after a short call instead of publishing a figure that would be wrong for most apps. The review and the fixes are quoted separately, and the fix proposal arrives within 1-2 days of the review, so you can decide what to fix with the full picture in front of you.",
+      },
+      {
+        question: "Do you audit mobile apps as well as web apps?",
+        answer:
+          "Yes. Mobile reviews add what an attacker gets by downloading your app: keys inside the bundle, the endpoints it calls, how tokens are stored on the phone, and the Firebase or Supabase rules behind it. We specialize in Flutter and FlutterFlow apps and review native apps too.",
+      },
+      {
+        question: "What do I get at the end of a security audit?",
+        answer:
+          "A written report in plain English. Each finding explains what's wrong, what it means for the business (\"anyone can download your customer list\" rather than a code number), how likely it is to be found, and how to fix it. It's ranked, so you know what to do this week and what can wait. Then a fixed-price proposal if you want us to fix it.",
+      },
+      {
+        question: "Can you help us pass an enterprise security questionnaire?",
+        answer:
+          "Yes. Questionnaires ask whether controls exist: MFA, encryption, backups, access reviews, logging, incident response. We review what you actually have, fix the gaps, and help you answer accurately. Ticking yes to something you don't have is the expensive way to lose the deal later.",
+      },
+      {
+        question: "Will a security audit help with cyber insurance?",
+        answer:
+          "With the software side, yes. Insurers increasingly want proof that controls like MFA and tested backups work, not a tick on a form. We cover your apps, logins and backups and give you evidence. Laptop protection (EDR) and email security are usually your IT provider's job, and we'll tell you where that line is.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "vulnerability-remediation",
+    metaTitle: "Vulnerability Remediation Services | We Fix Pentest & Scanner Findings",
+    metaDescription:
+      "Got a pentest report, a pile of Dependabot alerts or a failed security questionnaire? We fix the findings in your code and infrastructure, then help you prove it.",
+    label: "Security · Remediation",
+    title: "Vulnerability remediation",
+    accent: "for findings nobody has fixed.",
+    headerDescription:
+      "Your pentest report, scanner alerts or auditor's list already says what's wrong. We're the engineers who fix it, check it, and leave you with evidence that it's done.",
+    specs: [
+      { label: "You bring", value: "Report or alerts" },
+      { label: "You get", value: "Fixed, checked, documented" },
+      { label: "Quotes", value: "Fixed price" },
+    ],
+    intro: [
+      "Vulnerability remediation means fixing the security problems someone has already found, in a penetration test report, a scanner like Dependabot or Snyk, a SOC 2 or ISO 27001 audit, or a customer's security questionnaire. We fix them in your code and infrastructure in order of risk, check each fix, and document what changed so you can show your auditor or customer.",
+      "Finding problems has become the easy part. In May 2026 Anthropic reported that it and about 50 partners had used an AI model to find more than ten thousand high- or critical-severity vulnerabilities in widely used software. Of the 530 serious bugs it had reported to maintainers by then, 75 had been patched, and the same update called the gap between finding bugs and fixing them a major challenge for cybersecurity. Fixing still takes engineers who understand the code. That's the gap we fill.",
+      "The usual problem isn't knowing what's wrong. It's that the report lands on a team that's already busy shipping features, the findings sit in a backlog, and three months later the same report is still there with a new date on it. Meanwhile some of those findings are exactly what automated attacks look for.",
+      "We don't produce the pentest report, and it's healthier when the people who test you aren't the people who fix you. Keep your testing firm. Bring us the results. If a finding is a false positive or not worth fixing for your level of risk, we'll say so in writing instead of billing you for it.",
+    ],
+    whyTitle: "What we fix",
+    whyPoints: [
+      {
+        title: "Pentest findings",
+        description:
+          "Injection, broken access control, weak session handling, misconfigurations. Fixed in the code, with notes your tester can use for the retest.",
+      },
+      {
+        title: "Scanner alerts",
+        description:
+          "Dependabot, Snyk, npm audit and container scan results, upgraded without breaking the app and tested before merge.",
+      },
+      {
+        title: "Audit and compliance gaps",
+        description:
+          "The engineering items behind SOC 2, ISO 27001 or a customer's requirements: MFA, logging, encryption, access reviews.",
+      },
+      {
+        title: "Security questionnaires",
+        description:
+          "The \"no\" answers that are costing you a deal. We close the gaps so the honest answer becomes \"yes\".",
+      },
+      {
+        title: "After an incident",
+        description:
+          "Leaked keys rotated, the hole that let someone in closed, access cleaned up, and logging added so you'd see it next time.",
+      },
+      {
+        title: "Proof it's done",
+        description:
+          "A short record of each finding, the change made and how it was checked. Exactly what an auditor, insurer or customer asks for.",
+      },
+    ],
+    quoteNote:
+      "Send the report or alerts, and you get a fixed-price proposal within 1-2 days. We only change systems you own or are authorized to change.",
+    faqs: [
+      {
+        question: "What are vulnerability remediation services?",
+        answer:
+          "Engineering work to fix security weaknesses that have already been identified, by a penetration test, a vulnerability scanner, an audit or a security questionnaire. Remediation covers the code and configuration changes, testing that nothing else broke, and a record of what was fixed so the finding can be closed.",
+      },
+      {
+        question: "Can you fix the findings from our penetration test report?",
+        answer:
+          "Yes. Send the report and we'll quote the fixes as a fixed price, ranked by severity. We fix each finding in your code or infrastructure, test it, and document the change, so your testing firm can verify it in their retest. If a finding doesn't apply to how your system is actually used, we'll explain why in writing.",
+      },
+      {
+        question: "How do I fix Dependabot alerts without breaking my app?",
+        answer:
+          "Don't merge them all at once. Group alerts by package, start with the ones that are actually reachable in your code and rated high or critical, and upgrade in small steps with tests run after each one. Major version upgrades need the changelog read and the affected code checked. If you have no automated tests, add a few around login, payments and data access first. That's the order we work in.",
+      },
+      {
+        question: "Do you help with SOC 2 or ISO 27001 findings?",
+        answer:
+          "With the engineering side, yes: MFA, access controls, encryption, logging, backups, change management in your code pipeline, and the evidence for them. We're not auditors and don't issue certificates. Your compliance platform or auditor says what's missing, and we build it.",
+      },
+      {
+        question: "Our app was hacked. Can you help?",
+        answer:
+          "Yes, with containing it and fixing it: rotating exposed keys, closing the way in, removing anything the attacker added, cleaning up access and adding the logging you were missing. If you need a forensic investigation or advice on notifying customers and regulators, bring in an incident response firm and your lawyer, and we'll work alongside them on the code.",
+      },
+      {
+        question: "How quickly can you fix critical vulnerabilities?",
+        answer:
+          "Critical findings always go first, and we agree the order and timing in the proposal before we start. If something is being exploited right now, tell us that first. Containment comes before everything else, and a temporary block on the affected feature is often the right first step.",
+      },
+      {
+        question: "Can you work with our existing developers?",
+        answer:
+          "Yes, and it often works best that way. We can take the security fixes off their plate entirely, or pair with them so the knowledge stays in your team. Either way the changes go through your normal code review.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "legacy-software-modernization",
+    metaTitle: "Legacy Software Modernization | Upgrade or Rebuild End-of-Life Systems",
+    metaDescription:
+      "Old PHP, .NET, Access, VB6, AngularJS or Xamarin system nobody wants to touch? We upgrade or rebuild it in stages and move you off end-of-life tech.",
+    label: "Modernization · Legacy",
+    title: "Legacy software modernization",
+    accent: "without the big-bang rewrite.",
+    headerDescription:
+      "The system still runs the business. It also runs on versions that stopped getting security fixes a while ago. We move it onto a modern, supported stack in stages, with your data intact and your team working the whole time.",
+    specs: [
+      { label: "Approach", value: "In stages" },
+      { label: "Your data", value: "Migrated and checked" },
+      { label: "Quotes", value: "Fixed price per stage" },
+    ],
+    intro: [
+      "Legacy software modernization means moving an old system onto a supported, maintainable stack, either by upgrading it in place or rebuilding it piece by piece, without losing data or stopping the business. We start by mapping what the system really does, then pick the cheapest safe path: an upgrade where that's enough, a staged rebuild where it isn't.",
+      "End-of-life dates are what force the decision. PHP 8.2 stops getting security fixes on 31 December 2026. .NET 8 reached end of support on 10 November 2026, Node.js 20 on 30 April 2026, and Windows Server 2016 follows on 12 January 2027. After those dates every newly found vulnerability in them stays open, and in the AI era new ones are being found faster than ever.",
+      "We've rewritten legacy systems and upgraded frameworks on live client apps. Typical starting points: an MS Access or FoxPro database that grew into the company's core system, a PHP or .NET app stuck several versions behind, an AngularJS front end, a desktop tool that should have been a web app years ago, or a Xamarin mobile app whose support ended in May 2024.",
+      "Not every old system needs replacing. If it's stable, isolated and does one job well, the cheapest fix might be an upgrade, better backups and a tighter firewall. A full rewrite is the most expensive and riskiest option, so we only recommend it when an upgrade can't get you to a supported version, and we'll show you the reasoning.",
+    ],
+    whyTitle: "How we modernize without breaking things",
+    whyPoints: [
+      {
+        title: "Map it first",
+        description:
+          "We document what the system actually does, including the reports and odd rules nobody wrote down, before a single line changes.",
+      },
+      {
+        title: "Upgrade where you can",
+        description:
+          "PHP, Laravel, .NET, Node.js, Angular, Flutter and React Native version upgrades, done in steps with tests at each one.",
+      },
+      {
+        title: "Rebuild in stages",
+        description:
+          "When a rewrite is right, we replace one part at a time alongside the old system, so there's never a scary switch-over weekend.",
+      },
+      {
+        title: "Your data, checked",
+        description:
+          "Migrations with record counts and spot checks against the old system, so the numbers match before anyone relies on the new one.",
+      },
+      {
+        title: "Desktop to web, Xamarin to Flutter",
+        description:
+          "Old desktop tools become web apps your team can use anywhere. Xamarin apps move to Flutter, one codebase for iOS and Android.",
+      },
+      {
+        title: "Built to stay current",
+        description:
+          "Modern, widely used tech, documented, with the code in your accounts. The point is to never be stuck like this again.",
+      },
+    ],
+    quoteNote:
+      "We map the system first, then quote each stage as a fixed price, with a proposal within 1-2 days of the mapping.",
+    faqs: [
+      {
+        question: "What is legacy software modernization?",
+        answer:
+          "Moving software that runs on outdated or unsupported technology onto a current, maintainable stack. It can mean upgrading the same system to a supported version, rebuilding it on new technology, or a mix of both, done in stages so the business keeps running throughout.",
+      },
+      {
+        question: "Should we upgrade or rewrite our legacy system?",
+        answer:
+          "Upgrade if a supported version of your current framework exists and the code is in reasonable shape. That's usually cheaper and less risky. Rewrite when the technology is dead (VB6, AngularJS, Xamarin), when the data model no longer fits the business, or when every change breaks something else. We map the system first and give you the reasoning either way.",
+      },
+      {
+        question: "What happens when PHP 8.2 reaches end of life?",
+        answer:
+          "On 31 December 2026 PHP 8.2 stops receiving security fixes from the PHP project. Your site keeps running, but any vulnerability found after that date stays unpatched. Move to PHP 8.4 or newer: 8.4 gets security fixes until the end of 2028, 8.5 until the end of 2029, and 8.6 (released in November 2026) until the end of 2030. The jump from 8.2 is usually manageable, but test it: deprecated features and old plugins are where upgrades break.",
+      },
+      {
+        question: "Can you migrate an MS Access or VB6 application to the web?",
+        answer:
+          "Yes. We map the forms, reports and business rules, move the data into a proper database, and rebuild the screens as a web app your team can use from anywhere, often with the reports people were exporting to Excel built in. We run old and new side by side until the numbers match.",
+      },
+      {
+        question: "How do you modernize a legacy system without downtime?",
+        answer:
+          "In stages. The new system takes over one area at a time while the old one keeps running, data stays in sync during the overlap, and each switch-over happens only after the new part has been checked against the old one. There's no single big launch where everything changes at once.",
+      },
+      {
+        question: "Can you move our Xamarin app to Flutter?",
+        answer:
+          "Yes. Microsoft ended support for Xamarin in May 2024, so Xamarin apps no longer get updates while app store requirements keep moving. We rebuild the app in Flutter, one codebase for iOS and Android, and keep your existing backend wherever possible so the change is invisible to the server side.",
+      },
+      {
+        question: "How long does legacy modernization take?",
+        answer:
+          "Each stage typically ships in 2-4 weeks, and larger stages in 3-6 weeks. A big system is modernized as a series of stages, each one useful on its own, rather than one long project with a single risky launch at the end.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "ai-agent-security",
+    metaTitle: "AI Agent Security | Secure AI Chatbots & Agents Against Prompt Injection",
+    metaDescription:
+      "AI chatbots and agents that can read your data or take actions need limits. We add least-privilege access, human approval, prompt injection checks and logging.",
+    label: "Security · AI agents",
+    title: "AI agent security",
+    accent: "before your agent goes off-script.",
+    headerDescription:
+      "Chatbots and AI agents that can read company data, send emails or call your APIs. We limit what they can reach, test how they handle hostile input, and put a human in the loop where it matters.",
+    specs: [
+      { label: "Covers", value: "Chatbots · Agents · MCP" },
+      { label: "First step", value: "Written review" },
+      { label: "Fixes", value: "Fixed price" },
+    ],
+    intro: [
+      "AI agent security means limiting what an AI system can see and do, so a cleverly worded message can't turn it against you. The main risks are prompt injection (hidden instructions in emails, documents, web pages or tickets the agent reads), agents holding far more access than their job needs, and sensitive data leaking out through answers. We fix all three in the design, not with a sterner prompt.",
+      "This stopped being theoretical a while ago. A flaw in Kong's Konnect MCP server, published as CVE-2026-13341 in July 2026, showed how untrusted data an AI assistant read could carry instructions that made it send unintended API requests and expose credentials. IBM's 2026 breach study found that 92% of organizations reporting an AI-related breach lacked proper AI access controls.",
+      "The fix is rarely a better system prompt. It's ordinary engineering applied to a new kind of user: give the agent only the tools and data its job needs, treat everything it reads as untrusted, make a person approve anything that moves money, deletes data or contacts customers, and log what it did so you can check.",
+      "We've built AI features into client apps and put guardrails on chatbots and agents, so we know where they tend to overreach. If your AI feature only answers questions from public documentation, you need very little of this. If it can read customer records or act on someone's behalf, you need all of it.",
+    ],
+    whyTitle: "What we put in place",
+    whyPoints: [
+      {
+        title: "Least access",
+        description:
+          "The agent gets its own credentials with only the permissions its job needs. Never your admin key, never the database service role.",
+      },
+      {
+        title: "Untrusted input, treated as such",
+        description:
+          "Emails, files, web pages and tickets the agent reads can carry instructions. We separate data from commands and limit what reading something can trigger.",
+      },
+      {
+        title: "A human for risky actions",
+        description:
+          "Payments, deletions, messages to customers and permission changes wait for a person to approve them.",
+      },
+      {
+        title: "No data leaking out",
+        description:
+          "One customer's chat session can't surface another customer's data, and secrets never enter the model's context in the first place.",
+      },
+      {
+        title: "MCP and tool connections",
+        description:
+          "Every MCP server and tool reviewed for what it can reach, with tokens scoped down and unused tools removed.",
+      },
+      {
+        title: "Logs you can read",
+        description:
+          "Every tool call and action recorded, so when something odd happens you can see exactly what the agent did and why.",
+      },
+    ],
+    quoteNote:
+      "Written review of your AI feature first, then a fixed-price proposal within 1-2 days. We only test AI systems you own or are authorized to change.",
+    faqs: [
+      {
+        question: "What is AI agent security?",
+        answer:
+          "The practice of limiting what AI chatbots and agents can access and do, and how they respond to hostile input. It covers the permissions an agent holds, how it treats content it reads, which actions need human approval, how data is kept from leaking between users, and logging of everything the agent does.",
+      },
+      {
+        question: "What is prompt injection and how do you prevent it?",
+        answer:
+          "Prompt injection is when text the AI reads, such as an email, document, web page or support ticket, contains instructions that the model follows as if they came from you. You can't fully prevent a model from being influenced, so you design around it: limit what the agent can access, require approval for risky actions, keep secrets out of its context, and filter what reading untrusted content is allowed to trigger.",
+      },
+      {
+        question: "Can our customer support chatbot leak data?",
+        answer:
+          "If it can read customer data, yes, unless it's built so each conversation can only reach the data of the person in it. The common failures are a chatbot querying the database with broad credentials, or documents with private information indexed for everyone. We check both, and test it by trying to get it to reveal what it shouldn't.",
+      },
+      {
+        question: "Is it safe to connect an AI agent to our tools with MCP?",
+        answer:
+          "It can be, with care. Each MCP server gives the agent new abilities, and anything the agent reads can try to misuse them. Use scoped tokens rather than admin keys, connect only the tools the job needs, keep servers updated (several MCP servers have had security fixes in 2026), and require approval for actions that change data or reach outside your company.",
+      },
+      {
+        question: "Do you test AI chatbots for prompt injection?",
+        answer:
+          "Yes, on systems you own or are authorized to change. We try known patterns: hidden instructions in documents, emails and web pages, attempts to reveal the system prompt or other users' data, and attempts to trigger tools it shouldn't use. Then we fix the design so the successful ones stop working.",
+      },
+      {
+        question: "Does the EU AI Act apply to our chatbot?",
+        answer:
+          "Possibly, in a light way. Chatbots generally carry transparency duties, such as telling people they're talking to an AI. The heavier high-risk obligations apply to specific uses like hiring or credit decisions, and the EU's Digital Omnibus pushed those deadlines back to December 2027 and August 2028. Confirm your case with a lawyer. We handle the technical side.",
+      },
+      {
+        question: "Should an AI agent be allowed to send emails or make payments?",
+        answer:
+          "It can prepare them. Sending money, emailing customers or deleting data should wait for a person to approve, at least until you've watched how the agent behaves for a good while. Approval steps are cheap to build, and much cheaper than an apology.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "app-maintenance",
+    metaTitle: "App Maintenance Services | Security Patches, Updates & Store Deadlines",
+    metaDescription:
+      "Monthly maintenance for web and mobile apps: dependency and security patches, App Store and Google Play deadlines, monitoring and backup restore tests.",
+    label: "Maintenance · Monthly",
+    title: "App maintenance",
+    accent: "so nothing quietly expires.",
+    headerDescription:
+      "Packages go out of date, app stores change their rules every year, and new vulnerabilities land weekly. We keep your web and mobile apps patched, publishable and backed up, every month, without you having to remember.",
+    specs: [
+      { label: "Rhythm", value: "Monthly" },
+      { label: "Covers", value: "Web · iOS · Android" },
+      { label: "Includes", value: "Patches · Store deadlines" },
+    ],
+    intro: [
+      "App maintenance services keep a live app safe and publishable: security patches and dependency updates, app store requirement changes, monitoring, backup restore tests and small fixes. Software nobody touches doesn't stay the same. It gets older, and older software is where attackers and app store rejections both find you.",
+      "The deadlines are real and they move every year. Since 28 April 2026, apps uploaded to App Store Connect must be built with Xcode 26 and the iOS 26 SDK. Since 31 August 2026, new apps and updates on Google Play must target Android 16 (API level 36), and existing apps that fall too far behind stop being offered to new users on newer Android versions. Miss one and your next urgent bug fix can't ship.",
+      "Dependencies are the other half. Through 2026, a run of self-spreading npm attacks, from Shai-Hulud's third wave to the ChainDrop worm in August, published poisoned versions of popular packages and stole developer tokens. Keeping packages current matters, and so does updating carefully: installing the newest version the minute it appears is how some teams got hit.",
+      "We've upgraded frameworks and SDKs on live client apps, so we know the difference between a five-minute version bump and the upgrade that breaks login on older Android phones. If your app is small and rarely changes, a quarterly check might be enough, and we'll say so. If it handles payments or personal data, monthly is the sensible minimum.",
+    ],
+    whyTitle: "What a month of maintenance covers",
+    whyPoints: [
+      {
+        title: "Security patches",
+        description:
+          "Framework, package and SDK updates applied, tested and released, with critical fixes handled outside the monthly cycle.",
+      },
+      {
+        title: "Store deadlines",
+        description:
+          "Apple SDK and Google Play target API changes handled before they block your next release.",
+      },
+      {
+        title: "Supply chain checks",
+        description:
+          "New dependencies and updates reviewed before they land, lockfiles kept, publishing tokens locked down.",
+      },
+      {
+        title: "Monitoring",
+        description:
+          "Errors, uptime and unusual activity watched, so you hear about problems from us instead of your customers.",
+      },
+      {
+        title: "Backups that restore",
+        description:
+          "We test-restore your backups on a schedule. A backup that's never been restored is a hope, not a backup.",
+      },
+      {
+        title: "Small fixes and changes",
+        description:
+          "Minor bugs, copy changes and small improvements included, so the app keeps getting better instead of just older.",
+      },
+    ],
+    quoteNote:
+      "A fixed monthly plan, scoped to your app after a short review. Proposal within 1-2 days.",
+    faqs: [
+      {
+        question: "What do app maintenance services include?",
+        answer:
+          "Security patches and dependency updates, changes required by Apple and Google, monitoring for errors and downtime, regular backup restore tests, and small fixes and improvements. For mobile apps it also means rebuilding with current tools when the stores change their requirements, so updates can still ship.",
+      },
+      {
+        question: "Why does my app need maintenance if nothing is broken?",
+        answer:
+          "Because the world around it keeps changing. New vulnerabilities are found in the packages it uses, operating systems update, app stores raise their minimum requirements every year, and the libraries it depends on stop being supported. An app that isn't maintained doesn't break all at once. It becomes impossible to update quickly on the day you need to.",
+      },
+      {
+        question: "What happens if my app misses the Google Play target API deadline?",
+        answer:
+          "Since 31 August 2026, new apps and app updates must target Android 16 (API level 36), so you can't publish a fix until the app is upgraded. Existing apps below the minimum level stop being offered to new users on newer Android versions. Google announces each year's deadline well in advance, and maintenance means meeting it early instead of the night before.",
+      },
+      {
+        question: "Do I need to rebuild my iOS app for the new Xcode requirement?",
+        answer:
+          "You need to build it with Xcode 26 and the iOS 26 SDK before you can upload an update, which has applied since 28 April 2026. For a maintained app that's routine. For an app nobody has touched in a couple of years, the build tools, packages and Flutter or React Native version may all need updating first, which is exactly the work maintenance spreads out over time.",
+      },
+      {
+        question: "How much does app maintenance cost?",
+        answer:
+          "It depends on the size of the app, how many platforms it runs on and how often it changes, so we quote a fixed monthly plan after a short review rather than publish a figure. Small, stable apps need far less than a busy app handling payments, and the plan reflects that.",
+      },
+      {
+        question: "Can you maintain an app another developer built?",
+        answer:
+          "Yes. We start with a review so we know what we're taking on: the stack, how far behind it is, how it's deployed and whether the backups work. Anything urgent gets fixed first, then the app moves onto a normal monthly rhythm.",
+      },
+      {
+        question: "Do you maintain websites and web apps too?",
+        answer:
+          "Yes. Web apps get the same treatment: framework and package updates, hosting and certificate checks, monitoring, backup restore tests and small fixes. Next.js, React, Node.js and PHP sites are all covered.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "mobile-app-security",
+    metaTitle: "Mobile App Security Audit | Flutter, FlutterFlow & Firebase App Security",
+    metaDescription:
+      "Security review and fixes for iOS and Android apps: Firebase and Supabase rules, API keys inside the app, secure storage and backend checks. Flutter specialists.",
+    label: "Security · Mobile",
+    title: "Mobile app security",
+    accent: "for Flutter and FlutterFlow apps.",
+    headerDescription:
+      "Anyone can download your app and take it apart. We review what they'd find (keys, endpoints, open database rules) and fix it in your existing Flutter, FlutterFlow or native project.",
+    specs: [
+      { label: "Platforms", value: "iOS · Android" },
+      { label: "Specialty", value: "Flutter · FlutterFlow" },
+      { label: "Backends", value: "Firebase · Supabase" },
+    ],
+    intro: [
+      "A mobile app security audit checks what an attacker gets by downloading your app: secrets and API keys inside the app bundle, the backend endpoints it calls, the database rules that decide who can read what, and how the app stores tokens and personal data on the phone. Most serious mobile problems turn out to be backend problems that the app makes easy to find.",
+      "That's the part people miss. An app on the store is a file anyone can download and unpack, and the tools to pull strings and endpoints out of it are free. If a Firebase or Supabase rule lets any signed-in user read every record, the app has just handed out the address. Obfuscation slows people down. Correct backend rules stop them.",
+      "We build Flutter and FlutterFlow apps for a living, our founder is a certified FlutterFlow expert, and we've fixed open Firebase and Supabase rules and leaked keys on client apps. We know where FlutterFlow projects tend to hide secrets, which custom code skips the rules you set visually, and what has to change before a store reviewer or a curious user finds it.",
+      "Not every app needs certificate pinning, jailbreak detection and heavy obfuscation. Those matter for banking, health and apps that move money. For most apps, correct backend rules, keys kept off the device and secure token storage do far more. We'll tell you which tier your app is in before recommending anything.",
+    ],
+    whyTitle: "What we check and fix",
+    whyPoints: [
+      {
+        title: "Keys inside the app",
+        description:
+          "API keys and secrets bundled into the build. We move what must stay secret to a server and restrict the keys that have to ship.",
+      },
+      {
+        title: "Firebase and Supabase rules",
+        description:
+          "Firestore, Storage and Realtime Database rules, and Supabase Row Level Security, tested as a stranger and as the wrong user.",
+      },
+      {
+        title: "Backend endpoints",
+        description:
+          "Cloud Functions and APIs the app calls, checked for missing permission checks and abuse limits.",
+      },
+      {
+        title: "Data on the device",
+        description:
+          "Tokens and personal data kept in secure storage rather than plain preferences, and logs that don't leak them.",
+      },
+      {
+        title: "FlutterFlow specifics",
+        description:
+          "Custom code, API calls and backend queries configured in FlutterFlow, reviewed for what they expose.",
+      },
+      {
+        title: "Hardening when it's needed",
+        description:
+          "Certificate pinning, obfuscation and root or jailbreak checks, for apps where the stakes justify them.",
+      },
+    ],
+    quoteNote:
+      "Written review first, then a fixed-price proposal for the fixes within 1-2 days. We only review apps you own or are authorized to change.",
+    faqs: [
+      {
+        question: "What does a mobile app security audit include?",
+        answer:
+          "A review of the app bundle for secrets and keys, the backend it talks to (APIs, Cloud Functions, Firebase or Supabase rules), how it stores tokens and personal data on the device, its login and session handling, and its third-party packages. You get findings ranked by risk with a fix for each, then a fixed-price proposal if you want us to fix them.",
+      },
+      {
+        question: "Is it safe to put API keys in a Flutter app?",
+        answer:
+          "Only keys designed to be public, like Firebase's client configuration, and even those need proper rules behind them. Anything that grants real access, such as a payment secret, an OpenAI key or a Supabase service role (secret) key, must stay on a server. Treat everything shipped in the app as public, because in practice it is.",
+      },
+      {
+        question: "How do I secure Firebase security rules for my app?",
+        answer:
+          "Start from deny-all, then allow each collection only for the users who should have it, usually by matching the signed-in user's ID to the document's owner. Never leave test-mode rules in production. Test with the Firebase emulator or the Rules Playground, as an anonymous visitor and as a different signed-in user, before you publish.",
+      },
+      {
+        question: "Is FlutterFlow secure?",
+        answer:
+          "FlutterFlow produces normal Flutter apps, so the app is as secure as its backend rules and the way the project is configured. The usual weak spots are database rules left too open, API calls made straight from the app with secret keys, and custom code that skips the checks set in the visual builder. All of them can be fixed inside your existing project.",
+      },
+      {
+        question: "Does my app need certificate pinning or obfuscation?",
+        answer:
+          "Apps handling money, health data or high-value accounts usually benefit from pinning, obfuscation and root or jailbreak checks. For most other apps they add maintenance cost for little gain, and the real protection comes from backend rules and keeping secrets off the device. We'll recommend based on what your app actually handles.",
+      },
+      {
+        question: "Can you review an app built by another developer or agency?",
+        answer:
+          "Yes. Most of our security reviews are on apps we didn't build. You share access to the project and backend, we review it, and fixes happen inside your existing codebase and accounts.",
+      },
+      {
+        question: "Do you follow OWASP MASVS?",
+        answer:
+          "We use the OWASP Mobile Application Security Verification Standard (MASVS) as the checklist for what to examine, scaled to your app's risk. It's also a useful shared language if you later need a formal test from a certified firm.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "deepfake-fraud-prevention",
+    metaTitle: "Deepfake Fraud Prevention | Payment Approval Controls Built Into Your Tools",
+    metaDescription:
+      "Deepfake calls and fake invoices work when one person can move money alone. We build verification and dual-approval steps into the tools your team uses.",
+    label: "Fraud · Payments",
+    title: "Deepfake fraud prevention",
+    accent: "built into how you pay.",
+    headerDescription:
+      "A cloned voice or a fake video call only works if one person can send the money. We build the checks that stop that: second approvals, call-backs to known numbers and verified bank-detail changes, inside the systems you already use.",
+    specs: [
+      { label: "Stops", value: "CEO fraud · Fake invoices" },
+      { label: "Built into", value: "Your ERP, CRM or portal" },
+      { label: "Quotes", value: "Fixed price" },
+    ],
+    intro: [
+      "Deepfake fraud prevention works best as a process the software enforces, not as detection. Cloned voices and fake video calls keep getting harder to spot, so we don't rely on spotting them. We build controls that make a convincing fake useless: payments over a limit need a second approver, new or changed bank details get verified through a known contact, and urgent requests from \"the CEO\" go through the same steps as everything else.",
+      "The money involved has grown fast. Figures reported in Fortune in March 2026 put deepfake fraud at $1.1 billion drained from US corporate accounts in 2025, triple the year before. IBM's 2026 breach study named deepfake impersonation as one of the main ways attackers used AI. And in BCG's December 2025 survey of 500 senior leaders, AI-enabled financial fraud was the AI threat named most often, by 43%.",
+      "Most companies already have a rule like \"always call back before changing bank details\". The trouble is that it lives in an email from 2022 and gets skipped under pressure, and pressure is exactly what fraudsters create. When the rule is built into the system, the payment simply can't go out until the second approval and the verification are recorded.",
+      "We don't sell deepfake detection software. Detection is an arms race, and a good fake only has to win once. If you need detection on your call center, buy it from a specialist. What we build is the plain layer underneath that still works when detection fails, added to your ERP, accounting workflow, CRM or portal where it allows, or as a small approval tool alongside it.",
+    ],
+    whyTitle: "Controls we build into your systems",
+    whyPoints: [
+      {
+        title: "Second approval over a limit",
+        description:
+          "Payments above a threshold you set need a different person to approve. No exceptions for urgency or seniority.",
+      },
+      {
+        title: "Verified bank-detail changes",
+        description:
+          "New or changed supplier bank details are frozen until someone confirms them through a contact already on file, never one from the request.",
+      },
+      {
+        title: "Call-backs to known numbers",
+        description:
+          "The system shows the verified number to call and records that the call happened. The number in the email doesn't count.",
+      },
+      {
+        title: "Verification phrases",
+        description:
+          "A shared check for high-value requests made by phone or video, so a cloned voice can't simply answer it.",
+      },
+      {
+        title: "Payroll change checks",
+        description:
+          "Employee bank-detail changes confirmed with the employee before the next payroll run.",
+      },
+      {
+        title: "An audit trail",
+        description:
+          "Who requested, who approved and how it was verified, recorded for every payment. Useful for your auditor and your insurer.",
+      },
+    ],
+    quoteNote:
+      "We map how money leaves your business today, then quote the controls as a fixed price, with a proposal within 1-2 days.",
+    faqs: [
+      {
+        question: "How can a business prevent deepfake fraud?",
+        answer:
+          "Make sure no single person can move money on the strength of a call, video or email alone. Require a second approver above a set amount, verify any new or changed bank details through a contact already on file, call back on known numbers rather than ones supplied in the request, and treat urgency as a warning sign. Building those rules into your payment systems means they can't be skipped under pressure.",
+      },
+      {
+        question: "What is CEO fraud and how do you stop it?",
+        answer:
+          "CEO fraud is when a criminal impersonates a senior executive, by email, a cloned voice or a deepfake video call, to get an employee to send money or data urgently and quietly. You stop it with process: every payment request, whoever it appears to come from, goes through the same approval and verification steps, and staff are told plainly that they'll never be blamed for checking.",
+      },
+      {
+        question: "How do I stop vendor bank detail change fraud?",
+        answer:
+          "Never accept a bank-detail change from the request itself. Freeze payments to the new details until someone confirms the change by phone on a number already in your records, ideally with a second person approving the update. Flag any change followed quickly by a large payment. Software can enforce all of this so a busy accounts team doesn't have to remember it.",
+      },
+      {
+        question: "Can deepfake voice calls be detected?",
+        answer:
+          "Sometimes, with specialist tools, but detection is in a race with the fakes and a good fake only needs to work once. Don't make it your only defense. A rule that payments over a limit need a second approver and a call-back to a known number stops the fraud whether or not anyone spots the fake.",
+      },
+      {
+        question: "Can you add payment approvals to our existing accounting or ERP system?",
+        answer:
+          "Often, yes. Many systems support approval workflows that can be configured or extended. Where yours doesn't, we build a small approval and verification tool that sits in front of payments and records every step. We check which applies before quoting.",
+      },
+      {
+        question: "Will these controls slow down our payments?",
+        answer:
+          "Only the ones that should be slow. Routine, lower-value payments to verified suppliers go straight through. The checks start above your limits or when bank details change, which is exactly where fraud happens.",
+      },
+      {
+        question: "Is deepfake fraud prevention only for large companies?",
+        answer:
+          "No. Smaller businesses are often easier targets, because one person handles payments and there's no second approver to ask. The controls scale down well: a two-person rule above a limit and a verified-contacts list cover most of the risk.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
+  {
+    slug: "cyber-resilience-act-compliance",
+    metaTitle: "Cyber Resilience Act Compliance | CRA Readiness for App & Software Makers",
+    metaDescription:
+      "Selling apps or software in the EU? CRA reporting started on 11 September 2026. We build the technical side: SBOMs, vulnerability handling, updates and reporting.",
+    label: "Compliance · EU CRA",
+    title: "Cyber Resilience Act readiness",
+    accent: "for app and software makers.",
+    headerDescription:
+      "If you sell an app, software or a connected product in the EU, the Cyber Resilience Act now applies in stages. We set up the engineering that compliance depends on, in plain English, alongside your lawyer.",
+    specs: [
+      { label: "Reporting", value: "Since 11 Sep 2026" },
+      { label: "Full duties", value: "From 11 Dec 2027" },
+      { label: "Our part", value: "The technical side" },
+    ],
+    intro: [
+      "The EU Cyber Resilience Act (CRA) sets security rules for products with digital elements sold in the EU, which covers most software and apps sold commercially. Since 11 September 2026, manufacturers must report actively exploited vulnerabilities and severe incidents through ENISA's single reporting platform. From 11 December 2027 the full requirements apply, including secure design, vulnerability handling, security updates and technical documentation.",
+      "In practice you need to know what's inside your software (a software bill of materials), give people a way to report vulnerabilities to you, ship security updates through the product's support period, and be able to file an early warning within 24 hours of learning that a vulnerability in your product is being actively exploited. Fines for breaching the core and reporting duties can reach €15 million or 2.5% of worldwide annual turnover.",
+      "We're engineers, not lawyers. Your legal adviser decides how the CRA applies to your product and what its support period should be. We build the technical side: SBOMs generated in your build pipeline, a vulnerability disclosure policy and security.txt, an intake and triage process, a tested way to ship security fixes quickly, and a reporting runbook so the 24-hour clock doesn't start a panic.",
+      "If you only run a website or a SaaS product delivered entirely online, the CRA may not apply to you at all, though other rules such as NIS2 might. Check scope before spending money. If you ship a mobile app, desktop software or a connected device to EU customers, it's worth sorting before December 2027, and the reporting part already applies.",
+    ],
+    whyTitle: "The technical side we set up",
+    whyPoints: [
+      {
+        title: "SBOM in your pipeline",
+        description:
+          "A software bill of materials generated on every build, so you know which components ship in each version.",
+      },
+      {
+        title: "Vulnerability intake",
+        description:
+          "A disclosure policy, a security.txt file and a monitored channel, so reports reach someone who acts on them.",
+      },
+      {
+        title: "Triage and fixes",
+        description:
+          "A simple process to assess each report, fix what matters and track it through to release.",
+      },
+      {
+        title: "Fast security updates",
+        description:
+          "A release path that can ship a security fix quickly, separate from feature releases where possible.",
+      },
+      {
+        title: "Reporting runbook",
+        description:
+          "Who decides, what to file and when, for the 24-hour, 72-hour and final reports, rehearsed before it's real.",
+      },
+      {
+        title: "Records an assessor will ask for",
+        description:
+          "Technical documentation kept current as part of normal work, not assembled in a panic the week before.",
+      },
+    ],
+    quoteNote:
+      "We review your product and pipeline, then quote the setup as a fixed price, with a proposal within 1-2 days. Legal scope questions stay with your lawyer.",
+    faqs: [
+      {
+        question: "What is the EU Cyber Resilience Act?",
+        answer:
+          "An EU regulation, Regulation (EU) 2024/2847, that sets cybersecurity requirements for products with digital elements, hardware and software, placed on the EU market. Manufacturers must design products securely, handle vulnerabilities, provide security updates for a support period, document all of it, and report actively exploited vulnerabilities and severe incidents.",
+      },
+      {
+        question: "Does the Cyber Resilience Act apply to mobile apps?",
+        answer:
+          "Generally yes, when the app is made available in the EU as part of a commercial activity. Free, non-commercial open source is treated differently, and software delivered purely as an online service is mostly outside its scope. The exact answer depends on your product, so confirm it with a lawyer. The technical groundwork is similar either way.",
+      },
+      {
+        question: "When do the Cyber Resilience Act requirements start?",
+        answer:
+          "In two stages. Reporting of actively exploited vulnerabilities and severe incidents has applied since 11 September 2026. The main obligations, covering security requirements, vulnerability handling, documentation and conformity assessment, apply from 11 December 2027.",
+      },
+      {
+        question: "What are the CRA reporting deadlines?",
+        answer:
+          "For an actively exploited vulnerability: an early warning within 24 hours of becoming aware of it, a fuller notification within 72 hours, and a final report within 14 days of a fix being available. Severe incidents follow the same 24-hour and 72-hour steps, with a final report within a month of the 72-hour notification. Reports go through ENISA's single reporting platform.",
+      },
+      {
+        question: "What is an SBOM and do I need one for the CRA?",
+        answer:
+          "A software bill of materials lists the components and versions inside your software. The CRA expects manufacturers to identify and document the components in their products, and an SBOM generated automatically in your build pipeline is the practical way to do it and keep it accurate for every release.",
+      },
+      {
+        question: "What are the penalties under the Cyber Resilience Act?",
+        answer:
+          "For the core security requirements and the vulnerability handling and reporting duties, fines can reach €15 million or 2.5% of worldwide annual turnover, whichever is higher. Lower tiers apply to other breaches, and market authorities can require non-compliant products to be withdrawn.",
+      },
+      {
+        question: "Can you help us comply with the Cyber Resilience Act?",
+        answer:
+          "With the technical side, yes: SBOMs, vulnerability intake and triage, a fast security update process, a reporting runbook and the engineering records behind them. We don't give legal advice or carry out conformity assessments. We work alongside your lawyer or notified body, and build what they say the product needs.",
+      },
+    ],
+    relatedService: "security-and-modernization",
+    relatedProjects: [],
+  },
 ];
 
 export function getSeoPage(slug: string) {

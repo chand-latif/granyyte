@@ -63,6 +63,27 @@ grep -rniE "delve|leverage|robust|seamless|elevate|unlock|empower|tapestry|cutti
 See also: **Pricing is confidential** below, and the agency "we" voice (never "I", except the
 About-page founder bio and the blog byline).
 
+### Security & modernization copy rules (Chand, 2026-12-10)
+
+Apply to the security pages, the six security hubs and every post that funnels to them.
+
+1. **Never promise safety.** No "unhackable", "100% secure", "bulletproof" or "guarantee". We reduce
+   risk and fix what's found; say that.
+2. **We don't sell penetration tests.** Call our work a security review, hardening, remediation or
+   upgrade. "Pentest" appears only as the client's own report, or in the honest line that we fix
+   what a certified tester finds.
+3. **Authorization first.** Any description of testing says we only review systems the client owns
+   or is authorized to change, under a written scope. Never tell readers to scan sites they don't own.
+4. **No project or client names in security claims.** We have done this work (Firebase/Supabase
+   rules, framework upgrades, legacy rewrites, AI guardrails), but say it generally: "on client
+   apps", never the app's name. Security pages carry `relatedProjects: []`.
+5. **Every statistic is sourced and dated** (who said it, when). Prefer primary sources: vendor
+   advisories, NVD, regulators, official docs. Vendor-survey numbers get named as such.
+6. **Regulation is plain English, not legal advice.** Say when to involve a lawyer or auditor.
+7. **No review turnaround figure.** Process only: "written review first, then a fixed-price
+   proposal for the fixes within 1-2 days".
+8. **Prices stay confidential** (see below). Third-party market figures only.
+
 ## Commit convention
 
 Plain, conventional-commit messages (`feat:`, `fix:`, `perf:`, `style:`). **Do NOT** add a
@@ -106,8 +127,17 @@ Edit these first — most content changes are one-file edits:
   space-maintenance, avc-dealer, meridian-retail-wholesale-store (concept), poland-portal,
   mainxpert, mindful-mantra, zwipe, thafath (Android only), sacred-diary. Real store
   links + real images in `public/projects/`. (Alligned REI was removed per request.)
-- `src/content/services.ts` — 3 services (mobile / web / custom software), each drives an SEO
-  subpage + FAQ schema.
+- `src/content/services.ts` — 4 services (mobile / web / custom software / security & modernization),
+  each drives an SEO subpage + FAQ schema. A service may override the "Engagement" rows on its
+  page with the optional `engagement` field (the security service does, since reviews aren't
+  2-4 week builds).
+- **Security & modernization line (Chand, 2026-12-10).** Umbrella `/services/security-and-modernization`
+  plus 9 root landing pages in `seo-pages.ts`: `fix-vibe-coded-app`, `app-security-audit`,
+  `vulnerability-remediation`, `legacy-software-modernization`, `ai-agent-security`,
+  `app-maintenance`, `mobile-app-security`, `deepfake-fraud-prevention`,
+  `cyber-resilience-act-compliance`. International market. Linked from the footer "Security &
+  upgrades" column and the umbrella's "Deep dives" box. Follow **Security & modernization copy
+  rules** below.
 - `src/content/seo-pages.ts` — 11 long-tail SEO landing pages rendered by `src/app/[slug]/page.tsx`
   at root URLs: 4× "… from Pakistan", `affordable-app-development`, `surveyor-management-software`,
   and 5× Sialkot (`mobile-app-development-sialkot`, `web-development-sialkot`,
@@ -136,7 +166,7 @@ Edit these first — most content changes are one-file edits:
   `software-house-in-sialkot.mdx` is a visible Sialkot post (2026-09-15). Since 2026-11-13 it targets
   the informational "how to choose a software house in sialkot"; `/software-house-sialkot` owns
   the commercial query.
-- `src/content/topics.ts` — the 5 blog topic hubs rendered at `/blog/topic/<slug>`. Each carries
+- `src/content/topics.ts` — the 14 blog topic hubs (6 of them security) rendered at `/blog/topic/<slug>`. Each carries
   its own intro copy and points at a money page, so a hub isn't a thin list-of-links page. A post's
   `hub` must match a slug here, and a hub with no posts doesn't generate.
 

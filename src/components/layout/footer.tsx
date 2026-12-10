@@ -25,8 +25,22 @@ const serviceLinks = [
   { href: "/services/mobile-app-development", label: "Mobile App Development" },
   { href: "/services/web-development", label: "Web Development" },
   { href: "/services/custom-software", label: "Custom Software" },
+  { href: "/services/security-and-modernization", label: "Security & Modernization" },
   { href: "/surveyor-management-software", label: "Surveyor Management Software" },
   { href: "/flutterflow-expert", label: "FlutterFlow App Rescue" },
+];
+
+// Security & modernization landing pages (2026-12-10, international market).
+const securityLinks = [
+  { href: "/fix-vibe-coded-app", label: "Fix a Vibe-Coded App" },
+  { href: "/app-security-audit", label: "App Security Audit" },
+  { href: "/vulnerability-remediation", label: "Vulnerability Remediation" },
+  { href: "/legacy-software-modernization", label: "Legacy Modernization" },
+  { href: "/ai-agent-security", label: "AI Agent Security" },
+  { href: "/app-maintenance", label: "App Maintenance" },
+  { href: "/mobile-app-security", label: "Mobile App Security" },
+  { href: "/deepfake-fraud-prevention", label: "Deepfake Fraud Prevention" },
+  { href: "/cyber-resilience-act-compliance", label: "Cyber Resilience Act" },
 ];
 
 // Location/affordability SEO landing pages — site-wide internal links help
@@ -48,10 +62,11 @@ const sialkotLinks = [
   { href: "/web-design-sialkot", label: "Web Design Company in Sialkot" },
 ];
 
-/** The four link groups, laid out as one "directory" panel. */
+/** The five link groups, laid out as one "directory" panel. */
 const directory = [
   { path: "pages", title: "Pages", aria: "Footer", links: nav },
   { path: "services", title: "Services", aria: "Services", links: serviceLinks },
+  { path: "security", title: "Security & upgrades", aria: "Security and upgrades", links: securityLinks },
   { path: "pakistan", title: "Hire from Pakistan", aria: "Hire from Pakistan", links: hireLinks },
   { path: "sialkot", title: "In Sialkot", aria: "In Sialkot", links: sialkotLinks },
 ];
@@ -98,8 +113,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              {site.tagline} Mobile apps, web platforms, and custom software, handled from
-              concept to launch.
+              {site.tagline} Mobile apps, web platforms and custom software, handled from
+              concept to launch, then kept patched and up to date.
             </p>
           </div>
 
@@ -131,12 +146,12 @@ export function Footer() {
 
         {/* Link directory: open columns with hairline dividers. Pages is the
             narrowest group, so the long location names get the room. */}
-        <div className="mt-14 grid grid-cols-2 gap-y-10 border-t border-edge pt-10 lg:grid-cols-[0.55fr_1.15fr_1.15fr_1.15fr] lg:gap-y-0">
+        <div className="mt-14 grid grid-cols-2 gap-y-10 border-t border-edge pt-10 lg:grid-cols-[0.5fr_1fr_1fr_1fr_1fr] lg:gap-y-0">
           {directory.map((group, i) => (
             <nav
               key={group.path}
               aria-label={group.aria}
-              className={`pr-4 lg:px-7 ${i === 0 ? "lg:pl-0" : "lg:border-l lg:border-edge"} ${
+              className={`pr-4 lg:px-5 ${i === 0 ? "lg:pl-0" : "lg:border-l lg:border-edge"} ${
                 i === directory.length - 1 ? "lg:pr-0" : ""
               }`}
             >

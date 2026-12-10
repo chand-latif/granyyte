@@ -11,7 +11,7 @@ import { LOGO_PATH, LOGO_VIEWBOX } from "@/components/ui/logo";
 
 const links = [
   { href: "/", label: "Home", hint: "Back to the start" },
-  { href: "/services", label: "Services", hint: "Apps, web and custom software" },
+  { href: "/services", label: "Services", hint: "Apps, web, software and security" },
   { href: "/work", label: "Work", hint: "Live apps you can download" },
   { href: "/about", label: "About", hint: "Who builds your product" },
   { href: "/blog", label: "Blog", hint: "Straight-talking guides" },

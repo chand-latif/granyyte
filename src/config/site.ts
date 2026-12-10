@@ -68,6 +68,19 @@ export const site = {
     "AI Automation for Exporters",
     "School Management Systems",
     "Import Export Website Development",
+    // Security & modernization line (2026-12-10)
+    "Application Security",
+    "Vibe-Coded App Security",
+    "Supabase Row Level Security",
+    "Firebase Security Rules",
+    "Vulnerability Remediation",
+    "Legacy Software Modernization",
+    "AI Agent Security",
+    "Prompt Injection Prevention",
+    "App Maintenance",
+    "Mobile App Security",
+    "Payment Fraud Prevention",
+    "Cyber Resilience Act Readiness",
   ],
   // TODO: replace with real numbers from Chand
   stats: [

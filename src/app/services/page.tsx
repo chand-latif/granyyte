@@ -12,7 +12,7 @@ import { SystemBlueprint } from "@/components/fx/showcase";
 export const metadata: Metadata = {
   title: "Services: Mobile Apps, Web Development & Custom Software",
   description:
-    "Granyyte's services: mobile app development (iOS & Android), SEO-first web development, and custom software built around your workflows. Fixed pricing, real timelines.",
+    "Granyyte's services: mobile app development, SEO-first web development, custom software, and security fixes and modernization for apps already live. Fixed pricing.",
   alternates: { canonical: "/services" },
 };
 
@@ -59,7 +59,7 @@ export default function ServicesPage() {
         }
         description="Design, development, deployment, and beyond. Pick a discipline, or bring us an idea and we'll tell you exactly what it needs."
         specs={[
-          { label: "Disciplines", value: "Mobile · Web · Software" },
+          { label: "Disciplines", value: "Mobile · Web · Software · Security" },
           { label: "Pricing", value: "Fixed & scoped" },
         ]}
       />

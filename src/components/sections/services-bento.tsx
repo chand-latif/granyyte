@@ -12,9 +12,9 @@ export function ServicesBento() {
         number="01"
         label="Services"
         title="Everything you need to go from idea to launch"
-        description="Three core disciplines, one team. We design it, build it, ship it, then keep improving it."
+        description="Four disciplines, one team. We design it, build it and ship it, then keep it patched and up to date."
       />
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {services.map((service, i) => {
           const Icon = service.icon;
           return (

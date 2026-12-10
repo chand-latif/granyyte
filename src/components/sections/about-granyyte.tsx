@@ -8,7 +8,7 @@ import { site } from "@/config/site";
  * their own (more specific) sentence in the body, so the box skips it there.
  */
 const ENTITY_LINE =
-  "Granyyte is a software development company in Sialkot, Pakistan, that builds mobile apps, web platforms, custom software and AI automations for clients worldwide.";
+  "Granyyte is a software development company in Sialkot, Pakistan, that builds mobile apps, web platforms, custom software and AI automations for clients worldwide, and hardens and upgrades software that's already live.";
 
 export function AboutGranyyte({ hub }: { hub?: string }) {
   const showEntity = hub !== "surgical-exporters";

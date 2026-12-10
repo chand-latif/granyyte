@@ -32,7 +32,25 @@ const landingTwins: Record<string, { href: string; label: string }[]> = {
     { href: "/surveyor-management-software", label: "Job management software for surveyors" },
     { href: "/software-development-sialkot", label: "Custom software development in Sialkot" },
   ],
+  "security-and-modernization": [
+    { href: "/fix-vibe-coded-app", label: "Fix and secure a vibe-coded app" },
+    { href: "/app-security-audit", label: "Security review for web and mobile apps" },
+    { href: "/vulnerability-remediation", label: "Fixes for pentest and scanner findings" },
+    { href: "/legacy-software-modernization", label: "Legacy software modernization" },
+    { href: "/ai-agent-security", label: "AI agent and chatbot security" },
+    { href: "/app-maintenance", label: "App maintenance and patching" },
+    { href: "/mobile-app-security", label: "Mobile app security audit" },
+    { href: "/deepfake-fraud-prevention", label: "Deepfake and payment fraud controls" },
+    { href: "/cyber-resilience-act-compliance", label: "Cyber Resilience Act readiness" },
+  ],
 };
+
+const defaultEngagement = [
+  { label: "Proposal turnaround", value: "1-2 days" },
+  { label: "Typical delivery", value: "2-4 weeks" },
+  { label: "Pricing", value: "Fixed, scoped upfront" },
+  { label: "Code ownership", value: "100% yours" },
+];
 
 export function generateStaticParams(): Params[] {
   return services.map((s) => ({ slug: s.slug }));
@@ -141,22 +159,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 Engagement
               </p>
               <ul className="mt-4 space-y-3 text-sm text-muted">
-                <li className="flex justify-between border-b border-edge pb-3">
-                  <span>Proposal turnaround</span>
-                  <span className="text-fg">1-2 days</span>
-                </li>
-                <li className="flex justify-between border-b border-edge pb-3">
-                  <span>Typical delivery</span>
-                  <span className="text-fg">2-4 weeks</span>
-                </li>
-                <li className="flex justify-between border-b border-edge pb-3">
-                  <span>Pricing</span>
-                  <span className="text-fg">Fixed, scoped upfront</span>
-                </li>
-                <li className="flex justify-between">
-                  <span>Code ownership</span>
-                  <span className="text-fg">100% yours</span>
-                </li>
+                {(service.engagement ?? defaultEngagement).map((row, i, rows) => (
+                  <li
+                    key={row.label}
+                    className={`flex justify-between gap-4 ${
+                      i < rows.length - 1 ? "border-b border-edge pb-3" : ""
+                    }`}
+                  >
+                    <span>{row.label}</span>
+                    <span className="text-right text-fg">{row.value}</span>
+                  </li>
+                ))}
               </ul>
               {landingTwins[service.slug]?.length > 0 && (
                 <>

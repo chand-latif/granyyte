@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Smartphone, Globe, Cog } from "lucide-react";
+import { Smartphone, Globe, Cog, ShieldCheck } from "lucide-react";
 
 export type Service = {
   slug: string;
@@ -13,6 +13,13 @@ export type Service = {
   tech: string[];
   faqs: { question: string; answer: string }[];
   relatedProjects: string[];
+  /**
+   * Overrides the "Engagement" rows on the service page. The default rows
+   * (proposal 1-2 days, delivery 2-4 weeks, fixed price, code ownership) fit
+   * builds; security reviews don't have a 2-4 week delivery, and Chand doesn't
+   * want a review turnaround figure published (2026-12-10).
+   */
+  engagement?: { label: string; value: string }[];
 };
 
 export const services: Service[] = [
@@ -167,6 +174,78 @@ export const services: Service[] = [
       },
     ],
     relatedProjects: ["mainxpert", "poland-portal"],
+  },
+  {
+    // Security & modernization line (Chand, 2026-12-10). Follow the "Security &
+    // modernization copy rules" in CLAUDE.md: no promises of safety, no
+    // pentest claims, no project names, no prices, no review turnaround figure.
+    slug: "security-and-modernization",
+    title: "Security & Modernization",
+    shortTitle: "Security & Upgrades",
+    icon: ShieldCheck,
+    excerpt:
+      "AI finds the holes in your software in minutes. We fix them, move you off end-of-life tech, and keep everything patched.",
+    metaDescription:
+      "We fix and upgrade software already in use: vibe-coded app rescue, security reviews, vulnerability fixes, legacy modernization and AI agent security.",
+    intro:
+      "AI has made finding holes in software almost free. Fixing them still takes an engineer who can read the code, change it without breaking anything, and ship the fix. That's the work we do. We review apps that are already live, fix what's exposed, move old systems off end-of-life tech, and keep them patched. We don't sell fear, penetration tests, or promises that nothing can ever go wrong.",
+    deliverables: [
+      "Rescue for apps built with Lovable, Bolt, Replit or Cursor: open databases, exposed keys, missing checks",
+      "Security reviews of web and mobile apps, with a plain-English list of what to fix first",
+      "Fixes for findings from pentests, scanners, SOC 2 audits and customer security questionnaires",
+      "Upgrades off end-of-life tech: old PHP, .NET, Node.js, Windows Server, AngularJS and Xamarin",
+      "Guardrails for AI chatbots and agents: least access, human approval, prompt injection checks",
+      "Monthly maintenance: dependency patches, app store deadlines, monitoring and backup restore tests",
+      "Security for Flutter and FlutterFlow apps, Firebase rules and API keys inside app bundles",
+      "Payment approval and verification steps that stop deepfake and invoice fraud",
+      "Technical readiness for the EU Cyber Resilience Act: SBOMs, an update process and a reporting runbook",
+    ],
+    tech: ["Supabase", "Firebase", "Next.js", "Node.js", "Flutter", "PostgreSQL"],
+    faqs: [
+      {
+        question: "What does a software security and modernization service include?",
+        answer:
+          "Two jobs that usually arrive together. Security: we review an app that's already live, find what's exposed (open database rules, leaked keys, missing permission checks, outdated packages) and fix it. Modernization: we move software off versions that no longer get security patches, or rebuild the parts that can't be upgraded. Most clients then keep us on a monthly plan so it stays patched.",
+      },
+      {
+        question: "Do you do penetration testing?",
+        answer:
+          "No, and we'd rather say so upfront. A penetration test is a formal attack simulation by a certified tester, often needed for compliance or an enterprise deal. We review code and configuration and fix what we find. If you need a formal pentest report, get one from a certified firm and we'll fix what it finds. Plenty of teams need both.",
+      },
+      {
+        question: "Can you fix security problems in an app someone else built?",
+        answer:
+          "Yes. Most of this work is on apps we didn't build: by another agency, a freelancer who moved on, or an AI tool like Lovable, Bolt or Cursor. We read the project, review it, and fix it inside your existing code and accounts rather than starting again.",
+      },
+      {
+        question: "Can you promise my app won't be hacked?",
+        answer:
+          "Nobody can honestly promise that, and you should be wary of anyone who does. What we can do is close the holes attackers and AI tools find first, remove what shouldn't be public, and set up patching and monitoring so new problems get caught early instead of after a breach.",
+      },
+      {
+        question: "How much does a security review and fix cost?",
+        answer:
+          "It depends on the size of the app and how many systems it touches, so we quote after a short call rather than publish a number that would be wrong for most apps. The written review comes first. The fixes are a separate fixed-price proposal within 1-2 days of it, so you see exactly what's wrong before you commit to the work.",
+      },
+      {
+        question: "What access do you need, and is it safe to give it?",
+        answer:
+          "We start with read access to the code and the backend configuration, and only review systems you own or are authorized to change, under a written scope. Work happens in your accounts, nothing is copied out that doesn't need to be, and you can remove our access the moment the job is done.",
+      },
+      {
+        question: "Do you work with companies outside Pakistan?",
+        answer:
+          "That's most of our work. We're based in Sialkot, Pakistan, and work with clients across Europe, the Middle East and North America. Reviews and fixes happen remotely in your accounts, with written reports and calls in your working hours.",
+      },
+    ],
+    // Chand, 2026-12-10: never tie a named project to security work.
+    relatedProjects: [],
+    engagement: [
+      { label: "First step", value: "Written review" },
+      { label: "Fix proposal", value: "Fixed price, 1-2 days" },
+      { label: "Where we work", value: "Your accounts" },
+      { label: "Afterwards", value: "Monthly patching" },
+    ],
   },
 ];
 
