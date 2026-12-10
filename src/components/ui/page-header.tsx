@@ -23,8 +23,6 @@ type PageHeaderProps = {
 
 const defaultSpecs: HeaderSpec[] = [
   { label: "Discipline", value: "Design & Engineering" },
-  { label: "Based in", value: "Sialkot → Worldwide" },
-  { label: "Status", value: "Open for projects" },
 ];
 
 export function PageHeader({
