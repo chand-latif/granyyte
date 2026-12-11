@@ -122,7 +122,9 @@ Edit these first — most content changes are one-file edits:
   `links?: {appStore?, playStore?, web?, appStoreSoon?}`, plus optional `private?`, `concept?`,
   `features?`, `workflow?` + `workflowTitle?`, `gallery?` (phone screens, hidden when empty) for
   long-form case studies (private = "Private" pill instead of store links; concept = "Concept"
-  pill + "Live demo"). Order (array order = /work order; first 4 `featured` = homepage stack):
+  pill + "Live demo"). The homepage shows the 4 slugs in `homeProjectSlugs`, in that order
+  (Chand 2026-12-11: scamalicious, bilge-ai, surveyor-job-management-system, sacred-diary).
+  Order (array order = /work order):
   scamalicious (Chand's call 2026-11-13: leads), bilge-ai, surveyor-job-management-system,
   space-maintenance, avc-dealer, meridian-retail-wholesale-store (concept), poland-portal,
   mainxpert, mindful-mantra, zwipe, thafath (Android only), sacred-diary. Real store
@@ -229,11 +231,18 @@ JetBrains Mono (labels) / Instrument Serif. Utilities: `bg-dot-grid`, `bg-lime-g
 cropped to `"50 40 120 120"`; color follows `currentColor`, use `text-lime`). Sits before the
 "Granyyte." wordmark in navbar + footer, sized larger than the word, responsive-smaller on mobile.
 
+### Homepage sections (Chand's picks, 2026-12-11)
+
+- Services: a hover index (`sections/services-index.tsx`, wrapped by `services-section.tsx`).
+  Rows flood lime on hover and a summary card follows the cursor; phones get plain rows.
+- Selected work: expanding panels (`sections/work-panels.tsx`). Hover or focus widens a panel;
+  phones get a tap-to-open accordion. He rejected the old scroll-stacking cards as generic, so
+  don't bring them back.
+
 ### Critical CSS gotchas (both cause "scroll gets stuck halfway")
 
-1. `overflow-x: clip` must live on `html` **only, never `body`** — on body it makes body the sticky
-   containing block and breaks the `stack-cards.tsx` scroll-stacking effect. The stacking-cards
-   effect is intentional and wanted — keep it.
+1. `overflow-x: clip` must live on `html` **only, never `body`**. On body it makes body the
+   containing block for every `position: sticky` element, and they stop sticking.
 2. **Never set a fixed height (`h-full` / `height: 100%`) on `<html>` or `<body>`.** Lenis watches
    the html element with a ResizeObserver to recompute its scroll limit; a pinned html height means
    that observer never fires as content grows, so Lenis keeps a stale short limit and scroll jams

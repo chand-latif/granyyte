@@ -33,7 +33,6 @@ export type Project = {
   /** Optional SEO overrides for the case-study page (defaults derive from name/tagline) */
   metaTitle?: string;
   metaDescription?: string;
-  featured: boolean;
   problem: string;
   solution: string;
   outcome: string;
@@ -77,7 +76,6 @@ export const projects: Project[] = [
       playStore: "https://play.google.com/store/apps/details?id=com.TitanZenLimited.scammobileapp",
       appStoreSoon: true,
     },
-    featured: true,
     problem:
       "Scams change faster than people's instincts do. One week it's a fake delivery text, the next it's a voice call from \"the bank\" or a prize that needs a small fee first. Most people only learn the warning signs after they've been caught, and even then they rarely know which authority to report it to. The client wanted an app that helps people stop and check before they pay, click or reply.",
     solution:
@@ -141,7 +139,6 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/ae/app/bilge-ai-t%C3%BCrk-yapay-zeka/id6751204067",
       playStore: "https://play.google.com/store/apps/details?id=com.bilge.ai",
     },
-    featured: true,
     problem:
       "Turkish users wanting the best of AI had to juggle several separate apps and subscriptions. ChatGPT, Claude, Gemini, and Grok were all English-first, and none of them were truly fluent in Turkish language or cultural context. Great models, but a fragmented, foreign-feeling experience.",
     solution:
@@ -164,7 +161,6 @@ export const projects: Project[] = [
     mark: "OS",
     logo: "/projects/space-logo.png",
     private: true,
-    featured: true,
     problem:
       "Space Maintenance, a surveyor-led insurance reinstatement firm working across London and the South West, was running jobs the way most surveying businesses do: WhatsApp threads, email chains, paper RAMS, and photo folders scattered across phones. Getting quotes meant chasing contractors one by one. Compliance rules like \"No RAMS, no work. No photos, no payment\" existed on paper but couldn't be enforced. And when a claim was questioned months later, assembling the evidence trail meant archaeology.",
     solution:
@@ -231,7 +227,6 @@ export const projects: Project[] = [
     links: {
       web: "https://spacebmr.co.uk",
     },
-    featured: true,
     problem:
       "Space Maintenance had a professional, surveyor-led delivery model but no digital presence to match. They needed a site that could convince national insurers, loss adjusters, managing agents, and housing providers that they were a structured delivery partner rather than just another contractor.",
     solution:
@@ -253,7 +248,6 @@ export const projects: Project[] = [
     links: {
       appStore: "https://apps.apple.com/pk/app/avc-dealer/id1351709612",
     },
-    featured: true,
     problem:
       "A dealer buying at an auction two states away needs a condition report before the car runs, a gate pass to get it off the lot, floor plan payment arranged, and transport booked. All of that meant phone calls, one auction at a time, each with its own service desk and its own hold music. Sellers had the same problem in reverse when they wanted run numbers reserved for consignment.",
     solution:
@@ -279,7 +273,6 @@ export const projects: Project[] = [
       web: "https://retail-wholesale-site.vercel.app/",
     },
     concept: true,
-    featured: true,
     problem:
       "Apparel and textile exporters usually run two half-websites. A retail shop for single orders, and for wholesale buyers a PDF catalogue, an email address and a lot of patience. The importer who wants 500 hoodies has to ask for prices, wait for a reply across a timezone, and then ask again about MOQ, fabric weight and shipping terms. Plenty of them simply move on to the next supplier.",
     solution:
@@ -341,7 +334,6 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/us/app/poland-portal/id6745757845",
       playStore: "https://play.google.com/store/apps/details?id=com.mycompany.gurbette",
     },
-    featured: true,
     problem:
       "Expats and tourists arriving in Poland had information scattered across dozens of websites, Facebook groups, and outdated blogs. There was no single trusted place for city guides, local news, listings, and deals.",
     solution:
@@ -363,7 +355,6 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/pk/app/mainxpert/id6737765201",
       playStore: "https://play.google.com/store/apps/details?id=com.mycompany.mainxpert",
     },
-    featured: true,
     problem:
       "Automotive professionals were documenting vehicle condition with ad-hoc photos and paper forms. The process was inconsistent, slow, and impossible to standardize across teams and locations.",
     solution:
@@ -386,7 +377,6 @@ export const projects: Project[] = [
       playStore:
         "https://play.google.com/store/apps/details?id=com.mindfulmantrastudio.meditation",
     },
-    featured: true,
     problem:
       "Meditation apps are either rigid guided programs or basic sound loops. Users who wanted to layer Solfeggio frequencies, binaural waves, and ambient soundscapes into their own practice had no good option.",
     solution:
@@ -408,7 +398,6 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/pk/app/zwipe-marketplace/id6743154752",
       playStore: "https://play.google.com/store/apps/details?id=com.mycompany.zwipe",
     },
-    featured: true,
     problem:
       "Car buyers in the UAE faced cluttered classified sites full of stale listings and slow email-based contact, while sellers struggled to reach serious buyers quickly.",
     solution:
@@ -429,7 +418,6 @@ export const projects: Project[] = [
     links: {
       playStore: "https://play.google.com/store/apps/details?id=com.mythafath.datingapplication3",
     },
-    featured: false,
     problem:
       "The Algerian Berber (Amazigh) community had no dedicated matchmaking platform that respected their cultural and religious values. Mainstream dating apps were a poor fit for people seeking serious, marriage-focused relationships.",
     solution:
@@ -451,7 +439,6 @@ export const projects: Project[] = [
       appStore: "https://apps.apple.com/pk/app/sacred-diary/id6756674238",
       playStore: "https://play.google.com/store/apps/details?id=com.flutterflow.sacrednetworkapp",
     },
-    featured: false,
     problem:
       "People practicing spiritual journaling, recording dreams, meditations, and insights, were forced into generic note apps with no support for transcription, sharing, or the natural cycles their practice follows.",
     solution:
@@ -465,4 +452,17 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-export const featuredProjects = projects.filter((p) => p.featured);
+/**
+ * The four projects shown on the homepage, in this order. /work keeps the
+ * array order above.
+ */
+export const homeProjectSlugs = [
+  "scamalicious",
+  "bilge-ai",
+  "surveyor-job-management-system",
+  "sacred-diary",
+];
+
+export const homeProjects: Project[] = homeProjectSlugs
+  .map((slug) => getProject(slug))
+  .filter((p): p is Project => Boolean(p));

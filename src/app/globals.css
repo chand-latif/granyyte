@@ -104,7 +104,7 @@ html {
   background: var(--color-page);
   /* Contain stray horizontal overflow on the scroll root only. Keep this OFF
      <body> — an overflow value on body makes it the containing block for
-     position:sticky descendants and breaks the stacking-cards scroll. */
+     position:sticky descendants, and they stop sticking. */
   overflow-x: clip;
 }
 

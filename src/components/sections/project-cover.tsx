@@ -18,7 +18,13 @@ const markSize: Record<Size, string> = {
 };
 
 /** Renders a project's cover art: website screenshot, app icon, or letter mark. */
-export function ProjectCover({ project, size = "card" }: { project: Project; size?: Size }) {
+export function ProjectCover({
+  project,
+  size = "card",
+}: {
+  project: Pick<Project, "name" | "screenshot" | "logo" | "icon" | "mark">;
+  size?: Size;
+}) {
   if (project.screenshot) {
     return (
       <>
