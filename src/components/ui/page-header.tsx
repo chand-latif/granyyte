@@ -99,7 +99,8 @@ export function PageHeader({
           )}
         </div>
 
-        {/* Compact meta line */}
+        {/* Compact meta line (skipped when a page passes an empty list) */}
+        {specs.length > 0 && (
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-2.5 border-t border-edge pt-6 font-mono text-xs">
             {specs.map((spec) => (
@@ -115,6 +116,7 @@ export function PageHeader({
             ))}
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );

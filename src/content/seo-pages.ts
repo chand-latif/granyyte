@@ -1163,11 +1163,7 @@ export const seoPages: SeoPage[] = [
     accent: "your vibe-coded app.",
     headerDescription:
       "Your app works. That was the easy part. We find what Lovable, Bolt, Replit or Cursor left open, fix it inside your existing project, and get it ready for real users and real data.",
-    specs: [
-      { label: "Built with", value: "Lovable · Bolt · Cursor" },
-      { label: "First step", value: "Written review" },
-      { label: "Fixes", value: "Fixed price" },
-    ],
+    specs: [],
     intro: [
       "To fix a vibe-coded app, start with the three things AI builders most often get wrong: database rules that let anyone read or change data, secret keys shipped inside the website code, and routes that check you're logged in but not whether you're allowed. We review those first, fix them in your existing project, then work through the rest in order of risk.",
       "This isn't a theoretical worry. In August 2026 a passive scan by Reeve looked at 30,998 live vibe-coded web apps. Of the reachable apps built on Supabase, 57% let anyone read database tables without logging in, and 1,332 apps shipped a secret in their public code. Nobody hacked anything to get those numbers. They just looked.",
@@ -1264,11 +1260,7 @@ export const seoPages: SeoPage[] = [
     accent: "that ends in fixes.",
     headerDescription:
       "A careful review of your web or mobile app's code, data access, logins and infrastructure, written in plain English and ranked by what could actually hurt you. Then, if you want, we fix it.",
-    specs: [
-      { label: "First step", value: "Written review" },
-      { label: "Covers", value: "Code · Data · Logins · Infra" },
-      { label: "Fixes", value: "Fixed price" },
-    ],
+    specs: [],
     intro: [
       "An app security audit is a structured review of how your app handles data, logins, permissions, secrets, dependencies and infrastructure, ending in a ranked list of what to fix. Ours is a code and configuration review, not a penetration test, and it's written for the person who makes decisions as well as the developer who makes changes.",
       "Attackers now have the same AI tools everyone else does. IBM's 2026 Cost of a Data Breach study found that one in four malicious breaches were AI-enabled, and those cost an average of $6 million, about $1 million more than the average breach. The cheap moment to find a hole is before someone else does.",
@@ -1360,11 +1352,7 @@ export const seoPages: SeoPage[] = [
     accent: "for findings nobody has fixed.",
     headerDescription:
       "Your pentest report, scanner alerts or auditor's list already says what's wrong. We're the engineers who fix it, check it, and leave you with evidence that it's done.",
-    specs: [
-      { label: "You bring", value: "Report or alerts" },
-      { label: "You get", value: "Fixed, checked, documented" },
-      { label: "Quotes", value: "Fixed price" },
-    ],
+    specs: [],
     intro: [
       "Vulnerability remediation means fixing the security problems someone has already found, in a penetration test report, a scanner like Dependabot or Snyk, a SOC 2 or ISO 27001 audit, or a customer's security questionnaire. We fix them in your code and infrastructure in order of risk, check each fix, and document what changed so you can show your auditor or customer.",
       "Finding problems has become the easy part. In May 2026 Anthropic reported that it and about 50 partners had used an AI model to find more than ten thousand high- or critical-severity vulnerabilities in widely used software. Of the 530 serious bugs it had reported to maintainers by then, 75 had been patched, and the same update called the gap between finding bugs and fixing them a major challenge for cybersecurity. Fixing still takes engineers who understand the code. That's the gap we fill.",
@@ -1456,11 +1444,7 @@ export const seoPages: SeoPage[] = [
     accent: "without the big-bang rewrite.",
     headerDescription:
       "The system still runs the business. It also runs on versions that stopped getting security fixes a while ago. We move it onto a modern, supported stack in stages, with your data intact and your team working the whole time.",
-    specs: [
-      { label: "Approach", value: "In stages" },
-      { label: "Your data", value: "Migrated and checked" },
-      { label: "Quotes", value: "Fixed price per stage" },
-    ],
+    specs: [],
     intro: [
       "Legacy software modernization means moving an old system onto a supported, maintainable stack, either by upgrading it in place or rebuilding it piece by piece, without losing data or stopping the business. We start by mapping what the system really does, then pick the cheapest safe path: an upgrade where that's enough, a staged rebuild where it isn't.",
       "End-of-life dates are what force the decision. PHP 8.2 stops getting security fixes on 31 December 2026. .NET 8 reached end of support on 10 November 2026, Node.js 20 on 30 April 2026, and Windows Server 2016 follows on 12 January 2027. After those dates every newly found vulnerability in them stays open, and in the AI era new ones are being found faster than ever.",
@@ -1552,11 +1536,7 @@ export const seoPages: SeoPage[] = [
     accent: "before your agent goes off-script.",
     headerDescription:
       "Chatbots and AI agents that can read company data, send emails or call your APIs. We limit what they can reach, test how they handle hostile input, and put a human in the loop where it matters.",
-    specs: [
-      { label: "Covers", value: "Chatbots · Agents · MCP" },
-      { label: "First step", value: "Written review" },
-      { label: "Fixes", value: "Fixed price" },
-    ],
+    specs: [],
     intro: [
       "AI agent security means limiting what an AI system can see and do, so a cleverly worded message can't turn it against you. The main risks are prompt injection (hidden instructions in emails, documents, web pages or tickets the agent reads), agents holding far more access than their job needs, and sensitive data leaking out through answers. We fix all three in the design, not with a sterner prompt.",
       "This stopped being theoretical a while ago. A flaw in Kong's Konnect MCP server, published as CVE-2026-13341 in July 2026, showed how untrusted data an AI assistant read could carry instructions that made it send unintended API requests and expose credentials. IBM's 2026 breach study found that 92% of organizations reporting an AI-related breach lacked proper AI access controls.",
@@ -1648,11 +1628,7 @@ export const seoPages: SeoPage[] = [
     accent: "so nothing quietly expires.",
     headerDescription:
       "Packages go out of date, app stores change their rules every year, and new vulnerabilities land weekly. We keep your web and mobile apps patched, publishable and backed up, every month, without you having to remember.",
-    specs: [
-      { label: "Rhythm", value: "Monthly" },
-      { label: "Covers", value: "Web · iOS · Android" },
-      { label: "Includes", value: "Patches · Store deadlines" },
-    ],
+    specs: [],
     intro: [
       "App maintenance services keep a live app safe and publishable: security patches and dependency updates, app store requirement changes, monitoring, backup restore tests and small fixes. Software nobody touches doesn't stay the same. It gets older, and older software is where attackers and app store rejections both find you.",
       "The deadlines are real and they move every year. Since 28 April 2026, apps uploaded to App Store Connect must be built with Xcode 26 and the iOS 26 SDK. Since 31 August 2026, new apps and updates on Google Play must target Android 16 (API level 36), and existing apps that fall too far behind stop being offered to new users on newer Android versions. Miss one and your next urgent bug fix can't ship.",
@@ -1744,11 +1720,7 @@ export const seoPages: SeoPage[] = [
     accent: "for Flutter and FlutterFlow apps.",
     headerDescription:
       "Anyone can download your app and take it apart. We review what they'd find (keys, endpoints, open database rules) and fix it in your existing Flutter, FlutterFlow or native project.",
-    specs: [
-      { label: "Platforms", value: "iOS · Android" },
-      { label: "Specialty", value: "Flutter · FlutterFlow" },
-      { label: "Backends", value: "Firebase · Supabase" },
-    ],
+    specs: [],
     intro: [
       "A mobile app security audit checks what an attacker gets by downloading your app: secrets and API keys inside the app bundle, the backend endpoints it calls, the database rules that decide who can read what, and how the app stores tokens and personal data on the phone. Most serious mobile problems turn out to be backend problems that the app makes easy to find.",
       "That's the part people miss. An app on the store is a file anyone can download and unpack, and the tools to pull strings and endpoints out of it are free. If a Firebase or Supabase rule lets any signed-in user read every record, the app has just handed out the address. Obfuscation slows people down. Correct backend rules stop them.",
@@ -1840,11 +1812,7 @@ export const seoPages: SeoPage[] = [
     accent: "built into how you pay.",
     headerDescription:
       "A cloned voice or a fake video call only works if one person can send the money. We build the checks that stop that: second approvals, call-backs to known numbers and verified bank-detail changes, inside the systems you already use.",
-    specs: [
-      { label: "Stops", value: "CEO fraud · Fake invoices" },
-      { label: "Built into", value: "Your ERP, CRM or portal" },
-      { label: "Quotes", value: "Fixed price" },
-    ],
+    specs: [],
     intro: [
       "Deepfake fraud prevention works best as a process the software enforces, not as detection. Cloned voices and fake video calls keep getting harder to spot, so we don't rely on spotting them. We build controls that make a convincing fake useless: payments over a limit need a second approver, new or changed bank details get verified through a known contact, and urgent requests from \"the CEO\" go through the same steps as everything else.",
       "The money involved has grown fast. Figures reported in Fortune in March 2026 put deepfake fraud at $1.1 billion drained from US corporate accounts in 2025, triple the year before. IBM's 2026 breach study named deepfake impersonation as one of the main ways attackers used AI. And in BCG's December 2025 survey of 500 senior leaders, AI-enabled financial fraud was the AI threat named most often, by 43%.",
@@ -1936,11 +1904,7 @@ export const seoPages: SeoPage[] = [
     accent: "for app and software makers.",
     headerDescription:
       "If you sell an app, software or a connected product in the EU, the Cyber Resilience Act now applies in stages. We set up the engineering that compliance depends on, in plain English, alongside your lawyer.",
-    specs: [
-      { label: "Reporting", value: "Since 11 Sep 2026" },
-      { label: "Full duties", value: "From 11 Dec 2027" },
-      { label: "Our part", value: "The technical side" },
-    ],
+    specs: [],
     intro: [
       "The EU Cyber Resilience Act (CRA) sets security rules for products with digital elements sold in the EU, which covers most software and apps sold commercially. Since 11 September 2026, manufacturers must report actively exploited vulnerabilities and severe incidents through ENISA's single reporting platform. From 11 December 2027 the full requirements apply, including secure design, vulnerability handling, security updates and technical documentation.",
       "In practice you need to know what's inside your software (a software bill of materials), give people a way to report vulnerabilities to you, ship security updates through the product's support period, and be able to file an early warning within 24 hours of learning that a vulnerability in your product is being actively exploited. Fines for breaching the core and reporting duties can reach €15 million or 2.5% of worldwide annual turnover.",
