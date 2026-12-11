@@ -31,6 +31,8 @@
   --animate-orb-b: orb-b 24s ease-in-out infinite;
   --animate-orb-c: orb-c 20s ease-in-out infinite;
   --animate-scroll-cue: scroll-cue 2s ease-in-out infinite;
+  /* Homepage process connectors: a small dot that travels between stages */
+  --animate-pipeline-pulse: pipeline-pulse 2.4s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -50,6 +52,21 @@
     50% {
       opacity: 0.85;
       box-shadow: 0 0 0 5px rgb(200 243 29 / 0);
+    }
+  }
+
+  @keyframes pipeline-pulse {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(33px);
+      opacity: 0;
     }
   }
 

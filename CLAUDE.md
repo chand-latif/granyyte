@@ -238,6 +238,9 @@ cropped to `"50 40 120 120"`; color follows `currentColor`, use `text-lime`). Si
 - Selected work: expanding panels (`sections/work-panels.tsx`). Hover or focus widens a panel;
   phones get a tap-to-open accordion. He rejected the old scroll-stacking cards as generic, so
   don't bring them back.
+- Process: a launch pipeline (`sections/process.tsx`, copy in `src/content/process.ts`). Three
+  stage boxes joined by connectors, outputs listed under each, a small CSS pulse on the
+  connectors (desktop only). He found the old auto-advancing step bar rushed, so no timers here.
 
 ### Critical CSS gotchas (both cause "scroll gets stuck halfway")
 

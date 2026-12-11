@@ -1,167 +1,93 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
-import { useLite } from "@/components/fx/showcase";
+import { processIntro, processSteps } from "@/content/process";
 
 /**
- * Three steps, not four: design happens inside the build (screens get shaped in
- * the real product), so it isn't sold as a separate phase.
+ * Homepage "Process" (Chand's pick, 2026-12-11): a launch pipeline. Three stage
+ * boxes joined by connectors, with each stage's outputs listed underneath.
  *
- * Laid out as one compact pipeline card. A lime progress bar fills the active
- * step and hands over to the next; hovering a step takes control. On mobile and
- * reduced-motion it's a static stack with nothing running.
+ * The old version auto-advanced a progress bar every 5 seconds and read as
+ * rushed, so nothing here runs on a timer. The only motion is a small lime
+ * pulse along the connectors, shown on desktop with a fine pointer and never
+ * with reduced motion. It's plain CSS, so this stays a server component.
  */
-const steps = [
-  {
-    number: "01",
-    title: "Scope",
-    when: "Day 1-2",
-    description:
-      "A short call to map what you need, who it's for, and what can wait. You get a written scope with a fixed price, usually within a day or two.",
-    gets: ["Written scope", "Fixed price", "Real timeline"],
-  },
-  {
-    number: "02",
-    title: "Build",
-    when: "Weeks 1-4",
-    description:
-      "Design and code happen together, so screens get shaped in the real product instead of a slide deck. Every week there's a new build to tap through on your own phone.",
-    gets: ["Weekly demo builds", "Direct line to the engineers", "Changes requoted openly"],
-  },
-  {
-    number: "03",
-    title: "Launch",
-    when: "Launch day +",
-    description:
-      "We handle store submission, deployment, and monitoring. Then the code, the accounts, and the database are yours. Most clients keep shipping with us after version one.",
-    gets: ["Store submission handled", "Full source code", "Support after launch"],
-  },
-];
-
-const STEP_SECONDS = 5;
-
 export function Process() {
-  const still = useLite();
-  const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
-
   return (
     <section className="border-y border-edge bg-surface/60">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
         <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-            <div>
-              <p className="mb-4 font-mono text-sm text-lime">03 / Process</p>
-              <h2 className="font-display text-3xl font-bold tracking-tight text-fg md:text-5xl">
-                Idea to launch,{" "}
-                <span className="font-serif italic tracking-normal text-lime">in three steps.</span>
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted md:text-base">
-              No discovery phase that bills for a month. You always know what&apos;s happening now
-              and what comes next.
+          <div className="mb-12 md:mb-14">
+            <p className="mb-4 font-mono text-sm text-lime">03 / Process</p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-fg md:text-5xl">
+              Idea to launch,{" "}
+              <span className="font-serif italic tracking-normal text-lime">in three steps.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+              {processIntro}
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ol
-            className="grid overflow-hidden rounded-2xl border border-edge bg-page/60 md:grid-cols-3"
-            onMouseLeave={() => setHeld(false)}
-          >
-            {steps.map((step, i) => {
-              const on = !still && i === active;
-              const done = !still && i < active;
-              return (
+          <div className="overflow-hidden rounded-2xl border border-edge-strong bg-page/70">
+            {/* Pipeline header bar */}
+            <div className="flex items-center justify-between gap-4 border-b border-edge px-5 py-3 font-mono text-xs md:px-8">
+              <span className="flex items-center gap-2.5 text-soft">
+                <span className="size-2 rounded-full bg-lime animate-pulse-dot" aria-hidden />
+                idea → launch
+              </span>
+              <span className="text-faint">3 stages · fixed price</span>
+            </div>
+
+            {/* Subgrid rows keep each stage's paragraph and outputs aligned across columns */}
+            <ol className="grid md:grid-cols-3 md:gap-x-10 md:gap-y-0 md:p-8">
+              {processSteps.map((step, i) => (
                 <li
                   key={step.number}
-                  onMouseEnter={() => {
-                    if (still) return;
-                    setActive(i);
-                    setHeld(true);
-                  }}
-                  className={`group relative flex flex-col border-edge p-7 transition-colors duration-500 md:p-8 ${
-                    i > 0 ? "border-t md:border-l md:border-t-0" : ""
-                  } ${on ? "bg-lime/[0.05]" : ""}`}
+                  className={`relative p-5 md:row-span-4 md:grid md:grid-rows-subgrid md:p-0 ${
+                    i > 0 ? "border-t border-edge md:border-t-0" : ""
+                  }`}
                 >
-                  {/* Progress rail: fills while this step is active, then hands over */}
-                  <span className="absolute inset-x-0 top-0 h-[2px] bg-edge" aria-hidden>
-                    {done && <span className="absolute inset-0 bg-lime/50" />}
-                    {on &&
-                      (held ? (
-                        <span className="absolute inset-0 bg-lime" />
-                      ) : (
-                        <motion.span
-                          key={`${active}-run`}
-                          className="absolute inset-0 origin-left bg-lime"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: STEP_SECONDS, ease: "linear" }}
-                          onAnimationComplete={() => setActive((v) => (v + 1) % steps.length)}
-                        />
-                      ))}
-                  </span>
+                  {/* Stage */}
+                  <div className="relative flex items-center gap-3 rounded-xl border border-lime/30 bg-raised px-4 py-3 shadow-[0_0_30px_rgb(200_243_29/0.06)]">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+                      <Check className="size-4" strokeWidth={3} aria-hidden />
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-fg">{step.title}</h3>
+                    <span className="ml-auto shrink-0 rounded-full border border-edge-strong px-2.5 py-0.5 font-mono text-[11px] text-soft">
+                      {step.when}
+                    </span>
 
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
+                    {/* Connector into the next stage: spans the 40px column gap (desktop) */}
+                    {i < processSteps.length - 1 && (
                       <span
-                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-widest transition-colors duration-500 ${
-                          on
-                            ? "border-lime/50 bg-lime/10 text-lime"
-                            : "border-edge-strong text-faint"
-                        }`}
+                        className="absolute left-full top-1/2 hidden h-px w-10 -translate-y-1/2 bg-lime/40 md:block"
+                        aria-hidden
                       >
                         <span
-                          className={`size-1.5 rounded-full transition-colors duration-500 ${
-                            on ? "animate-pulse-dot bg-lime" : "bg-edge-strong"
-                          }`}
-                          aria-hidden
+                          className="absolute -top-[3px] left-0 hidden size-[7px] rounded-full bg-lime opacity-0 shadow-[0_0_10px_rgb(200_243_29/0.9)] animate-pipeline-pulse motion-safe:pointer-fine:block"
+                          style={{ animationDelay: `${i * 1.2}s` }}
                         />
-                        {step.when}
                       </span>
-                      <h3 className="mt-4 font-display text-2xl font-bold text-fg md:text-3xl">
-                        {step.title}
-                      </h3>
-                    </div>
-                    <span
-                      className={`font-display text-5xl font-bold leading-none transition-all duration-500 md:text-6xl ${
-                        on ? "text-lime [text-shadow:0_0_28px_rgb(200_243_29/0.45)]" : "text-stroke-lime"
-                      }`}
-                      aria-hidden
-                    >
-                      {step.number}
-                    </span>
+                    )}
                   </div>
 
-                  <p className="mb-5 mt-4 text-sm leading-relaxed text-muted">{step.description}</p>
-
-                  <ul className="mt-auto space-y-2 border-t border-edge pt-5">
+                  <p className="mt-5 text-sm leading-relaxed text-muted">{step.description}</p>
+                  <p className="mt-6 font-mono text-[11px] uppercase tracking-widest text-faint">
+                    Outputs
+                  </p>
+                  <ul className="mt-3 space-y-2">
                     {step.gets.map((item) => (
-                      <li key={item} className="flex items-center gap-2.5 font-mono text-xs text-fg">
+                      <li key={item} className="flex items-center gap-2.5 text-sm text-soft">
                         <Check className="size-3.5 shrink-0 text-lime" aria-hidden />
                         {item}
                       </li>
                     ))}
                   </ul>
-
-                  {/* Arrow into the next step (desktop) */}
-                  {i < steps.length - 1 && (
-                    <span
-                      className={`absolute -right-3 top-9 z-10 hidden size-6 items-center justify-center rounded-full border bg-page font-mono text-xs transition-colors duration-500 md:flex ${
-                        on || done ? "border-lime text-lime" : "border-edge-strong text-faint"
-                      }`}
-                      aria-hidden
-                    >
-                      →
-                    </span>
-                  )}
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </Reveal>
       </div>
     </section>
