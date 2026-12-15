@@ -107,7 +107,7 @@ const IDEAS = [
     idea: "one app for every AI model",
     stack: ["Flutter", "Claude", "GPT", "Gemini", "Grok"],
     out: "iOS · Android",
-    like: "Bilge AI, 15,000+ users",
+    like: "Bilge AI, 70,000+ users",
   },
   {
     idea: "surveyor job tracking and automation for a field team",

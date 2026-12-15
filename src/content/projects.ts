@@ -144,7 +144,7 @@ export const projects: Project[] = [
     solution:
       "We built a single, Turkish-first AI app that puts every frontier model behind one native interface. It integrates the OpenAI, Anthropic Claude, Google Gemini, and xAI Grok APIs so users get official-app-quality access to all of them in one place. It's tuned for Turkish language and culture, answers fast, and keeps every conversation encrypted.",
     outcome:
-      "A multi-model AI assistant built specifically for Turkey. It's live on the App Store and Google Play, giving 15,000+ users access to every major AI model in one app, with no subscription-juggling or app-switching.",
+      "A multi-model AI assistant built specifically for Turkey. It's live on the App Store and Google Play, giving 70,000+ users across both stores access to every major AI model in one app, with no subscription-juggling or app-switching.",
   },
   {
     slug: "surveyor-job-management-system",

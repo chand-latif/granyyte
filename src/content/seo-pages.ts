@@ -93,7 +93,7 @@ export const seoPages: SeoPage[] = [
       "If you're looking for app development from Pakistan, you've probably noticed the range: everything from $5 gig sellers to full agencies quoting like they're in London. Granyyte sits deliberately in the middle of that gap. We're a senior software engineering agency in Pakistan, delivering the quality of a western agency at a fraction of the price.",
       "Our specialty is Flutter mobile app development: complete apps for iOS and Android designed, built, and launched from a single Flutter codebase. That covers marketplaces, booking systems, wellness apps, AI assistants, and B2B tools, all live on the App Store and Google Play. Every project gets a fixed price, a real timeline, and weekly demo builds you can tap through on your own phone.",
       "Being based in Pakistan is precisely why the pricing works. Our costs are local, but our standards, tooling, and communication are not. You get the same stack the best agencies use, including Flutter, FlutterFlow, Firebase, and Supabase, without the western overhead baked into the invoice.",
-      "Here's the fastest test for app developers in Pakistan, and it works on us too. Ask for three apps that are live on the stores right now, then download one. It takes two minutes and quietly removes most of the market, because a Dribbble portfolio is a design portfolio, not an app. Ours include Bilge AI, used by more than 15,000 people in Turkey, the Zwipe car marketplace in the UAE, and AVC Dealer, the service app for an auction network across 25 US states.",
+      "Here's the fastest test for app developers in Pakistan, and it works on us too. Ask for three apps that are live on the stores right now, then download one. It takes two minutes and quietly removes most of the market, because a Dribbble portfolio is a design portfolio, not an app. Ours include Bilge AI, used by more than 70,000 people in Turkey, the Zwipe car marketplace in the UAE, and AVC Dealer, the service app for an auction network across 25 US states.",
     ],
     whyTitle: "Why hire an app developer from Pakistan",
     whyPoints: [
@@ -767,7 +767,7 @@ export const seoPages: SeoPage[] = [
       {
         question: "How do I check if an app developer in Sialkot is any good?",
         answer:
-          "Ask for App Store and Google Play links to apps they built that are live right now, then install one in front of them. A PDF of screenshots isn't an app, and \"we did it for a client, it's private\" five times in a row is a pattern. Ours are on the work page, from a 15,000-user AI app in Turkey to a car marketplace in the UAE. Go ahead and download them.",
+          "Ask for App Store and Google Play links to apps they built that are live right now, then install one in front of them. A PDF of screenshots isn't an app, and \"we did it for a client, it's private\" five times in a row is a pattern. Ours are on the work page, from a 70,000-user AI app in Turkey to a car marketplace in the UAE. Go ahead and download them.",
       },
       {
         question: "Can you finish an app another developer started and left?",
@@ -999,7 +999,7 @@ export const seoPages: SeoPage[] = [
     ],
     intro: [
       "Search for a software house in Sialkot and you'll find dozens. A lot of them sell the same three things: a WordPress theme with your logo on it for 10,000 or 20,000 rupees, a ready-made package for everything else, and a business card that says \"expert\". Some of them are perfectly fine for what they are. Very few have ever shipped software for a client outside Pakistan.",
-      "Granyyte is a software house in Sialkot that does the other kind of work. We write the code ourselves, from scratch. An AI app used by more than 15,000 people in Turkey. A car marketplace in the UAE. The service app for an auction network spread across 25 US states. The operations platform a UK repairs firm runs every job through. Same engineers, same city as you.",
+      "Granyyte is a software house in Sialkot that does the other kind of work. We write the code ourselves, from scratch. An AI app used by more than 70,000 people in Turkey. A car marketplace in the UAE. The service app for an auction network spread across 25 US states. The operations platform a UK repairs firm runs every job through. Same engineers, same city as you.",
       "The difference shows up in places you won't see on day one, like whether the site gets hacked in month four, or whether the next developer can read the code at all. If you need a few simple pages and none of that worries you, a cheaper shop will do, and we'll happily tell you so. If you want it engineered properly, that's us.",
     ],
     whyTitle: "What makes a software house in Sialkot worth hiring",
