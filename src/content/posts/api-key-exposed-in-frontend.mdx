@@ -1,0 +1,81 @@
+---
+title: "API key exposed in frontend code: how to find it and rotate it"
+description: "An API key exposed in frontend code is readable by every visitor. Which keys are safe to ship, how to find the ones that aren't, and the rotate-and-move fix."
+date: 2026-12-18
+tags: ["Security", "Vibe Coding", "API Keys", "Secrets"]
+hub: vibe-coding-security
+targetKeyword: "api key exposed in frontend"
+secondaryKeywords: ["api key in frontend", "hide api key in frontend", "is it safe to put api key in frontend", "openai api key exposed", "how to hide api keys in react", "next_public api key", "vite env api key exposed", "rotate exposed api key"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "Is it safe to put an API key in frontend code?"
+    answer: "Only if the key is designed to be public, like a Supabase publishable key, a Firebase web config key or a Stripe publishable key, and even then it should be restricted. Secret keys, such as OpenAI keys, Stripe secret keys or a Supabase service role key, must never be in code that runs in the browser or in a mobile app."
+  - question: "How do I know if my API key is exposed?"
+    answer: "Open your live site, open the browser's developer tools and search the loaded JavaScript for the start of your key, such as sk-, sk_live_ or sb_secret_. In Next.js, anything in a NEXT_PUBLIC_ variable is shipped to the browser. In Vite, anything in a VITE_ variable is too."
+  - question: "What should I do if my API key was exposed?"
+    answer: "Rotate it straight away: create a new key, put it on the server, then revoke the old one. Deleting the key from your code isn't enough, because it may already be copied, cached or in your git history. Then check the provider's usage and billing for activity you don't recognise."
+  - question: "How do I hide an API key in React or Next.js?"
+    answer: "You can't hide it in the browser. Move the call to the server instead: a Next.js route handler or server action, a Supabase edge function or a Firebase Cloud Function. The browser calls your endpoint, your endpoint calls the provider with the secret key, and the key never leaves the server."
+  - question: "Are Firebase API keys secret?"
+    answer: "No. The apiKey in a Firebase web config identifies your project and is meant to be public. Your Firestore and Storage security rules are what protect data. Restrict the key to your app's domains anyway, especially if the same Google Cloud project has paid APIs like Gemini enabled."
+---
+
+If the browser can read your API key, so can everybody else's browser. That's not a hack. That's how browsers work.
+
+Here's the short answer. Any key in frontend code, a mobile app bundle or a `NEXT_PUBLIC_` or `VITE_` variable is public, no matter how it's encoded. Some keys are built to be public (Supabase publishable, Firebase web config, Stripe publishable), and those just need restricting. Secret keys (OpenAI, Stripe secret, Supabase service role, email providers, cloud credentials) must live on a server. If one has been shipped, **rotate it**, move the call to a server endpoint, and check your bills.
+
+## How common is this
+
+Very. GitGuardian's [State of Secrets Sprawl 2026](https://www.gitguardian.com/state-of-secrets-sprawl-report-2026) counted about 28.65 million new hardcoded secrets in public GitHub commits during 2025, up 34%, with leaked AI-service keys up 81% to over 1.27 million. And 64% of the secrets it found exposed in 2022 were still valid in 2025. People leak keys, then don't rotate them.
+
+The bills are what make it real. In February 2026 Truffle Security found 2,863 public Google API keys that could call Gemini because nobody had restricted them, and in March 2026 The Register reported a developer facing an $82,000 Gemini bill after a stolen key was abused. An AI key in your frontend is a credit card taped to your shop window.
+
+## Public keys vs secret keys
+
+| Safe in the frontend (restrict it) | Never in the frontend |
+|---|---|
+| Supabase publishable or anon key | Supabase `service_role` or `sb_secret_` key |
+| Firebase web config `apiKey` | Firebase Admin SDK service account JSON |
+| Stripe publishable key (`pk_live_`) | Stripe secret key (`sk_live_`) and webhook secret |
+| Google Maps key restricted to your domain | OpenAI, Anthropic, Gemini or Grok keys |
+| Analytics site IDs | Email, SMS and WhatsApp API keys, AWS or Google Cloud credentials |
+
+The left column is safe because something else does the protecting: your database rules, your Stripe account settings, your domain restrictions. If your Supabase RLS is off, the "safe" publishable key becomes a master key. That's its own post: [check your Supabase Row Level Security](/blog/supabase-row-level-security-check).
+
+## How to find exposed keys in your app
+
+Check what actually reaches the browser, not just what's in your source.
+
+1. **Search the live site.** Open it, open developer tools, go to Sources (or Network), and search all loaded files for `sk-`, `sk_live_`, `sb_secret_`, `service_role`, `AIza` and `eyJ`. Compare any long `eyJ...` token against your Supabase service role key.
+2. **Check your environment variable names.** In Next.js, every `NEXT_PUBLIC_` variable is baked into the browser bundle. In Vite, every `VITE_` variable is. A variable called `NEXT_PUBLIC_OPENAI_KEY` is a leak with a name tag.
+3. **Check mobile builds.** Keys inside a Flutter, React Native or native app can be pulled out of the downloaded app. Obfuscation slows people down, it doesn't stop them. Our [Flutter app security checklist](/blog/flutter-app-security-checklist) covers this.
+4. **Check git history,** not just the current files. A key deleted in a later commit is still in the history of a public repo.
+5. **Turn on secret scanning.** GitHub's secret scanning and push protection catch many common key formats before they land.
+
+## The fix: rotate, then move
+
+Order matters here.
+
+1. **Create a new key** in the provider's dashboard.
+2. **Move the call to the server.** A Next.js route handler or server action, a Supabase edge function, a Firebase Cloud Function. The browser calls your endpoint, your endpoint calls the provider with the secret from an environment variable. The key never leaves the server.
+3. **Deploy that change.**
+4. **Revoke the old key.** Only now, so the app doesn't break in between.
+5. **Check usage and billing** for anything you didn't do. Report abuse to the provider, they sometimes waive charges from a clear leak.
+6. **Add limits.** Spending caps and alerts at the provider, rate limits on your new endpoint, and a check that the caller is a signed-in user. Otherwise you've moved the key, but anyone can still use your endpoint to spend your money.
+
+Deleting the line from your code and redeploying isn't step one. It's not a step at all. Bots scrape public code and sites constantly, so assume a key was copied the moment it went live.
+
+## How AI-built apps end up here
+
+Ask a tool to "add a chatbot using OpenAI" and the fastest working answer is a fetch call from the page with the key right there. It works in the demo. It also works for anyone who opens developer tools. AI coding tools are much better about this than they were, but "call this API from the frontend" is still how a lot of keys get shipped. Be specific: "create a server-side endpoint that calls OpenAI with a key from an environment variable, and check the user is signed in".
+
+## The honest tradeoff
+
+If you've found one key in one place, you don't need anyone. Follow the five steps above, it's an hour's work. Really.
+
+Where it's worth getting help is when you're not sure how many keys there are, where they've been, or whether the "safe" ones are actually protected by working database rules. That's the review we do in our [vibe-coded app fix](/fix-vibe-coded-app), and it's a lot of the work we've done on client apps: secrets moved server-side, rules tightened, limits added, everything left in the client's own accounts. If you're still at the checklist stage, start with the [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist).
+
+The best place to hide an API key is somewhere the browser never goes. Which, conveniently, is the only place.
+
+*Found keys in your frontend and want the whole thing checked? [Send us the project](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

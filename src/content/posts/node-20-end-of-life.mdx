@@ -1,0 +1,88 @@
+---
+title: "Node 20 end of life: what to upgrade to, and what breaks"
+description: "Node 20 end of life was 30 April 2026. Whether to move to Node 22 or 24, what usually breaks in the upgrade, and how to find every place Node 20 still runs."
+date: 2026-12-18
+tags: ["Security", "Upgrades", "Node.js", "Maintenance"]
+hub: upgrades-maintenance
+targetKeyword: "node 20 end of life"
+secondaryKeywords: ["node 20 eol", "node.js 20 end of life", "upgrade node 20 to 22", "upgrade node 20 to 24", "node 22 end of life", "which node version should i use", "node lts schedule", "nodejs 20 end of support"]
+relatedService: "/app-maintenance"
+relatedServiceLabel: "App maintenance"
+faqs:
+  - question: "When did Node.js 20 reach end of life?"
+    answer: "Node.js 20 reached end of life on 30 April 2026. Since then the Node.js project ships no security fixes for it, so vulnerabilities found later stay unpatched in any app still running it."
+  - question: "Should I upgrade from Node 20 to Node 22 or Node 24?"
+    answer: "Node 24 in most cases. It's supported until 30 April 2028, while Node 22 ends on 30 April 2027, so jumping to 22 means doing this again in a few months. Pick 22 only if a dependency or your hosting platform doesn't support 24 yet."
+  - question: "Will my app stop working after Node 20 end of life?"
+    answer: "Not by itself. The app keeps running, but it stops getting security fixes, and hosting platforms and SDKs drop Node 20 on their own schedules. Microsoft's Azure SDK for JavaScript, for example, ended Node 20 support after 9 July 2026."
+  - question: "What usually breaks when upgrading Node.js?"
+    answer: "Native packages that need rebuilding, such as bcrypt, sharp or old database drivers, packages that relied on removed or changed APIs, and test tooling pinned to old versions. Most JavaScript code runs unchanged. The surprises are in dependencies and build pipelines."
+  - question: "How do I check which Node version my app uses in production?"
+    answer: "Check the engines field in package.json, any .nvmrc or .node-version file, the FROM line in your Dockerfile, your CI configuration, and the runtime setting in your hosting dashboard. They often disagree, and production is whatever the last one says."
+---
+
+Node 20 died on 30 April 2026. Most of the apps running it haven't been told.
+
+Here's the short answer. Node.js 20 reached end of life that day, so it gets no more security fixes. Upgrade to **Node 24**, which is supported until 30 April 2028, rather than Node 22, which ends on 30 April 2027 (according to the [Node.js release schedule](https://github.com/nodejs/release#release-schedule)). Most JavaScript runs unchanged. What breaks is usually native packages, old tooling and the one Dockerfile nobody remembered.
+
+## What end of life actually means for Node
+
+The Node.js project supports each even-numbered release for about three years. After that, nothing. A vulnerability published in Node 20's HTTP parser or its bundled OpenSSL next month gets fixed in 22 and 24, and not in 20.
+
+The ecosystem follows. Microsoft's Azure SDK for JavaScript [stopped supporting Node 20 after 9 July 2026](https://devblogs.microsoft.com/azure-sdk/announcing-the-end-of-support-for-node-js-20-x-in-the-azure-sdk-for-javascript/). Serverless platforms retire old runtimes on their own timetable, first blocking new functions, then updates to existing ones. Package authors drop old versions from their `engines` field. So even if you ignore the security side, Node 20 slowly stops being somewhere you can deploy.
+
+## Node 22 or Node 24?
+
+Node 24, unless something stops you.
+
+| | Node 22 | Node 24 |
+|---|---|---|
+| Supported until | 30 April 2027 | 30 April 2028 |
+| Upgrade again in | about 4 months | about 16 months |
+| Pick it when | a critical dependency or your host doesn't support 24 yet | almost always |
+
+Upgrading from 20 to 22 now is like moving house to a building with a demolition date in April. You can. You'll just be packing again soon.
+
+## Find every place Node 20 still runs
+
+This is the step people skip, and it's where the old version hides. Check all of these:
+
+- **`package.json`:** the `engines` field.
+- **Version files:** `.nvmrc`, `.node-version`, `.tool-versions`.
+- **Containers:** the `FROM node:20` line in every Dockerfile, including the one for the background worker.
+- **CI:** `node-version: 20` in GitHub Actions or whatever your pipeline uses.
+- **Hosting:** the runtime setting for each function, app service or server. Serverless functions are the classic forgotten ones, because they deploy once and run quietly for years.
+- **Developer laptops:** less risky, but if everyone builds on 20 and production runs 24, you'll get bugs nobody can reproduce.
+
+When these disagree, and they usually do, production runs whatever the hosting setting says. Fix them all to the same version in one change.
+
+## What breaks when you upgrade
+
+Most code doesn't care. The breakage concentrates in a few places:
+
+1. **Native modules.** Packages with compiled parts, like `bcrypt`, `sharp`, `canvas` or older database drivers, need versions built for the new Node. Update them first. If one has no recent release, that's your biggest risk, and usually there's a pure-JavaScript or maintained alternative.
+2. **Removed and changed APIs.** Things deprecated years ago eventually go. Run your app on the new version with deprecation warnings on and read what it prints.
+3. **Tooling.** Old versions of test runners, bundlers and linters can fail on newer Node. Update dev dependencies too, not just the runtime ones.
+4. **Module loading.** Newer Node versions can `require()` ES modules, which removes some old workarounds and occasionally changes which file gets loaded. Test the build output, not just the dev server.
+5. **Lockfile drift.** If nobody has run a clean install in two years, updating Node can expose dependency conflicts that were always there. Better to find them on a branch than in a 2am deploy.
+
+## A safe upgrade order
+
+1. Branch. Switch the local version and CI to Node 24.
+2. Delete `node_modules`, do a clean install, update native packages.
+3. Build, run tests, read the warnings.
+4. Click through the critical paths: sign-in, payments, uploads, anything scheduled.
+5. Update Dockerfiles and the hosting runtime to match.
+6. Deploy to staging, then production, with the previous build ready to roll back.
+
+For a typical Express, Next.js or NestJS app with maintained dependencies, that's a day or two. For an app whose dependencies stopped getting updates when the original developer left, budget for the clean-up that the upgrade exposes.
+
+## The honest tradeoff
+
+If your app is small, actively maintained and the tests pass on Node 24, you don't need anyone's help. Change the version, ship it, done. Honestly.
+
+The cases worth getting help with are the ones where the Node upgrade is the visible tip of years of skipped updates: dozens of outdated packages, a framework two major versions behind, and nobody sure what still uses the old payment library. That's what an [app maintenance](/app-maintenance) plan exists to prevent, and it's the work we pick up on client apps. If it's AI-built code you're nervous to touch, our [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist) covers the other things worth checking while you're in there, and [2027's maintenance deadlines](/blog/app-maintenance-2027-deadlines) shows what's coming after Node.
+
+Node 20 isn't broken. It's just not anyone's job any more. Make sure it isn't quietly yours.
+
+*Want someone to do the upgrade and the clean-up behind it? [Tell us what you're running](/app-maintenance) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

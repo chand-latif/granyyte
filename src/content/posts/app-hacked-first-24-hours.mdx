@@ -1,0 +1,84 @@
+---
+title: "My app was hacked: what to do in the first 24 hours"
+description: "My app was hacked, what do I do? An hour-by-hour plan for the first 24 hours: contain it without destroying evidence, rotate keys, notify the right people, fix the hole."
+date: 2026-12-18
+tags: ["Security", "Incident Response", "Data Breach"]
+hub: app-security
+targetKeyword: "my app was hacked what to do"
+secondaryKeywords: ["app hacked what to do", "website hacked what to do first", "data breach first steps", "what to do after a data breach", "app security incident response", "hacked app recovery", "breach notification 72 hours", "incident response checklist small business"]
+relatedService: "/vulnerability-remediation"
+relatedServiceLabel: "Vulnerability remediation"
+faqs:
+  - question: "What should I do first if my app was hacked?"
+    answer: "Contain it without destroying evidence. Take snapshots of servers and databases, then cut off the attacker's access: rotate passwords and API keys, revoke active sessions and tokens, and put the affected part of the app into maintenance mode if needed. Don't wipe and redeploy before you've captured what happened."
+  - question: "Do I have to report a data breach?"
+    answer: "Often, yes. Under GDPR and UK GDPR you must notify your data protection authority within 72 hours of becoming aware of a breach of personal data unless it's unlikely to cause a risk to people. Other countries and US states have their own rules, and contracts with customers may add more. Get legal advice early."
+  - question: "Should I take my app offline after a hack?"
+    answer: "Take the affected part offline or into maintenance mode if the attacker still has access or data is still leaking. Keeping everything up while an attacker is inside usually costs more than an outage. If the hole is closed and nothing is leaking, you can often stay up while you investigate."
+  - question: "Should I delete everything and restore from backup?"
+    answer: "Not first. Restoring straight away destroys the evidence you need to find out how they got in, and if the hole is still open they'll simply come back. Capture snapshots and logs, close the entry point, then restore clean data and rotate every credential."
+  - question: "Who should I call when my app gets hacked?"
+    answer: "If you have cyber insurance, call the insurer's breach line first, because they often provide incident responders and lawyers and may require you to use them. Then a lawyer for notification duties, your hosting and payment providers, and a developer or security team who can find and fix the entry point."
+---
+
+Something's wrong. Users are getting password reset emails they didn't ask for, the database has rows nobody wrote, or a stranger has emailed to say they have your data. Breathe. Then don't touch the delete button.
+
+Here's the short answer. In the first 24 hours: **preserve evidence**, **cut off access** by rotating every credential and revoking sessions, **work out what was reached**, **get advice on who you must notify** (under GDPR that clock is 72 hours), and **close the hole** before restoring anything. The order matters more than the speed. The most common mistake is wiping the server to "clean it", which destroys the only record of how the attacker got in.
+
+One rule before anything else: investigate only systems you own or are authorized to manage. Your app, your cloud accounts, your logs. If the attack seems to come from someone else's server, report it, don't go poking at it.
+
+## Hour 0 to 1: contain, but keep the evidence
+
+1. **Start a log.** A plain document with timestamps: what you noticed, what you did, who you told. You'll need it for regulators, insurers and your own sanity.
+2. **Snapshot first.** Take snapshots of affected servers, databases and storage. Export logs from your hosting, database, auth provider and CDN before they rotate out. Many platforms only keep a few days.
+3. **Call your insurer if you have cyber insurance.** Before hiring anyone. Many policies have a breach hotline, provide incident responders and lawyers, and may only pay for people they approve.
+4. **Cut off access.**
+   - Rotate passwords for admin accounts, hosting, database, Git, domain registrar and email.
+   - Rotate API keys and secrets: payment, email, AI providers, cloud credentials, the database service key.
+   - Revoke active user sessions and tokens if accounts may be compromised.
+   - Turn on MFA everywhere it's off.
+5. **Stop the bleeding if it's still happening.** Maintenance mode, disabling the vulnerable feature, blocking the attacker's IPs at the firewall. An outage you choose beats a leak you don't.
+
+## Hours 1 to 6: work out what happened
+
+You're answering four questions, roughly in this order:
+
+- **How did they get in?** A leaked key, an exposed database, a vulnerable dependency, a stolen admin password, an access-control bug where user A could read user B's data. In AI-built apps, it's very often open database rules or a secret in the frontend. Our [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist) lists the usual suspects.
+- **What could they reach?** Which tables, files and accounts. Assume they reached everything that credential could reach, until logs prove otherwise.
+- **What did they take or change?** Look for bulk reads, exports, new admin users, changed payout details, new webhooks or forwarding rules.
+- **Are they still in?** New accounts, new API keys, scheduled jobs and modified code are how attackers come back after you "fixed it".
+
+Be honest in the log about what you don't know. "We can't yet tell whether payment data was accessed" is a valid line. "Nothing was taken" without evidence is not.
+
+## Hours 6 to 24: tell the right people
+
+This is where a lawyer earns their fee. Plain English, not legal advice:
+
+- **Data protection authority.** Under GDPR and UK GDPR, a breach of personal data must be reported within 72 hours of becoming aware ([Article 33](https://gdpr-info.eu/art-33-gdpr/)) unless it's unlikely to put people at risk. In the UK that's the [ICO](https://ico.org.uk/for-organisations/report-a-breach/). You can report what you know and follow up.
+- **Affected users,** when the risk to them is high. Tell them what happened, what data, and what they should do (change passwords, watch for phishing). Plain words, no "we take security seriously".
+- **Your payment provider,** if card or payment data could be involved.
+- **Business customers,** if your contracts say you'll notify them. Many do, with deadlines.
+- **Law enforcement,** especially for extortion or ransom demands. In the US that's [IC3](https://www.ic3.gov/), in the UK [Report Fraud](https://www.reportfraud.police.uk/).
+- **The CRA,** if you sell a software product in the EU and a vulnerability in it is being actively exploited. That's a 24-hour early warning, covered in [CRA reporting obligations](/blog/cra-reporting-obligations).
+
+Don't pay a ransom or reply to an extortion email without legal advice. Paying doesn't guarantee deletion, and in some cases it can break sanctions law.
+
+## Then: fix it properly
+
+Close the entry point, then remove anything the attacker left (accounts, keys, jobs, code changes), then restore clean data if needed, then rotate credentials one more time. Patch the dependency, fix the access rule, move the secret to the server. Then check for the same mistake elsewhere, because a missing ownership check on one endpoint usually has siblings.
+
+Last, a short write-up: what happened, what you changed, what you'll watch for. It's the document that makes the next incident smaller.
+
+## Why speed matters
+
+IBM's [Cost of a Data Breach Report 2026](https://www.ibm.com/reports/data-breach) puts the global average cost of a breach at $4.99 million, and the average time to identify and contain one at 247 days. Breaches contained in under 200 days cost noticeably less than the slow ones. A small app's numbers are smaller, but the shape is the same: the longer an attacker is inside, the more it costs.
+
+## The honest tradeoff
+
+For a serious breach, especially one involving large amounts of personal data, ransomware or extortion, you want a dedicated incident response firm and a lawyer, usually arranged through your insurer. That's specialist work, and we'll say so.
+
+Where we help is the engineering around it: finding the hole in the app, fixing it, removing what the attacker left, tightening the rest so it doesn't happen twice, and leaving it all documented. That's our [vulnerability remediation](/vulnerability-remediation) work, done only on systems you own or are authorized to change, under a written scope. Want a calmer version of this before anything happens? Read [what a security audit should include](/blog/what-a-security-audit-should-include).
+
+The worst incident plan is the one you write during the incident. The second worst is "restore from backup and hope".
+
+*Dealing with a breach right now, or cleaning up after one? [Tell us what happened](/vulnerability-remediation) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

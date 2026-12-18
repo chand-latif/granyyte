@@ -1,0 +1,86 @@
+---
+title: "CRA reporting obligations: the 24-hour, 72-hour and final reports, explained"
+description: "CRA reporting obligations have applied since 11 September 2026. What counts as reportable, what goes in each report, where to file, and the runbook to write first."
+date: 2026-12-18
+tags: ["Compliance", "EU", "Cyber Resilience Act", "Security"]
+hub: security-compliance
+targetKeyword: "cra reporting obligations"
+secondaryKeywords: ["cyber resilience act reporting", "cra article 14", "cra 24 hour reporting", "enisa single reporting platform", "actively exploited vulnerability reporting", "cra severe incident", "cra early warning", "cra reporting deadline"]
+relatedService: "/cyber-resilience-act-compliance"
+relatedServiceLabel: "Cyber Resilience Act readiness"
+faqs:
+  - question: "When did the CRA reporting obligations start?"
+    answer: "11 September 2026. From that date, manufacturers of products with digital elements sold in the EU must report actively exploited vulnerabilities and severe incidents through ENISA's Single Reporting Platform. The rest of the Cyber Resilience Act applies from 11 December 2027."
+  - question: "What has to be reported under the Cyber Resilience Act?"
+    answer: "Two things: a vulnerability in your product that you learn is being actively exploited, and a severe incident that affects your product's security. A vulnerability nobody is exploiting doesn't have to be reported, though you can report it voluntarily, and you still have to fix it."
+  - question: "What are the CRA reporting deadlines?"
+    answer: "An early warning within 24 hours of becoming aware, a notification with more detail within 72 hours, and a final report. For an exploited vulnerability the final report is due within 14 days of a fix or mitigation being available. For a severe incident it's due within one month of the 72-hour notification."
+  - question: "Where do I submit a CRA report?"
+    answer: "Through ENISA's Single Reporting Platform, which went live on 11 September 2026. One submission reaches both the coordinating national CSIRT and ENISA. Which country's CSIRT coordinates depends on where your main EU establishment is, so non-EU companies should confirm this with a lawyer."
+  - question: "Do the CRA reporting rules apply to apps released before 2027?"
+    answer: "Yes. The reporting obligations apply to products already on the EU market, not only new ones, so an app launched years ago is covered if it's still being made available."
+  - question: "Is a CRA report the same as a GDPR breach notification?"
+    answer: "No. They're separate regimes with separate recipients. One event, such as an exploited flaw that exposes personal data, can need a CRA report to the CSIRT and ENISA and a GDPR notification to a data protection authority. Check both."
+---
+
+The Cyber Resilience Act gives you 24 hours. Your team's current incident plan is "message the group chat and see who's awake".
+
+Here's the short answer. Since **11 September 2026**, any manufacturer of software or connected hardware sold in the EU must report two things through [ENISA's Single Reporting Platform](https://www.enisa.europa.eu/cra-srp/): a vulnerability in its product that's being **actively exploited**, and a **severe incident** affecting the product's security. The clock is an early warning within 24 hours, a fuller notification within 72 hours, and a final report later. It already covers products launched before the rest of the Act applies in December 2027.
+
+This is a plain-English explainer, not legal advice. For your exact obligations, especially if you're outside the EU, talk to a lawyer who works on EU product regulation.
+
+If you're still working out whether the CRA applies to you at all, start with [does the Cyber Resilience Act apply to your app](/blog/cyber-resilience-act-apps), then come back.
+
+## What triggers a report
+
+Not every bug. Two specific situations, set out in [Article 14 of the Regulation](https://eur-lex.europa.eu/eli/reg/2024/2847/oj):
+
+**An actively exploited vulnerability.** Someone is using a flaw in your product against real users or systems. You found it in your logs, a customer told you, a researcher showed you evidence, or a national CSIRT warned you. A vulnerability nobody is exploiting yet doesn't have to be reported (you can report it voluntarily), but you still have to fix it.
+
+**A severe incident having an impact on the product's security.** Roughly: an incident that affects, or could affect, your product's ability to protect the availability, authenticity, integrity or confidentiality of important data or functions, or one that led or could lead to malicious code being introduced or run. A compromised update server is the textbook case. So is an attacker getting into the build pipeline.
+
+The trigger is the moment you become aware, not the moment you finish investigating. That's the part teams misjudge.
+
+## The three reports
+
+| Report | Deadline | What goes in it |
+|---|---|---|
+| Early warning | Within 24 hours of becoming aware | That it's happening. For a vulnerability, which EU countries the product is available in. For an incident, whether you suspect malicious or unlawful acts |
+| Notification | Within 72 hours of becoming aware | The product, the nature of the exploit or incident, what you've done to fix or contain it, what users can do themselves, and how sensitive the information is |
+| Final report | Vulnerability: within 14 days of a fix or mitigation being available. Incident: within one month of the 72-hour notification | A full description with severity and impact, what's known about the attacker or root cause, and the fix or mitigations applied |
+
+Authorities can also ask for intermediate updates in between.
+
+The 24-hour report is deliberately thin. Nobody expects a root cause in a day. They expect you to say "this is happening, here's the product, here's where it's sold". The fastest way to miss it is to wait until you understand everything.
+
+## Where to file
+
+Everything goes through the Single Reporting Platform, which ENISA launched on schedule on 11 September. One submission reaches the coordinating national CSIRT and ENISA at the same time. The European Commission's [CRA reporting page](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) links to the platform and the guidance.
+
+Which country's CSIRT coordinates depends on where your main establishment in the EU is. For companies outside the EU the Regulation has fallback rules, such as where your authorised representative is or where most of your users are. This is exactly the kind of detail to settle with a lawyer before the first incident, not during it.
+
+## Telling your users
+
+Reporting to authorities isn't the end of it. After you become aware of an exploited vulnerability or a severe incident, you also have to inform affected users, and where appropriate all users, about it and about any mitigations they can apply. Practically, that means having a way to reach them quickly: an in-app message, an email list that's actually current, a security advisory page. For a mobile app, a forced-update mechanism helps too.
+
+## The runbook to write this week
+
+A 24-hour legal deadline needs a plan that works on a Sunday. Ours fits on one page:
+
+1. **Who's watching.** Where reports of exploitation arrive: a security inbox, your `security.txt` contact, support tickets, monitoring alerts. Someone owns each one.
+2. **Who decides.** One named person (plus a deputy) who decides "this is reportable" and starts the clock. Committees are how 24 hours become 96.
+3. **Who files.** Who has an account on the Single Reporting Platform, and has logged in at least once before an emergency.
+4. **Templates ready.** Pre-filled early-warning and notification drafts per product: name, versions, EU countries, contact details. In an incident you only add what's new.
+5. **Users.** The message templates and the channel you'll use to tell them.
+6. **Other regimes.** A line reminding whoever's on call that one event can trigger several duties. An exploited flaw that exposes personal data may also need a GDPR notification to your data protection authority, on its own 72-hour clock, plus whatever NIS2 or contracts require.
+7. **Rehearse it once.** Run a fake incident on paper. You'll find the gap, and it's usually step 3.
+
+## The honest tradeoff
+
+If you're a small team with one product, you don't need a compliance platform or a consultant retainer for this part of the CRA. You need the one-page runbook above, a watched inbox and a release process that can ship a fix quickly. Seriously, that's most of it.
+
+Where we come in is the engineering side: getting your vulnerability disclosure and update path into shape, fixing what a [proper security review](/blog/what-a-security-audit-should-include) finds, and preparing for the December 2027 requirements like SBOMs and secure defaults. That's what our [Cyber Resilience Act readiness](/cyber-resilience-act-compliance) work covers. We don't give legal opinions, and you'll want a lawyer for questions about scope, your coordinating CSIRT and penalties.
+
+The CRA doesn't ask you to never have an incident. It asks you to notice, say so within a day and fix it. Annoyingly reasonable.
+
+*Want help getting your product and release process ready for the CRA? [Tell us about it](/cyber-resilience-act-compliance) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

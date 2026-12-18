@@ -1,0 +1,83 @@
+---
+title: ".NET 8 end of support: what it means and how to move to .NET 10"
+description: ".NET 8 end of support was 10 November 2026, and .NET 9 ended the same day. What changes for your app, what the move to .NET 10 involves, and what can wait."
+date: 2026-12-18
+tags: ["Security", "Upgrades", ".NET", "Maintenance"]
+hub: upgrades-maintenance
+targetKeyword: ".net 8 end of support"
+secondaryKeywords: [".net 8 end of life", "upgrade .net 8 to .net 10", ".net 9 end of support", "migrate to .net 10", ".net 8 eol", "is .net 8 still supported", "asp.net core 8 end of support", ".net support policy"]
+relatedService: "/legacy-software-modernization"
+relatedServiceLabel: "Legacy software modernization"
+faqs:
+  - question: "When did .NET 8 support end?"
+    answer: "Microsoft ended support for .NET 8 on 10 November 2026. It was a long-term support release, and its three years ran out that day. .NET 9 ended on the same date, because Microsoft extended short-term releases to 24 months in September 2025."
+  - question: "Will my .NET 8 app stop working?"
+    answer: "No. It keeps running exactly as before. What stops is Microsoft's security patches and technical support, so any vulnerability found in the runtime or ASP.NET Core from now on stays open in your app unless you upgrade."
+  - question: "What should I upgrade .NET 8 to?"
+    answer: "Microsoft recommends .NET 10, the current long-term support release, which is supported until November 2028. Moving to a long-term release means you only face this job every few years rather than every year."
+  - question: "How hard is it to upgrade from .NET 8 to .NET 10?"
+    answer: "For most web apps and APIs it's a modest job: change the target framework, update NuGet packages, fix the breaking changes the compiler and tests point out, and run everything through staging. The hard cases are old third-party libraries with no .NET 10 version and code that leaned on behaviour Microsoft has since changed."
+  - question: "Can I pay for extended support for .NET 8 instead?"
+    answer: "Some third-party vendors sell security patches for .NET 8 beyond Microsoft's end date. That can buy time for an app you can't touch yet, but it isn't Microsoft support, so read the terms carefully and treat it as a bridge to an upgrade rather than a plan."
+  - question: "Does .NET 8 end of support affect .NET Framework 4.8 apps?"
+    answer: "No. .NET Framework 4.8.1 follows a different lifecycle and is still supported as part of Windows. If you're still on .NET Framework, the bigger question is usually whether to move to modern .NET at all, which is a larger project than this upgrade."
+---
+
+.NET 8 support ended on 10 November 2026. Your app didn't notice. That's the problem.
+
+Here's the short answer. Microsoft stopped shipping security patches and technical support for .NET 8 on that date, and [.NET 9 ended the same day](https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/). Nothing breaks on its own. But any vulnerability found in the runtime or ASP.NET Core from now on stays open in your app. The fix is moving to .NET 10, the current long-term support release, which Microsoft supports until November 2028. For most web apps and APIs, that's a contained piece of work, not a rewrite.
+
+## What actually ended on 10 November
+
+Three things stopped, and one didn't.
+
+- **Security patches stopped.** The monthly Patch Tuesday updates no longer include .NET 8. If a serious runtime flaw is published in January, there's no 8.0.x release with the fix.
+- **Technical support stopped.** Microsoft won't take support cases for it.
+- **Tooling moves on.** New Visual Studio releases, SDKs and cloud images gradually stop treating .NET 8 as a first-class target.
+- **Your app kept running.** Same code, same behaviour, same uptime. Which is exactly why end of support gets ignored until an auditor, a customer's security questionnaire or a breach notices first.
+
+Why both releases ended on the same day: in September 2025 Microsoft [extended short-term releases to 24 months](https://devblogs.microsoft.com/dotnet/dotnet-sts-releases-supported-for-24-months/). So .NET 9, released a year after .NET 8, now finishes at the same time. Anyone who upgraded from 8 to 9 "to stay current" gets to do it again. (Sorry.)
+
+## Who needs to act now
+
+Be honest about which group you're in:
+
+- **Internet-facing apps and APIs on .NET 8 or 9:** act this quarter. These are the ones a published vulnerability actually reaches.
+- **Apps holding personal or payment data:** same. "We're on an unsupported runtime" is a sentence nobody wants to write in an incident report or a GDPR notification.
+- **Customer contracts or certifications that require supported software:** check the wording. Many security questionnaires ask directly.
+- **An internal tool behind a VPN that three people use:** lower risk, still on the list. Unsupported doesn't mean dangerous today, it means nobody is fixing tomorrow's problem.
+
+To find out what you're running, check the `TargetFramework` in each project file (`net8.0` or `net9.0` means you're affected), and run `dotnet --list-runtimes` on your servers and build machines. Containers are easy to forget: look at the `FROM` line of every Dockerfile.
+
+## The .NET 8 to .NET 10 upgrade, step by step
+
+This is the order we'd do it in on a client app. Do it on a branch, with staging, not on a Friday.
+
+1. **Inventory first.** Every project, every NuGet package, every container image, every CI pipeline that installs an SDK. The surprises live in the pipeline nobody has opened since 2024.
+2. **Change the target framework** to `net10.0` and update the SDK in `global.json` if you pin one.
+3. **Update NuGet packages,** starting with Microsoft's own (`Microsoft.AspNetCore.*`, `Microsoft.EntityFrameworkCore.*`, `Microsoft.Extensions.*`), then third-party ones. Note any package with no .NET 10-compatible version. That list is your real risk.
+4. **Build and read the warnings.** Obsolete APIs show up here. Fix them now rather than suppressing them, because next upgrade they'll be errors.
+5. **Work through the breaking changes list.** Microsoft publishes one per release. Most won't apply to you. The ones that do tend to be around ASP.NET Core defaults, serialization behaviour and Entity Framework query translation.
+6. **Run your tests, then the app itself.** If you don't have many tests, this is where you find out how much you were relying on luck. Click through the critical journeys manually: sign-in, payments, anything that writes data.
+7. **Update containers and hosting.** Base images to the .NET 10 tags, App Service or Lambda runtimes to the .NET 10 stack, build agents to the new SDK.
+8. **Deploy to staging, watch it, then production.** Keep the previous build ready to roll back for a few days.
+
+For a typical API or web app, steps 1 to 8 are days of work, not months. The variable is step 3. One abandoned PDF library or payment SDK with no .NET 10 build can turn a quick upgrade into a small replacement project.
+
+## Extended support: a bridge, not a plan
+
+A few vendors now sell security patches for .NET 8 beyond Microsoft's date. If you have an app you genuinely can't touch for six months (a code freeze, a regulator, a vendor contract), that can be a reasonable bridge. Read what's covered, who builds the patches, and how fast they ship after a Microsoft advisory.
+
+What it isn't: a reason to stay on .NET 8 for two more years. You'd be paying to delay a job that gets more expensive the longer the code drifts from current .NET.
+
+## The honest tradeoff
+
+If your app runs fine, has decent tests and the packages all have .NET 10 versions, your own team can probably do this upgrade in a sprint. Microsoft's [support policy page](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) and the breaking-changes docs are good. You don't need an agency for a version bump.
+
+Where it gets harder is the app nobody fully understands any more: the original developer left, the tests are thin, and three packages were abandoned in 2023. That's less a version upgrade and more [legacy modernization](/legacy-software-modernization), and it's the work we do. We've done framework upgrades and dependency clean-ups on client apps where the hard part wasn't the new version, it was finding out what the old code actually did.
+
+Running several old platforms at once? The same logic applies to [PHP 8.2 reaching end of life](/blog/php-8-2-end-of-life) and [Windows Server 2016 leaving support](/blog/windows-server-2016-end-of-support). It's usually cheaper to plan them together than to discover them one at a time. Our [app maintenance deadlines for 2027](/blog/app-maintenance-2027-deadlines) lists what's coming next.
+
+Your .NET 8 app still works perfectly. So did every unpatched server right up until it didn't.
+
+*Stuck on .NET 8 with an app nobody wants to touch? [Tell us about it](/legacy-software-modernization) and you'll get a written review first, then a fixed-price proposal for the upgrade within 1 to 2 days.*

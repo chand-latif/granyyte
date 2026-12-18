@@ -48,7 +48,7 @@ How to use it:
 - The PKR figures are **market prices, not ours**, which CLAUDE.md allows. We never state our own number, not even "we start at".
 - Always include the honest out ("if you just need a few pages, go for it"). It's the line that makes the rest believable.
 - Concrete, generic-and-true details only: the WordPress login sitting at `/wp-admin` with `admin` as the username, 30 plugins and none updated, a theme bought once and used for 40 clients, a contact form that emails nobody, a 6 MB hero image on a 4G connection, no sitemap, every page titled "Home".
-- Back it with proof nobody local can fake: apps live on both stores for Turkey, Poland, the UAE and the US, 15,000+ Bilge AI users, the UK surveying firm's operations platform, the FlutterFlow certification.
+- Back it with proof nobody local can fake: apps live on both stores for Turkey, Poland, the UAE and the US, 70,000+ Bilge AI users, the UK surveying firm's operations platform, the FlutterFlow certification.
 - Agency "we" voice: "that's us", never "I'm here".
 - Lighter version on Pakistan pages (same template problem nationwide). International pages don't get it.
 

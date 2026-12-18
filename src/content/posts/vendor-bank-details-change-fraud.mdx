@@ -1,0 +1,96 @@
+---
+title: "Vendor bank details change fraud: how it works and how to stop it"
+description: "Vendor bank details change fraud starts with one email saying a supplier changed banks. How the scam works, the red flags, and the verification steps that stop it."
+date: 2026-12-18
+tags: ["Fraud", "Payments", "Business Email Compromise", "Security"]
+hub: business-fraud
+targetKeyword: "vendor bank details change fraud"
+secondaryKeywords: ["supplier bank details change scam", "change of bank details fraud", "vendor payment fraud", "how to verify vendor bank details", "mandate fraud", "invoice redirection fraud", "vendor email compromise", "bank account change request verification"]
+relatedService: "/deepfake-fraud-prevention"
+relatedServiceLabel: "Deepfake fraud prevention"
+faqs:
+  - question: "What is vendor bank details change fraud?"
+    answer: "It's a scam where criminals pose as one of your real suppliers and ask you to update their bank details. Your next genuine invoice gets paid into the criminal's account. Often the email comes from the supplier's own hacked mailbox, so it looks completely normal."
+  - question: "How do I verify a supplier's bank details change?"
+    answer: "Call the supplier on a phone number you already had on file, not one from the email or the new letterhead, and confirm the change with someone you know. Then have a second person approve the update, and hold the first payment to the new account until the check is done."
+  - question: "What are the warning signs of a bank details change scam?"
+    answer: "A change request that arrives just before a payment is due, urgency or a reason you can't check, a new account in a different country or name, a slightly different email domain, a reply-to address that doesn't match, and a request to keep it quiet or skip the usual process."
+  - question: "What should I do if we paid a fraudulent account?"
+    answer: "Call your bank immediately and ask them to recall the payment, because the first hours matter most. Then report it to the police and fraud agencies (IC3 in the US, Report Fraud in the UK, NCCIA in Pakistan), tell the real supplier, preserve the emails, and check whether your own mailbox was compromised."
+  - question: "Can software prevent vendor payment fraud?"
+    answer: "It can make the right process the only process. Bank details changes locked behind a two-person approval, automatic confirmation to the supplier's known contact, a hold on payments to newly changed accounts, and an audit trail make the scam much harder, though a human still has to make the verification call."
+---
+
+The email looks exactly like your supplier's, because it is your supplier's. Their mailbox was hacked three weeks ago, and the attacker has been reading your invoices ever since.
+
+Here's the short answer. Vendor bank details change fraud is a criminal posing as a real supplier and asking you to "update our bank account". The next genuine invoice gets paid to them. You stop it with a process, not a hunch: **verify every bank details change by calling the supplier on a number you already had**, have a second person approve the change, and hold the first payment to a new account until it's confirmed. Then make your software enforce those steps so nobody can skip them on a busy Friday.
+
+## How the scam works
+
+The variations are endless, but the shape is the same:
+
+1. **Access.** The attacker gets into a supplier's email (a phished password is enough), or registers a lookalike domain one letter away.
+2. **Patience.** They read the thread. They learn who pays whom, how invoices look, and when the payment run happens.
+3. **The ask.** Just before a big payment is due, a polite message: "We've moved banks, please use the attached details for this and future invoices." Sometimes a letter on letterhead. Sometimes a call from someone who sounds right, which with voice cloning is easier than it used to be.
+4. **The payout.** Your accounts team updates the vendor record and pays. The money moves on within hours.
+5. **The discovery.** Weeks later the real supplier chases an unpaid invoice. That's usually how anyone finds out.
+
+It works because nothing about it looks technical. It looks like admin.
+
+## How big it is
+
+The FBI's Internet Crime Complaint Center counts this under business email compromise. Its [2025 report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) recorded about $3.04 billion in reported BEC losses from 24,768 complaints, the second-largest loss category of the year, with wire transfers making up most of it. It also tracked BEC cases where the criminals used AI, with over $30 million in reported losses. Those are only the cases people reported.
+
+## The red flags
+
+- A bank details change arriving shortly before a payment is due.
+- Urgency, or a reason you can't check: "audit", "our bank is closing", "tax reasons".
+- A new account in a different country, or in a name that doesn't match the company.
+- An email domain that's almost right, or a reply-to address that differs from the sender.
+- A request to keep it quiet, skip the usual form or "just this once".
+- A follow-up call that confirms the change, made from a number in the same email. That's not verification. That's the scam confirming itself.
+
+Any one of these is reason to slow down. Two is reason to stop.
+
+## The verification process that works
+
+Write it down, make it the rule for everyone including directors:
+
+1. **Never accept a bank change by email alone.** Not from a supplier you've paid for ten years. Especially not then.
+2. **Call back on a number from your own records,** the one on file before this request, and speak to someone you know. Ask them to confirm the change and the account details.
+3. **Two people approve the update.** The person who received the request isn't the one who changes the vendor record.
+4. **Use your bank's name check where it exists.** UK banks run Confirmation of Payee, and banks in the euro area have had to offer Verification of Payee on euro transfers since October 2025. A name mismatch is a stop sign.
+5. **Hold the first payment** to a changed account until the call-back is done and logged. A few days' delay costs nothing compared to a lost payment.
+6. **Tell the supplier's known contact** that their details were changed, by a separate channel. If they didn't ask for it, you'll find out before the money moves.
+
+## Make the software enforce it
+
+Processes get skipped when everyone's busy. Software doesn't get busy. In an ERP, CRM or finance system, a "verify before you pay" step looks like this:
+
+- **Bank details are locked.** Changing them creates a request, not an edit.
+- **Maker and checker.** One person enters the change, another approves it, and the system won't let them be the same person.
+- **Automatic confirmation** to the supplier's contact on file, not the address the request came from.
+- **A cooling-off period** that blocks payments to newly changed details for a set number of days, unless a senior approver overrides it with a reason.
+- **An audit trail** of who changed what, when, and who verified it.
+- **Alerts** for unusual patterns: several suppliers changing banks in one week, or a change followed immediately by a large payment.
+
+We build approval workflows like this into custom business software, and it's usually a small piece of work compared to what it protects. The deepfake version of this attack, where the "CEO" joins a video call to approve the payment, is covered in [deepfake CEO fraud](/blog/deepfake-ceo-fraud).
+
+## If it's already happened
+
+1. **Call your bank now** and ask for a recall of the payment. Hours matter.
+2. **Report it:** [IC3](https://www.ic3.gov/) in the US, [Report Fraud](https://www.reportfraud.police.uk/) in the UK, NCCIA in Pakistan, or your national police elsewhere.
+3. **Tell the real supplier,** by phone, so they can check their own mailbox.
+4. **Preserve everything:** the emails with full headers, the letter, call logs.
+5. **Check your own mailbox** for forwarding rules or logins you don't recognise. Sometimes the hacked mailbox is yours.
+6. **Talk to your insurer and a lawyer** about recovery and any notification duties.
+
+## The honest tradeoff
+
+A small business with ten suppliers doesn't need software for this. It needs the six-step process above on one page, and a culture where calling back is normal rather than rude. That's free, and it works.
+
+Software earns its place when you have hundreds of suppliers, several people paying invoices, or payment runs nobody reviews line by line. That's when a [verify-before-you-pay workflow](/deepfake-fraud-prevention) built into your system takes the judgment call out of a busy afternoon. If you're weighing a custom system against a package for the rest of your finance work, [custom software vs off-the-shelf](/blog/custom-software-vs-off-the-shelf) is the honest version of that comparison.
+
+Your supplier didn't change banks. Their email changed owners.
+
+*Want bank details changes locked behind a proper approval flow in your system? [Tell us how you pay suppliers today](/deepfake-fraud-prevention) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

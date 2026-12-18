@@ -40,7 +40,7 @@ Next (one or two a week, high search demand, verify every reporting channel befo
 - Romance scams: warning signs (kw: romance scam signs)
 - Lottery and prize scams (kw: lottery scam)
 - Phone call scams pretending to be your bank, aka vishing (kw: bank phone scam) ✅ drafted 2026-12-04
-- How to protect elderly parents from scams (kw: protect elderly from scams)
+- How to protect elderly parents from scams (kw: protect elderly from scams) ✅ drafted 2026-12-18
 - Deepfake scams explained (kw: deepfake scam)
 - Investment and crypto scams (kw: crypto investment scam)
 - Pakistan: JazzCash/Easypaisa wallet scams and how to report (kw: easypaisa scam) — local ✅ drafted 2026-11-27
@@ -64,7 +64,7 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 ## Conversion focus (Chand, 2026-12-03)
 Scam posts bring most clicks but consumer intent: keep them untouched and keep the series going. Grow sales via buyer-intent posts alongside (hire / company / for [industry] / rescue / vs), each with relatedService on a money page.
 ✅ Drafted 2026-12-04: hire a Flutter developer · app development company for startups · vehicle inspection app development (industry batch 2: AVC, MainXpert, Zwipe) · app store rejection reasons (→ /flutterflow-expert) · surgical instruments website development (local) · bank phone scam (scam series).
-Next: rest of industry batch 2 (gyms & salons, real estate agency, law firm, coaching apps, Sialkot manufacturing ERP) · Supabase vs Firebase for an MVP · hiring a Pakistani developer vs Upwork.
+Next: rest of industry batch 2 (real estate agency, law firm, coaching apps, Sialkot manufacturing ERP). ✅ Drafted 2026-12-18: gym & salon booking apps (/blog/gym-salon-booking-app-development) · Supabase vs Firebase for an MVP (/blog/supabase-vs-firebase-for-mvp) · hiring a Pakistani developer vs Upwork (/blog/pakistani-developer-vs-upwork).
 Leads now carry their source: contact-form emails show landing page + pages viewed; WhatsApp chats open with the landing page.
 
 ## Surgical exporters cluster (Chand, 2026-12-07)
@@ -88,13 +88,13 @@ Rules: CLAUDE.md "Security & modernization copy rules" (no safety promises, no p
 Cadence: 10 posts a week. Deadline and news posts first (a post about a date is worth most in the weeks before it), evergreen after. Re-rank with Semrush volumes once `/mcp` is re-authed. Formats AI assistants cite: checklists, "what to do if", deadline explainers, honest comparisons and "who can fix X" roundups, plain-English regulation guides.
 
 ### Backlog: securing AI-built apps (hub vibe-coding-security → /fix-vibe-coded-app)
-- Lovable app security: what to check before launch (kw: lovable app security)
+- Lovable app security: what to check before launch (kw: lovable app security) ✅ drafted 2026-12-18
 - Bolt.new app security checklist (kw: bolt new app security)
 - Replit app security: deployments, secrets and databases (kw: replit app security)
 - Base44 app security (kw: base44 app security)
 - Reviewing code written in Cursor: a checklist for founders (kw: cursor ai code review)
 - Security checks for AI-generated Next.js code (kw: ai generated nextjs code security)
-- Exposed API keys in frontend code: find them and rotate them (kw: api key exposed in frontend)
+- Exposed API keys in frontend code: find them and rotate them (kw: api key exposed in frontend) ✅ drafted 2026-12-18
 - Leaked Supabase secret or service_role key: the first hour (kw: supabase service role key leaked)
 - Firestore rules left in test mode: how to fix them (kw: firestore test mode rules)
 - "Logged in" isn't "allowed": missing authorization in AI-built apps (kw: broken access control ai generated code)
@@ -118,7 +118,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - Backups that actually restore: a test plan (kw: test backup restore)
 - Ransomware and your SaaS app: what actually helps (kw: ransomware protection saas)
 - How to answer an enterprise security questionnaire (kw: security questionnaire answers)
-- App hacked: the first 24 hours (kw: my app was hacked what to do)
+- App hacked: the first 24 hours (kw: my app was hacked what to do) ✅ drafted 2026-12-18
 - API key leaked on GitHub: the first hour (kw: api key leaked on github)
 - "Beg bounty" emails: real vulnerability report or a scam? (kw: beg bounty)
 - Responding to a security researcher's email (kw: responsible disclosure email)
@@ -130,7 +130,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 
 ### Backlog: AI agent and chatbot security (hub ai-security → /ai-agent-security)
 - Can an AI chatbot leak customer data? (kw: ai chatbot data leak)
-- MCP security: what connecting tools to your agent exposes (kw: mcp security)
+- MCP security: what connecting tools to your agent exposes (kw: mcp security) ✅ drafted 2026-12-18
 - Least privilege and human approval for AI agents (kw: ai agent permissions)
 - OWASP Top 10 for LLM apps, plainly (kw: owasp top 10 llm)
 - Shadow AI: staff pasting company data into chatbots (kw: shadow ai)
@@ -143,8 +143,8 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - AI-generated code review checklist (kw: ai generated code review checklist)
 
 ### Backlog: upgrades and end-of-life software (hub upgrades-maintenance → /legacy-software-modernization, /app-maintenance)
-- .NET 8 support ended: moving to .NET 10 (kw: .net 8 end of support)
-- Node.js 20 end of life: upgrading to Node 22 or 24 (kw: node 20 end of life)
+- .NET 8 support ended: moving to .NET 10 (kw: .net 8 end of support) ✅ drafted 2026-12-18
+- Node.js 20 end of life: upgrading to Node 22 or 24 (kw: node 20 end of life) ✅ drafted 2026-12-18
 - SQL Server 2016 end of support (kw: sql server 2016 end of support)
 - Supabase legacy API keys: moving to publishable and secret keys (kw: supabase new api keys migration; verify the retirement date first)
 - Laravel end-of-life versions and upgrade paths (kw: laravel end of life)
@@ -169,7 +169,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - PHP 8.3 end of life (publish autumn 2027) (kw: php 8.3 end of life)
 
 ### Backlog: deepfakes and payment fraud (hub business-fraud → /deepfake-fraud-prevention)
-- Vendor bank-detail change fraud (kw: vendor bank details change fraud)
+- Vendor bank-detail change fraud (kw: vendor bank details change fraud) ✅ drafted 2026-12-18
 - Invoice fraud: how fake invoices get paid (kw: invoice fraud prevention)
 - Business email compromise explained (kw: business email compromise)
 - Fake job candidates and remote IT worker fraud (kw: fake job candidates deepfake)
@@ -181,7 +181,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - Help-desk social engineering and MFA reset attacks (kw: help desk social engineering)
 
 ### Backlog: security rules and regulations (hub security-compliance → /cyber-resilience-act-compliance)
-- CRA reporting deep dive: 24 hours, 72 hours, final reports (kw: cra reporting obligations)
+- CRA reporting deep dive: 24 hours, 72 hours, final reports (kw: cra reporting obligations) ✅ drafted 2026-12-18
 - SBOMs for Flutter and Node apps (kw: sbom for flutter app)
 - Writing a vulnerability disclosure policy and security.txt (kw: vulnerability disclosure policy template)
 - CRA vs NIS2: apps vs SaaS (kw: cra vs nis2)

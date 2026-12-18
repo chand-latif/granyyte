@@ -1,0 +1,83 @@
+---
+title: "Lovable app security: what to check before you launch"
+description: "Lovable app security comes down to your Supabase rules, your keys and your edge functions. The checks to run before launch, and why thousands of Lovable apps failed them."
+date: 2026-12-18
+tags: ["Security", "Vibe Coding", "Lovable", "Supabase"]
+hub: vibe-coding-security
+targetKeyword: "lovable app security"
+secondaryKeywords: ["is lovable safe", "is lovable secure", "lovable supabase security", "lovable rls", "lovable data leak", "lovable security scan", "secure lovable app", "lovable app exposed data"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "Is Lovable safe to use?"
+    answer: "Lovable is a reasonable way to build an app. The leaks reported in 2025 and 2026 mostly came from how individual apps configured their Supabase database, not from Lovable itself being broken into. So the tool is fine for building, and your app's security still depends on settings you have to check."
+  - question: "Why do Lovable apps leak data?"
+    answer: "Most leaks come from Supabase tables with Row Level Security turned off or with policies that let any visitor read every row. The public key in every Lovable app is meant to be visible, so the database rules are the only thing standing between a visitor and your users' data."
+  - question: "How do I check if my Lovable app is exposing data?"
+    answer: "Open your Supabase dashboard and confirm Row Level Security is on for every table, then read each policy. After that, test your own app logged out and as a second test user, and try to read records that shouldn't be yours. If you can, so can anyone."
+  - question: "Does Lovable's security scan make my app secure?"
+    answer: "It helps. It flags common problems such as tables without Row Level Security, so run it and fix what it reports. It can't know your business rules, though, like which customer may see which invoice, so it doesn't replace testing access yourself."
+  - question: "Should I rebuild my Lovable app in code before launching?"
+    answer: "Usually not. Most problems are fixable inside the existing project: database policies, moving secrets into edge functions, adding ownership checks and rate limits. A rebuild only makes sense if the data model is wrong for the business or you've outgrown what the tool does well."
+---
+
+Lovable built your app in an afternoon. It did not write "users can only see their own data" in the database, because you didn't ask it to.
+
+Here's the short answer. Lovable app security mostly means Supabase security. Your app ships a public key to every browser, and that's by design, which means your **Row Level Security policies** are the only thing deciding who can read what. Before launch, check RLS on every table, read each policy, keep secret keys in edge functions, add ownership checks to anything that changes data, and test your own app as a stranger. That covers most of what's gone wrong for Lovable apps in the last two years.
+
+## What's actually gone wrong
+
+The pattern has been the same three times now:
+
+- **May 2025:** [CVE-2025-48757](https://nvd.nist.gov/vuln/detail/CVE-2025-48757) was published after a researcher found that 170 of 1,645 Lovable showcase apps served data to anyone holding the public key, because Row Level Security was missing or too loose. Lovable disputes that it's a platform vulnerability, saying customers own their app's data rules.
+- **April 2026:** a platform problem this time. Lovable said a regression let other users see the chat history and source code of *public* projects between February and April 2026. That mattered because some people had pasted database credentials into their code or chats.
+- **November 2026:** a German security firm, Crissy Field, scanned 159,041 Lovable projects and found personal data readable without a login on thousands of them, including passport details and more than 200,000 chat messages, as [reported by Techzine](https://www.techzine.eu/news/security/145550/thousands-of-lovable-apps-are-leaking-personal-data/). The cause was poorly configured Supabase access controls, not a break-in at Lovable.
+
+None of these needed a hacker in a hoodie. Somebody opened the browser's developer tools and asked the database politely. It said yes.
+
+## Lovable app security checklist
+
+Run these on your own project, before real users arrive.
+
+### The database
+
+1. **Row Level Security is on for every table.** Supabase dashboard, Table Editor, each table. "RLS disabled" on a table with user data is a public table.
+2. **Every policy says who, not just "authenticated".** A policy of `true` for authenticated users means any of your users can read every other user's rows. Match on the user's ID: `auth.uid() = user_id`.
+3. **Insert and update policies exist too,** with a check that stops someone writing a row as another user. Lovable sometimes generates read policies and forgets the write side.
+4. **Storage buckets are private** unless the files really are public, with policies limiting each user to their own folder.
+5. **New tables are covered.** Since May 2026, Supabase [no longer exposes new tables to the API automatically](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically) on new projects. Good default. But if a migration or a prompt adds a grant back, make sure RLS and a policy go with it.
+
+### Keys and secrets
+
+6. **Only the publishable (anon) key is in the frontend.** Search your built app for `service_role`, `sb_secret_` and `sk_live_`. If one turns up, treat it as leaked: rotate it, don't just delete the line.
+7. **AI and payment keys live in edge functions,** read from Supabase secrets. Asking Lovable to "call OpenAI from the page" is how an API key ends up in everyone's browser.
+8. **Nothing secret was ever pasted into a chat** or committed to a public project. If it was, rotate it. The April 2026 issue is the reason this one's on the list.
+
+### Logic
+
+9. **Every edge function checks who's calling** and whether the record belongs to them. Logged in isn't the same as allowed.
+10. **Admin actions are checked on the server.** Hiding the admin button in the UI doesn't stop anyone calling the function directly.
+11. **Payments are confirmed by verified webhooks,** and prices come from the server, never from the browser.
+12. **Rate limits** on sign-up, password reset and any AI feature. A bot can run up your AI bill overnight.
+
+### Before you press publish
+
+13. **Run Lovable's security scan and fix what it reports.** It catches missing RLS and other common gaps. It doesn't know your business rules, so it can't catch "a manager can see another branch's payroll".
+14. **Test as a stranger and as the wrong user.** Log out and try to load data. Then sign in as test user B and try to open test user A's records by changing an ID. Our [Supabase Row Level Security check](/blog/supabase-row-level-security-check) walks through it.
+15. **Turn on MFA** for your Lovable, Supabase, GitHub, Stripe and domain accounts.
+
+## Asking Lovable to fix it
+
+You can, and it helps if you're precise. "Make my app secure" gets you a confident summary and not much else. "Enable RLS on the orders table and add select, insert and update policies so users can only access rows where user_id equals auth.uid()" gets you a change you can read and test.
+
+Then test it anyway. When a screen goes blank after tightening a policy, that's usually the policy working and a query needing a proper filter. Fix the query. Don't loosen the rule.
+
+## The honest tradeoff
+
+If your Lovable app is a prototype only you and a few testers use, with no personal data and no payments, most of this can wait. Ship it, learn what people want.
+
+The day strangers can sign up, pay or upload anything personal, the checklist stops being optional. If you'd rather not spend a week learning Postgres policies, that's what our [vibe-coded app fix](/fix-vibe-coded-app) is for: we review the project, fix what's open and leave it in your accounts. We've done this Supabase and Firebase rules work on client apps, and it's rarely a rebuild. For the wider list beyond Lovable, see the [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist), and for the bigger picture on AI-built code, [what AI coding agents change, and what they don't](/blog/ai-coding-agents-software-development).
+
+Lovable will build you almost anything. It just assumes you'll lock the door yourself.
+
+*About to launch a Lovable app with real users? [Send us the project](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

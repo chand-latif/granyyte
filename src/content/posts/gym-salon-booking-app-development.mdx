@@ -1,0 +1,99 @@
+---
+title: "Salon and gym booking app development: what to build and what to skip"
+description: "Salon booking app development for salons, spas and gyms: the features that cut no-shows, how payments work with Apple's rules, and when a ready-made tool is enough."
+date: 2026-12-18
+tags: ["Industry Software", "Mobile Apps", "Booking", "Salons"]
+hub: industry-software
+targetKeyword: "salon booking app development"
+secondaryKeywords: ["gym booking app development", "spa booking app", "appointment booking app development", "fitness class booking app", "salon app features", "custom booking app for salon", "gym membership app development", "beauty salon app"]
+relatedService: "/services/mobile-app-development"
+relatedServiceLabel: "Mobile app development"
+faqs:
+  - question: "What features does a salon booking app need?"
+    answer: "Booking by service, staff member and time with buffers between appointments, deposits or card-on-file for no-shows, automatic reminders by push, SMS or WhatsApp, easy rescheduling, client history and notes, and an admin view for staff schedules. Loyalty and reviews can come in version two."
+  - question: "Should a salon build its own app or use a booking platform?"
+    answer: "A single salon or gym is usually better off with a ready-made booking platform. A custom app starts to make sense for chains with their own brand, complex memberships or packages, high per-booking commissions, or when they want to own their client data and marketing."
+  - question: "Can a gym or salon app take payments outside Apple's in-app purchase?"
+    answer: "For services used in person, like a haircut, a massage or a gym class, Apple's App Store guidelines require using payment methods other than in-app purchase, such as a card processor. Digital content consumed in the app, like on-demand workout videos, generally has to use in-app purchase."
+  - question: "How long does it take to build a booking app for a salon or gym?"
+    answer: "With us, a focused MVP usually takes 1 to 3 weeks and a full product with memberships, payments and an admin dashboard 2 to 4 weeks. Larger systems for chains with many locations and integrations take 3 to 6 weeks."
+  - question: "How do booking apps reduce no-shows?"
+    answer: "Reminders at the right times, one-tap rescheduling so people move an appointment instead of skipping it, and a deposit or card-on-file with a clear cancellation policy. Waitlists then fill the gaps that still appear."
+---
+
+The empty chair at 3pm cost you the same as the full one. Except nobody paid.
+
+Here's the short answer. A good salon or gym booking app does five things well: lets clients **book the right service with the right person in a few taps**, takes a **deposit or card on file**, sends **reminders that actually get read**, makes **rescheduling easier than not turning up**, and gives staff a **clear schedule**. Everything else is version two. And if you run one salon or one gym, a ready-made booking platform is probably the better buy. A custom app earns its cost for chains, complex memberships and businesses tired of paying commission on their own clients.
+
+## Pieces we've shipped that a booking app needs
+
+We haven't built a salon app. We have shipped most of the parts one is made of:
+
+- **Scheduling with links per visit.** The [operations platform for a UK surveying firm](/work/surveyor-job-management-system) schedules site visits and gives each one its own link with a step-by-step flow. Swap "contractor visit" for "appointment" and it's the same problem.
+- **Notifications that land where people look.** That same platform sends WhatsApp and email the moment something changes. For a salon, that's the reminder that cuts no-shows.
+- **Subscriptions and payments.** [SCAMalicious](/work/scamalicious) runs subscriptions through RevenueCat. Memberships and class packs are the gym version.
+- **Real-time chat.** [Zwipe](/work/zwipe), our car marketplace in the UAE, turned multi-day email threads into same-session conversations. "Can I move my 4pm?" is the same message.
+
+So when we say what a booking app needs, it's from building those parts, not from a features list.
+
+## The version one feature list
+
+### For clients
+
+- **Book by service, staff and time,** with real durations and buffers (a colour takes longer than a trim, and the chair needs cleaning).
+- **Deposits or card on file** with the cancellation policy shown before they confirm.
+- **Reminders** at sensible times: a day before and a couple of hours before. Push for app users, WhatsApp or SMS for everyone else.
+- **One-tap reschedule and cancel.** People skip appointments they find awkward to move. Make moving easy and fewer people simply vanish.
+- **Booking history and rebooking** of the last service in two taps.
+
+### For the gym version
+
+- **Class timetables with capacity** and a waitlist that promotes people automatically when someone cancels.
+- **Memberships, class packs and credits,** with clear rules for expiry and freezes.
+- **Check-in** at the door, by QR code or tapping in the app.
+
+### For staff and owners
+
+- **A schedule per staff member,** with breaks, time off and working hours.
+- **Client notes:** allergies, formulas, injuries, preferences. The thing that makes a regular feel like a regular.
+- **A simple dashboard:** bookings, no-shows, revenue by service and by staff member.
+
+### Version two, honestly
+
+Loyalty points, reviews, gift cards, multi-location stock, marketing automation. All useful. None of them fill a chair on day one.
+
+## Payments and Apple's rules
+
+This catches people out. Apple's [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) treat services used in person (a haircut, a massage, a gym class) differently from digital content. For in-person services you pay with a normal card processor, not Apple's in-app purchase, so you keep the payment flow you'd use on a website. On-demand workout videos or digital programmes consumed in the app are another matter and generally need in-app purchase. Getting this wrong is one of the classic [app store rejection reasons](/blog/app-store-rejection-reasons).
+
+## Build or buy
+
+**Buy a ready-made booking platform when:**
+
+- you have one or two locations,
+- the standard booking flow fits how you work,
+- the per-booking or monthly fee is small next to your revenue.
+
+**Build your own when:**
+
+- you're a chain and want your brand on the app, not someone else's,
+- your memberships, packages or pricing rules don't fit a template,
+- commissions on bookings from your own returning clients add up to real money,
+- you want to own your client data and talk to clients directly,
+- you need it to connect to systems you already run.
+
+That's the same arithmetic as our [custom CRM vs HubSpot](/blog/custom-crm-vs-hubspot) comparison: pay a subscription forever, or pay once for something that fits.
+
+## How long it takes
+
+With us, a focused MVP (booking, payments, reminders, a staff schedule) usually takes 1 to 3 weeks, and a full product with memberships, a client app, a staff app and an admin dashboard 2 to 4 weeks. A chain with many locations and integrations is 3 to 6 weeks. We work to a fixed price against a written scope. [How long it takes to build an app](/blog/how-long-does-it-take-to-build-an-app) explains where those numbers come from.
+
+## The honest tradeoff
+
+If you run one salon and a booking platform's standard app does the job, keep it. You'll spend your money better on the salon. We'd tell you that on a call, and we'd mean it.
+
+If you're a chain, a franchise or a gym with memberships that no template handles, a custom app pays back in commissions saved and clients you actually own. That's what our [mobile app development](/services/mobile-app-development) work covers: client app, staff app and admin dashboard, built in Flutter for both stores, with the code in your accounts.
+
+No-shows aren't a client problem. They're a reminder problem with a deposit-shaped solution.
+
+*Running a salon chain or gym and thinking about your own app? [Tell us how you book today](/services/mobile-app-development) and you'll get a written scope with a fixed price within 1 to 2 days.*

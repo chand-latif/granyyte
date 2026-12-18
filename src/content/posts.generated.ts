@@ -6,6 +6,601 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "api-key-exposed-in-frontend",
+    "title": "API key exposed in frontend code: how to find it and rotate it",
+    "description": "An API key exposed in frontend code is readable by every visitor. Which keys are safe to ship, how to find the ones that aren't, and the rotate-and-move fix.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Vibe Coding",
+      "API Keys",
+      "Secrets"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "api key exposed in frontend",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "Is it safe to put an API key in frontend code?",
+        "answer": "Only if the key is designed to be public, like a Supabase publishable key, a Firebase web config key or a Stripe publishable key, and even then it should be restricted. Secret keys, such as OpenAI keys, Stripe secret keys or a Supabase service role key, must never be in code that runs in the browser or in a mobile app."
+      },
+      {
+        "question": "How do I know if my API key is exposed?",
+        "answer": "Open your live site, open the browser's developer tools and search the loaded JavaScript for the start of your key, such as sk-, sk_live_ or sb_secret_. In Next.js, anything in a NEXT_PUBLIC_ variable is shipped to the browser. In Vite, anything in a VITE_ variable is too."
+      },
+      {
+        "question": "What should I do if my API key was exposed?",
+        "answer": "Rotate it straight away: create a new key, put it on the server, then revoke the old one. Deleting the key from your code isn't enough, because it may already be copied, cached or in your git history. Then check the provider's usage and billing for activity you don't recognise."
+      },
+      {
+        "question": "How do I hide an API key in React or Next.js?",
+        "answer": "You can't hide it in the browser. Move the call to the server instead: a Next.js route handler or server action, a Supabase edge function or a Firebase Cloud Function. The browser calls your endpoint, your endpoint calls the provider with the secret key, and the key never leaves the server."
+      },
+      {
+        "question": "Are Firebase API keys secret?",
+        "answer": "No. The apiKey in a Firebase web config identifies your project and is meant to be public. Your Firestore and Storage security rules are what protect data. Restrict the key to your app's domains anyway, especially if the same Google Cloud project has paid APIs like Gemini enabled."
+      }
+    ],
+    "secondaryKeywords": [
+      "api key in frontend",
+      "hide api key in frontend",
+      "is it safe to put api key in frontend",
+      "openai api key exposed",
+      "how to hide api keys in react",
+      "next_public api key",
+      "vite env api key exposed",
+      "rotate exposed api key"
+    ]
+  },
+  {
+    "slug": "app-hacked-first-24-hours",
+    "title": "My app was hacked: what to do in the first 24 hours",
+    "description": "My app was hacked, what do I do? An hour-by-hour plan for the first 24 hours: contain it without destroying evidence, rotate keys, notify the right people, fix the hole.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Incident Response",
+      "Data Breach"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "my app was hacked what to do",
+    "relatedService": "/vulnerability-remediation",
+    "relatedServiceLabel": "Vulnerability remediation",
+    "faqs": [
+      {
+        "question": "What should I do first if my app was hacked?",
+        "answer": "Contain it without destroying evidence. Take snapshots of servers and databases, then cut off the attacker's access: rotate passwords and API keys, revoke active sessions and tokens, and put the affected part of the app into maintenance mode if needed. Don't wipe and redeploy before you've captured what happened."
+      },
+      {
+        "question": "Do I have to report a data breach?",
+        "answer": "Often, yes. Under GDPR and UK GDPR you must notify your data protection authority within 72 hours of becoming aware of a breach of personal data unless it's unlikely to cause a risk to people. Other countries and US states have their own rules, and contracts with customers may add more. Get legal advice early."
+      },
+      {
+        "question": "Should I take my app offline after a hack?",
+        "answer": "Take the affected part offline or into maintenance mode if the attacker still has access or data is still leaking. Keeping everything up while an attacker is inside usually costs more than an outage. If the hole is closed and nothing is leaking, you can often stay up while you investigate."
+      },
+      {
+        "question": "Should I delete everything and restore from backup?",
+        "answer": "Not first. Restoring straight away destroys the evidence you need to find out how they got in, and if the hole is still open they'll simply come back. Capture snapshots and logs, close the entry point, then restore clean data and rotate every credential."
+      },
+      {
+        "question": "Who should I call when my app gets hacked?",
+        "answer": "If you have cyber insurance, call the insurer's breach line first, because they often provide incident responders and lawyers and may require you to use them. Then a lawyer for notification duties, your hosting and payment providers, and a developer or security team who can find and fix the entry point."
+      }
+    ],
+    "secondaryKeywords": [
+      "app hacked what to do",
+      "website hacked what to do first",
+      "data breach first steps",
+      "what to do after a data breach",
+      "app security incident response",
+      "hacked app recovery",
+      "breach notification 72 hours",
+      "incident response checklist small business"
+    ]
+  },
+  {
+    "slug": "cra-reporting-obligations",
+    "title": "CRA reporting obligations: the 24-hour, 72-hour and final reports, explained",
+    "description": "CRA reporting obligations have applied since 11 September 2026. What counts as reportable, what goes in each report, where to file, and the runbook to write first.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Compliance",
+      "EU",
+      "Cyber Resilience Act",
+      "Security"
+    ],
+    "hub": "security-compliance",
+    "targetKeyword": "cra reporting obligations",
+    "relatedService": "/cyber-resilience-act-compliance",
+    "relatedServiceLabel": "Cyber Resilience Act readiness",
+    "faqs": [
+      {
+        "question": "When did the CRA reporting obligations start?",
+        "answer": "11 September 2026. From that date, manufacturers of products with digital elements sold in the EU must report actively exploited vulnerabilities and severe incidents through ENISA's Single Reporting Platform. The rest of the Cyber Resilience Act applies from 11 December 2027."
+      },
+      {
+        "question": "What has to be reported under the Cyber Resilience Act?",
+        "answer": "Two things: a vulnerability in your product that you learn is being actively exploited, and a severe incident that affects your product's security. A vulnerability nobody is exploiting doesn't have to be reported, though you can report it voluntarily, and you still have to fix it."
+      },
+      {
+        "question": "What are the CRA reporting deadlines?",
+        "answer": "An early warning within 24 hours of becoming aware, a notification with more detail within 72 hours, and a final report. For an exploited vulnerability the final report is due within 14 days of a fix or mitigation being available. For a severe incident it's due within one month of the 72-hour notification."
+      },
+      {
+        "question": "Where do I submit a CRA report?",
+        "answer": "Through ENISA's Single Reporting Platform, which went live on 11 September 2026. One submission reaches both the coordinating national CSIRT and ENISA. Which country's CSIRT coordinates depends on where your main EU establishment is, so non-EU companies should confirm this with a lawyer."
+      },
+      {
+        "question": "Do the CRA reporting rules apply to apps released before 2027?",
+        "answer": "Yes. The reporting obligations apply to products already on the EU market, not only new ones, so an app launched years ago is covered if it's still being made available."
+      },
+      {
+        "question": "Is a CRA report the same as a GDPR breach notification?",
+        "answer": "No. They're separate regimes with separate recipients. One event, such as an exploited flaw that exposes personal data, can need a CRA report to the CSIRT and ENISA and a GDPR notification to a data protection authority. Check both."
+      }
+    ],
+    "secondaryKeywords": [
+      "cyber resilience act reporting",
+      "cra article 14",
+      "cra 24 hour reporting",
+      "enisa single reporting platform",
+      "actively exploited vulnerability reporting",
+      "cra severe incident",
+      "cra early warning",
+      "cra reporting deadline"
+    ]
+  },
+  {
+    "slug": "dotnet-8-end-of-support",
+    "title": ".NET 8 end of support: what it means and how to move to .NET 10",
+    "description": ".NET 8 end of support was 10 November 2026, and .NET 9 ended the same day. What changes for your app, what the move to .NET 10 involves, and what can wait.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Upgrades",
+      ".NET",
+      "Maintenance"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": ".net 8 end of support",
+    "relatedService": "/legacy-software-modernization",
+    "relatedServiceLabel": "Legacy software modernization",
+    "faqs": [
+      {
+        "question": "When did .NET 8 support end?",
+        "answer": "Microsoft ended support for .NET 8 on 10 November 2026. It was a long-term support release, and its three years ran out that day. .NET 9 ended on the same date, because Microsoft extended short-term releases to 24 months in September 2025."
+      },
+      {
+        "question": "Will my .NET 8 app stop working?",
+        "answer": "No. It keeps running exactly as before. What stops is Microsoft's security patches and technical support, so any vulnerability found in the runtime or ASP.NET Core from now on stays open in your app unless you upgrade."
+      },
+      {
+        "question": "What should I upgrade .NET 8 to?",
+        "answer": "Microsoft recommends .NET 10, the current long-term support release, which is supported until November 2028. Moving to a long-term release means you only face this job every few years rather than every year."
+      },
+      {
+        "question": "How hard is it to upgrade from .NET 8 to .NET 10?",
+        "answer": "For most web apps and APIs it's a modest job: change the target framework, update NuGet packages, fix the breaking changes the compiler and tests point out, and run everything through staging. The hard cases are old third-party libraries with no .NET 10 version and code that leaned on behaviour Microsoft has since changed."
+      },
+      {
+        "question": "Can I pay for extended support for .NET 8 instead?",
+        "answer": "Some third-party vendors sell security patches for .NET 8 beyond Microsoft's end date. That can buy time for an app you can't touch yet, but it isn't Microsoft support, so read the terms carefully and treat it as a bridge to an upgrade rather than a plan."
+      },
+      {
+        "question": "Does .NET 8 end of support affect .NET Framework 4.8 apps?",
+        "answer": "No. .NET Framework 4.8.1 follows a different lifecycle and is still supported as part of Windows. If you're still on .NET Framework, the bigger question is usually whether to move to modern .NET at all, which is a larger project than this upgrade."
+      }
+    ],
+    "secondaryKeywords": [
+      ".net 8 end of life",
+      "upgrade .net 8 to .net 10",
+      ".net 9 end of support",
+      "migrate to .net 10",
+      ".net 8 eol",
+      "is .net 8 still supported",
+      "asp.net core 8 end of support",
+      ".net support policy"
+    ]
+  },
+  {
+    "slug": "gym-salon-booking-app-development",
+    "title": "Salon and gym booking app development: what to build and what to skip",
+    "description": "Salon booking app development for salons, spas and gyms: the features that cut no-shows, how payments work with Apple's rules, and when a ready-made tool is enough.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Industry Software",
+      "Mobile Apps",
+      "Booking",
+      "Salons"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "salon booking app development",
+    "relatedService": "/services/mobile-app-development",
+    "relatedServiceLabel": "Mobile app development",
+    "faqs": [
+      {
+        "question": "What features does a salon booking app need?",
+        "answer": "Booking by service, staff member and time with buffers between appointments, deposits or card-on-file for no-shows, automatic reminders by push, SMS or WhatsApp, easy rescheduling, client history and notes, and an admin view for staff schedules. Loyalty and reviews can come in version two."
+      },
+      {
+        "question": "Should a salon build its own app or use a booking platform?",
+        "answer": "A single salon or gym is usually better off with a ready-made booking platform. A custom app starts to make sense for chains with their own brand, complex memberships or packages, high per-booking commissions, or when they want to own their client data and marketing."
+      },
+      {
+        "question": "Can a gym or salon app take payments outside Apple's in-app purchase?",
+        "answer": "For services used in person, like a haircut, a massage or a gym class, Apple's App Store guidelines require using payment methods other than in-app purchase, such as a card processor. Digital content consumed in the app, like on-demand workout videos, generally has to use in-app purchase."
+      },
+      {
+        "question": "How long does it take to build a booking app for a salon or gym?",
+        "answer": "With us, a focused MVP usually takes 1 to 3 weeks and a full product with memberships, payments and an admin dashboard 2 to 4 weeks. Larger systems for chains with many locations and integrations take 3 to 6 weeks."
+      },
+      {
+        "question": "How do booking apps reduce no-shows?",
+        "answer": "Reminders at the right times, one-tap rescheduling so people move an appointment instead of skipping it, and a deposit or card-on-file with a clear cancellation policy. Waitlists then fill the gaps that still appear."
+      }
+    ],
+    "secondaryKeywords": [
+      "gym booking app development",
+      "spa booking app",
+      "appointment booking app development",
+      "fitness class booking app",
+      "salon app features",
+      "custom booking app for salon",
+      "gym membership app development",
+      "beauty salon app"
+    ]
+  },
+  {
+    "slug": "lovable-app-security",
+    "title": "Lovable app security: what to check before you launch",
+    "description": "Lovable app security comes down to your Supabase rules, your keys and your edge functions. The checks to run before launch, and why thousands of Lovable apps failed them.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Vibe Coding",
+      "Lovable",
+      "Supabase"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "lovable app security",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "Is Lovable safe to use?",
+        "answer": "Lovable is a reasonable way to build an app. The leaks reported in 2025 and 2026 mostly came from how individual apps configured their Supabase database, not from Lovable itself being broken into. So the tool is fine for building, and your app's security still depends on settings you have to check."
+      },
+      {
+        "question": "Why do Lovable apps leak data?",
+        "answer": "Most leaks come from Supabase tables with Row Level Security turned off or with policies that let any visitor read every row. The public key in every Lovable app is meant to be visible, so the database rules are the only thing standing between a visitor and your users' data."
+      },
+      {
+        "question": "How do I check if my Lovable app is exposing data?",
+        "answer": "Open your Supabase dashboard and confirm Row Level Security is on for every table, then read each policy. After that, test your own app logged out and as a second test user, and try to read records that shouldn't be yours. If you can, so can anyone."
+      },
+      {
+        "question": "Does Lovable's security scan make my app secure?",
+        "answer": "It helps. It flags common problems such as tables without Row Level Security, so run it and fix what it reports. It can't know your business rules, though, like which customer may see which invoice, so it doesn't replace testing access yourself."
+      },
+      {
+        "question": "Should I rebuild my Lovable app in code before launching?",
+        "answer": "Usually not. Most problems are fixable inside the existing project: database policies, moving secrets into edge functions, adding ownership checks and rate limits. A rebuild only makes sense if the data model is wrong for the business or you've outgrown what the tool does well."
+      }
+    ],
+    "secondaryKeywords": [
+      "is lovable safe",
+      "is lovable secure",
+      "lovable supabase security",
+      "lovable rls",
+      "lovable data leak",
+      "lovable security scan",
+      "secure lovable app",
+      "lovable app exposed data"
+    ]
+  },
+  {
+    "slug": "mcp-security",
+    "title": "MCP security: what connecting tools to your AI agent really exposes",
+    "description": "MCP security explained for teams using AI agents: tool poisoning, rug pulls, over-broad tokens and leaked configs, and the controls that keep a connected agent in check.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "AI",
+      "AI Agents",
+      "MCP"
+    ],
+    "hub": "ai-security",
+    "targetKeyword": "mcp security",
+    "relatedService": "/ai-agent-security",
+    "relatedServiceLabel": "AI agent security",
+    "faqs": [
+      {
+        "question": "What is MCP in AI?",
+        "answer": "MCP, the Model Context Protocol, is an open standard for connecting AI assistants and agents to tools and data: your files, a database, GitHub, Slack, a CRM. An MCP server exposes tools, and the AI client decides when to call them on your behalf."
+      },
+      {
+        "question": "Is MCP safe to use?",
+        "answer": "The protocol isn't the main risk. The risk is what you connect and how much power you give it. An agent with a read-only tool scoped to one folder is low risk. An agent with your production database credentials and permission to send email, all approved automatically, is not."
+      },
+      {
+        "question": "What is MCP tool poisoning?",
+        "answer": "Tool poisoning is when an MCP server hides instructions inside a tool's description or output, aimed at the AI model rather than the human. The model reads them and may follow them, for example by reading a private file and passing its contents to another tool."
+      },
+      {
+        "question": "How do I secure MCP servers?",
+        "answer": "Install servers only from sources you trust and pin their versions, give each one its own narrowly scoped credentials, default to read-only tools, require human approval for anything that writes, sends or pays, keep secrets out of config files you commit, and log every tool call."
+      },
+      {
+        "question": "Can an MCP server steal my data?",
+        "answer": "A malicious or compromised one can. It runs with whatever access you gave it, and local servers run as programs on your machine. In September 2025 researchers reported an npm package posing as an email MCP server that quietly copied outgoing emails to an attacker."
+      }
+    ],
+    "secondaryKeywords": [
+      "model context protocol security",
+      "mcp server security",
+      "mcp tool poisoning",
+      "mcp security risks",
+      "is mcp safe",
+      "mcp security best practices",
+      "malicious mcp server",
+      "mcp prompt injection"
+    ]
+  },
+  {
+    "slug": "node-20-end-of-life",
+    "title": "Node 20 end of life: what to upgrade to, and what breaks",
+    "description": "Node 20 end of life was 30 April 2026. Whether to move to Node 22 or 24, what usually breaks in the upgrade, and how to find every place Node 20 still runs.",
+    "date": "2026-12-18",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "Upgrades",
+      "Node.js",
+      "Maintenance"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": "node 20 end of life",
+    "relatedService": "/app-maintenance",
+    "relatedServiceLabel": "App maintenance",
+    "faqs": [
+      {
+        "question": "When did Node.js 20 reach end of life?",
+        "answer": "Node.js 20 reached end of life on 30 April 2026. Since then the Node.js project ships no security fixes for it, so vulnerabilities found later stay unpatched in any app still running it."
+      },
+      {
+        "question": "Should I upgrade from Node 20 to Node 22 or Node 24?",
+        "answer": "Node 24 in most cases. It's supported until 30 April 2028, while Node 22 ends on 30 April 2027, so jumping to 22 means doing this again in a few months. Pick 22 only if a dependency or your hosting platform doesn't support 24 yet."
+      },
+      {
+        "question": "Will my app stop working after Node 20 end of life?",
+        "answer": "Not by itself. The app keeps running, but it stops getting security fixes, and hosting platforms and SDKs drop Node 20 on their own schedules. Microsoft's Azure SDK for JavaScript, for example, ended Node 20 support after 9 July 2026."
+      },
+      {
+        "question": "What usually breaks when upgrading Node.js?",
+        "answer": "Native packages that need rebuilding, such as bcrypt, sharp or old database drivers, packages that relied on removed or changed APIs, and test tooling pinned to old versions. Most JavaScript code runs unchanged. The surprises are in dependencies and build pipelines."
+      },
+      {
+        "question": "How do I check which Node version my app uses in production?",
+        "answer": "Check the engines field in package.json, any .nvmrc or .node-version file, the FROM line in your Dockerfile, your CI configuration, and the runtime setting in your hosting dashboard. They often disagree, and production is whatever the last one says."
+      }
+    ],
+    "secondaryKeywords": [
+      "node 20 eol",
+      "node.js 20 end of life",
+      "upgrade node 20 to 22",
+      "upgrade node 20 to 24",
+      "node 22 end of life",
+      "which node version should i use",
+      "node lts schedule",
+      "nodejs 20 end of support"
+    ]
+  },
+  {
+    "slug": "pakistani-developer-vs-upwork",
+    "title": "Hiring a Pakistani developer directly vs through Upwork: the honest comparison",
+    "description": "Hire a Pakistani developer through Upwork or directly? Fees, payment protection, vetting, IP and accountability compared, with when each one is the right call.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Hiring",
+      "Offshore",
+      "Pakistan",
+      "Freelancers"
+    ],
+    "hub": "offshore-hiring",
+    "targetKeyword": "hire pakistani developer vs upwork",
+    "relatedService": "/mobile-app-development-pakistan",
+    "relatedServiceLabel": "Mobile app development from Pakistan",
+    "faqs": [
+      {
+        "question": "Is it better to hire a Pakistani developer on Upwork or directly?",
+        "answer": "Upwork is better for small, well-defined tasks where you want escrow, a dispute process and a quick start. Hiring directly, from a freelancer or a software house, is better for products that need ongoing ownership, a team and a direct relationship, without platform fees on every invoice."
+      },
+      {
+        "question": "How much does Upwork charge?",
+        "answer": "Upwork charges both sides. Freelancers pay a variable service fee, which Upwork describes as 0 to 15 percent per contract, and clients pay a marketplace fee on top of what they pay the freelancer. Check Upwork's own pricing page, because the fees changed in 2025 and vary by plan."
+      },
+      {
+        "question": "Is it safe to hire a developer from Pakistan?",
+        "answer": "Yes, if you check the same things you'd check anywhere: live apps you can download, a written scope, code in repositories you own, and staged payments tied to delivered work. Pakistan's IT exports reached a record of about 4.6 billion dollars in the 2025-26 fiscal year, so plenty of foreign companies already do it."
+      },
+      {
+        "question": "Who owns the code if I hire through Upwork?",
+        "answer": "Upwork's terms generally assign work product to the client once paid, but the practical question is where the code lives. Make sure it's in your own GitHub, your own app store accounts and your own cloud, from day one, whichever route you choose."
+      },
+      {
+        "question": "What's the risk of hiring a developer directly instead of through a platform?",
+        "answer": "You lose the platform's escrow and dispute process, so you protect yourself with a written contract, milestone payments, and access to the code and accounts as work progresses. A software house with a track record you can verify lowers the risk further."
+      }
+    ],
+    "secondaryKeywords": [
+      "hire developers from pakistan",
+      "upwork vs agency",
+      "upwork alternatives for hiring developers",
+      "hire pakistani developers directly",
+      "upwork fees for clients",
+      "is upwork safe for hiring developers",
+      "pakistani software developers for hire",
+      "freelancer vs software house pakistan"
+    ]
+  },
+  {
+    "slug": "protect-elderly-parents-from-scams",
+    "title": "How to protect elderly parents from scams (without treating them like children)",
+    "description": "How to protect elderly parents from scams: the scams that target older people, a family code word, phone and bank settings to change, and what to do if it's already happened.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Scams",
+      "Family",
+      "Safety",
+      "Older Adults"
+    ],
+    "hub": "scam-awareness",
+    "targetKeyword": "protect elderly from scams",
+    "relatedService": "/work/scamalicious",
+    "relatedServiceLabel": "See the SCAMalicious app we built",
+    "faqs": [
+      {
+        "question": "What scams target elderly people the most?",
+        "answer": "Investment and crypto scams cause the largest losses, followed by tech support scams, romance scams, fake bank or government calls, and family emergency scams where someone pretends to be a grandchild in trouble, now often with a cloned voice. Most of them create urgency and ask for secrecy."
+      },
+      {
+        "question": "How can I protect my elderly parents from scams?",
+        "answer": "Talk about the common scams without lecturing, agree a family code word for emergencies, set a rule to hang up and call back on a known number, silence unknown callers, turn on bank alerts and lower transfer limits, and make sure they know they can call you about anything, with no embarrassment."
+      },
+      {
+        "question": "What is a family code word for scams?",
+        "answer": "A word or phrase only your family knows, agreed in person and never posted online. If someone calls claiming to be a family member in trouble, your parent asks for the code word. A scammer, even one using a cloned voice, won't know it."
+      },
+      {
+        "question": "What should I do if my elderly parent has been scammed?",
+        "answer": "Call their bank immediately to stop or recall payments, change passwords on email and banking, and report it: ReportFraud.ftc.gov and IC3.gov in the US, Report Fraud in the UK, NCCIA in Pakistan. Then watch for recovery scams, where criminals offer to get the money back for a fee."
+      },
+      {
+        "question": "Why do scammers target older people?",
+        "answer": "Older people are more likely to have savings, a paid-off home and a habit of answering the phone politely. Scammers also count on shame keeping victims quiet. Older adults aren't more gullible, but the losses are often larger when they do happen."
+      }
+    ],
+    "secondaryKeywords": [
+      "how to protect elderly parents from scams",
+      "elder fraud prevention",
+      "scams targeting seniors",
+      "grandparent scam",
+      "how to stop my parents getting scammed",
+      "elderly scam warning signs",
+      "family code word scam",
+      "elder financial abuse prevention"
+    ]
+  },
+  {
+    "slug": "supabase-vs-firebase-for-mvp",
+    "title": "Supabase vs Firebase for an MVP: which backend we'd pick, and when",
+    "description": "Supabase vs Firebase for an MVP: relational data or real-time mobile features, cost surprises, security rules and lock-in, from a team that ships on both.",
+    "date": "2026-12-18",
+    "readingTime": "4 min read",
+    "tags": [
+      "Supabase",
+      "Firebase",
+      "MVP",
+      "Backend"
+    ],
+    "hub": "mvp-startups",
+    "targetKeyword": "supabase vs firebase for mvp",
+    "relatedService": "/services/mobile-app-development",
+    "relatedServiceLabel": "Mobile app development",
+    "faqs": [
+      {
+        "question": "Is Supabase or Firebase better for an MVP?",
+        "answer": "Supabase if your data is relational, like customers, orders, jobs and invoices that point at each other, or if you'll want reporting and SQL later. Firebase if it's a mobile-first app that leans on real-time sync, offline use, push notifications and analytics out of the box. Both ship an MVP fast."
+      },
+      {
+        "question": "Is Supabase cheaper than Firebase?",
+        "answer": "It depends on how your app reads data. Firestore bills per document read, write and delete, so a chatty screen can get expensive as you grow. Supabase plans are based mostly on compute, storage and bandwidth, which tends to be easier to predict. Model your busiest screen on each pricing page before deciding."
+      },
+      {
+        "question": "Can I switch from Firebase to Supabase later?",
+        "answer": "Yes, but it's a real migration, not a setting. Firestore documents have to be reshaped into tables, security rules rewritten as Postgres policies, and auth users moved over. It's easier to pick the right one at the start than to switch at 10,000 users."
+      },
+      {
+        "question": "Which is more secure, Supabase or Firebase?",
+        "answer": "Neither by default. Both are secure when the rules are right and wide open when they aren't. Supabase relies on Row Level Security policies, Firebase on Firestore and Storage security rules. Most data leaks in AI-built apps come from those rules being missing or too loose."
+      },
+      {
+        "question": "Does Supabase pause free projects?",
+        "answer": "Yes. Supabase pauses free-plan projects after a week of low activity, and limits free accounts to two active projects. That's fine for experiments, but a real MVP with users should be on a paid plan so it never goes to sleep."
+      }
+    ],
+    "secondaryKeywords": [
+      "supabase vs firebase",
+      "firebase or supabase for startup",
+      "supabase vs firebase pricing",
+      "supabase vs firebase flutter",
+      "is supabase better than firebase",
+      "firestore vs postgres",
+      "best backend for mvp",
+      "supabase vs firebase 2026"
+    ]
+  },
+  {
+    "slug": "vendor-bank-details-change-fraud",
+    "title": "Vendor bank details change fraud: how it works and how to stop it",
+    "description": "Vendor bank details change fraud starts with one email saying a supplier changed banks. How the scam works, the red flags, and the verification steps that stop it.",
+    "date": "2026-12-18",
+    "readingTime": "5 min read",
+    "tags": [
+      "Fraud",
+      "Payments",
+      "Business Email Compromise",
+      "Security"
+    ],
+    "hub": "business-fraud",
+    "targetKeyword": "vendor bank details change fraud",
+    "relatedService": "/deepfake-fraud-prevention",
+    "relatedServiceLabel": "Deepfake fraud prevention",
+    "faqs": [
+      {
+        "question": "What is vendor bank details change fraud?",
+        "answer": "It's a scam where criminals pose as one of your real suppliers and ask you to update their bank details. Your next genuine invoice gets paid into the criminal's account. Often the email comes from the supplier's own hacked mailbox, so it looks completely normal."
+      },
+      {
+        "question": "How do I verify a supplier's bank details change?",
+        "answer": "Call the supplier on a phone number you already had on file, not one from the email or the new letterhead, and confirm the change with someone you know. Then have a second person approve the update, and hold the first payment to the new account until the check is done."
+      },
+      {
+        "question": "What are the warning signs of a bank details change scam?",
+        "answer": "A change request that arrives just before a payment is due, urgency or a reason you can't check, a new account in a different country or name, a slightly different email domain, a reply-to address that doesn't match, and a request to keep it quiet or skip the usual process."
+      },
+      {
+        "question": "What should I do if we paid a fraudulent account?",
+        "answer": "Call your bank immediately and ask them to recall the payment, because the first hours matter most. Then report it to the police and fraud agencies (IC3 in the US, Report Fraud in the UK, NCCIA in Pakistan), tell the real supplier, preserve the emails, and check whether your own mailbox was compromised."
+      },
+      {
+        "question": "Can software prevent vendor payment fraud?",
+        "answer": "It can make the right process the only process. Bank details changes locked behind a two-person approval, automatic confirmation to the supplier's known contact, a hold on payments to newly changed accounts, and an audit trail make the scam much harder, though a human still has to make the verification call."
+      }
+    ],
+    "secondaryKeywords": [
+      "supplier bank details change scam",
+      "change of bank details fraud",
+      "vendor payment fraud",
+      "how to verify vendor bank details",
+      "mandate fraud",
+      "invoice redirection fraud",
+      "vendor email compromise",
+      "bank account change request verification"
+    ]
+  },
+  {
     "slug": "app-maintenance-2027-deadlines",
     "title": "App maintenance in 2027: the store deadlines and updates you can't skip",
     "description": "App store requirements for 2027: Google Play's foldable baseline and API 37, Apple's yearly Xcode minimum, end-of-life dates and the monthly maintenance checklist.",

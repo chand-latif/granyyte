@@ -1,0 +1,80 @@
+---
+title: "Supabase vs Firebase for an MVP: which backend we'd pick, and when"
+description: "Supabase vs Firebase for an MVP: relational data or real-time mobile features, cost surprises, security rules and lock-in, from a team that ships on both."
+date: 2026-12-18
+tags: ["Supabase", "Firebase", "MVP", "Backend"]
+hub: mvp-startups
+targetKeyword: "supabase vs firebase for mvp"
+secondaryKeywords: ["supabase vs firebase", "firebase or supabase for startup", "supabase vs firebase pricing", "supabase vs firebase flutter", "is supabase better than firebase", "firestore vs postgres", "best backend for mvp", "supabase vs firebase 2026"]
+relatedService: "/services/mobile-app-development"
+relatedServiceLabel: "Mobile app development"
+faqs:
+  - question: "Is Supabase or Firebase better for an MVP?"
+    answer: "Supabase if your data is relational, like customers, orders, jobs and invoices that point at each other, or if you'll want reporting and SQL later. Firebase if it's a mobile-first app that leans on real-time sync, offline use, push notifications and analytics out of the box. Both ship an MVP fast."
+  - question: "Is Supabase cheaper than Firebase?"
+    answer: "It depends on how your app reads data. Firestore bills per document read, write and delete, so a chatty screen can get expensive as you grow. Supabase plans are based mostly on compute, storage and bandwidth, which tends to be easier to predict. Model your busiest screen on each pricing page before deciding."
+  - question: "Can I switch from Firebase to Supabase later?"
+    answer: "Yes, but it's a real migration, not a setting. Firestore documents have to be reshaped into tables, security rules rewritten as Postgres policies, and auth users moved over. It's easier to pick the right one at the start than to switch at 10,000 users."
+  - question: "Which is more secure, Supabase or Firebase?"
+    answer: "Neither by default. Both are secure when the rules are right and wide open when they aren't. Supabase relies on Row Level Security policies, Firebase on Firestore and Storage security rules. Most data leaks in AI-built apps come from those rules being missing or too loose."
+  - question: "Does Supabase pause free projects?"
+    answer: "Yes. Supabase pauses free-plan projects after a week of low activity, and limits free accounts to two active projects. That's fine for experiments, but a real MVP with users should be on a paid plan so it never goes to sleep."
+---
+
+Every MVP has the same argument in week one. Supabase or Firebase. Someone has a strong opinion from a tweet.
+
+Here's the short answer. Pick **Supabase** when your data is relational (customers, jobs, orders, invoices that point at each other) or when you'll want reporting and SQL later. Pick **Firebase** when it's a mobile-first app built around real-time sync, offline use, push notifications and crash reporting, and the data is mostly "this user's stuff". Both get an MVP live in the 1 to 3 weeks we usually quote. The wrong choice won't kill you. It'll just make month six more annoying.
+
+We ship on both, so this isn't a fan post.
+
+## What we've built on each
+
+- **On Supabase:** the [operations platform for a UK surveying firm](/work/surveyor-job-management-system). Jobs, clients, contractors, quotes, six-step site visits, incident reports, all linked to each other. That's relational data, and PostgreSQL handles it without a fight. No per-seat pricing either, which mattered to a firm whose team keeps growing.
+- **On Firebase:** [SCAMalicious](/work/scamalicious), an anti-scam app with an AI assistant, subscriptions and Cloud Functions, and [AVC Dealer](/work/avc-dealer), a dealer app for an auction network across 25 US states. Mobile-first, per-user data, notifications that matter.
+
+Notice the pattern. The choice followed the shape of the data, not the hype.
+
+## The real differences
+
+| | Supabase | Firebase |
+|---|---|---|
+| Database | PostgreSQL: tables, joins, SQL | Firestore: documents and collections (Data Connect adds a Postgres option) |
+| Best at | Relational data, reporting, admin dashboards | Real-time sync, offline-first mobile, push, analytics |
+| Security | Row Level Security policies in SQL | Firestore and Storage security rules |
+| Server code | Edge functions, plus database functions | Cloud Functions |
+| Pricing shape | Mostly compute, storage and bandwidth | Mostly per read, write and delete |
+| Lock-in | Open source, Postgres underneath, can self-host | Google-only, data model hard to move |
+| Free plan catch | Projects pause after a week of inactivity | Paid features like Cloud Functions need the Blaze plan |
+
+### Data shape decides most of it
+
+If your app has a screen that says "show me all jobs for this client, with the contractor and the latest quote", that's a join. Postgres does joins in its sleep. In Firestore you either duplicate data across documents or make several reads and stitch them together in the app. Both work. One of them gets harder every time the business asks for a new report.
+
+If your app is mostly "this user's diary entries, synced across their phone and tablet, available offline", Firestore is lovely. Real-time listeners and offline persistence just work, especially in Flutter.
+
+### Cost surprises
+
+Firestore charges per document read. A list screen that loads 50 documents, opened 20 times a day by 1,000 users, is a million reads a day from one screen. Fine at launch, worth modelling before you grow. Supabase bills mostly on compute and storage, which is easier to predict, but a busy app still needs a bigger instance eventually.
+
+The cheap way to decide: take your busiest screen, estimate its daily usage at 10x your launch numbers, and run it through both [Supabase pricing](https://supabase.com/pricing) and [Firebase pricing](https://firebase.google.com/pricing). Ten minutes of arithmetic beats a year of regret.
+
+### Security works the same way on both: it's your job
+
+Neither is secure by default. Supabase needs Row Level Security on every table with proper policies. Firebase needs security rules that aren't still in test mode. Most of the data leaks in AI-built apps this year came from exactly these rules being off, which is why we wrote [how to check Supabase Row Level Security](/blog/supabase-row-level-security-check). Whichever you pick, test it as a stranger before launch.
+
+## Our default by app type
+
+- **Internal tools, ops platforms, CRMs, marketplaces with orders:** Supabase.
+- **Consumer mobile apps with per-user content, chat, offline use:** Firebase.
+- **FlutterFlow builds:** Firebase has the deepest integration, Supabase works well too. If the data is relational, we'd still take Supabase. Our [FlutterFlow limitations](/blog/flutterflow-limitations) post covers when the tool itself becomes the problem.
+- **AI-heavy apps:** either. The AI calls run in server functions on both, and the model choice matters more than the backend. See [building a multi-model AI app](/blog/multi-model-ai-app-development).
+
+## The honest tradeoff
+
+If your team already knows one of them well, use that one. Seriously. An MVP built quickly on the "slightly wrong" backend by people who know it beats a perfect architecture nobody on the team understands. You can migrate later, it's just work.
+
+And if your MVP is mostly content and a contact form, you might not need either. A plain website with a CMS will do. Our guide to [scoping an MVP](/blog/how-to-scope-an-mvp) is the honest place to start before picking any backend.
+
+Supabase vs Firebase is rarely the decision that sinks a startup. Not talking to users is. But pick the one that fits your data, and month six will thank you.
+
+*Planning an MVP and want the backend chosen for the right reasons? [Tell us what you're building](/services/mobile-app-development) and you'll get a written scope with a fixed price within 1 to 2 days.*
