@@ -1,0 +1,81 @@
+---
+title: "Stripe webhook security: stop giving away your product for free"
+description: "Stripe webhook security for app owners: verify signatures, use the raw body, handle duplicate events, and never trust the success page. The checks AI-built apps skip."
+date: 2026-12-22
+tags: ["Security", "Stripe", "Payments", "Vibe Coding"]
+hub: vibe-coding-security
+targetKeyword: "stripe webhook security"
+secondaryKeywords: ["verify stripe webhook signature", "stripe webhook signature verification failed", "stripe webhook raw body", "stripe-signature header", "stripe webhook idempotency", "stripe checkout success url security", "stripe webhook secret whsec", "fake stripe webhook"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "Why do I need to verify Stripe webhook signatures?"
+    answer: "Your webhook URL is public. Without signature verification, anyone can send a fake 'payment succeeded' event to it and your app will hand out a subscription, credits or an order that was never paid. Verifying the Stripe-Signature header with your endpoint secret proves the event really came from Stripe."
+  - question: "Why does Stripe webhook signature verification fail?"
+    answer: "The most common cause is that your framework parsed the JSON body before verification. Stripe signs the exact raw bytes, so the handler must read the raw request body. Other causes are using the wrong endpoint secret, such as the test secret in live mode, or a secret from a different endpoint."
+  - question: "Is the Stripe Checkout success URL enough to confirm a payment?"
+    answer: "No. Anyone can visit the success URL directly, and a user can close the tab before reaching it. Fulfil orders from the checkout.session.completed or payment_intent.succeeded webhook, after verifying it, not from the redirect page."
+  - question: "Can Stripe send the same webhook event twice?"
+    answer: "Yes. Stripe retries events that weren't acknowledged and can occasionally deliver the same event more than once. Store the event ID and skip events you've already processed, so a customer doesn't get two orders or double credits."
+  - question: "Where should the Stripe secret key and webhook secret be stored?"
+    answer: "Only on your server, in environment variables or a secrets manager. Never in frontend code, a mobile app or a public repository. The browser and app should only ever see the publishable key."
+---
+
+Your app sells credits. Your webhook endpoint accepts any JSON that says "payment succeeded". Somebody worked that out on day three, and they've been very happy customers ever since.
+
+Here's the short answer. **Stripe webhook security** comes down to five checks: **verify the signature** on every event with your endpoint secret, **verify against the raw request body**, **fulfil from the webhook**, never from the success page, **handle duplicate events** by storing event IDs, and keep the **secret key and webhook secret on the server**. AI-generated payment code often gets the first two wrong, because skipping verification is the quickest way to make the "signature failed" error go away.
+
+## Why webhooks are the weak spot
+
+When a customer pays, Stripe sends an event to a URL on your server, and your code releases whatever they bought. That URL is public. If your code believes any request that looks like a Stripe event, then a free product is one `curl` command away.
+
+Stripe's answer is the `Stripe-Signature` header: each event is signed with a secret unique to that endpoint (it starts with `whsec_`). Your server recomputes the signature and rejects anything that doesn't match. Stripe documents it in [Check webhook signatures](https://docs.stripe.com/webhooks/signature).
+
+## The five checks
+
+### 1. Verify every event
+
+Use Stripe's library rather than writing your own:
+
+```js
+const event = stripe.webhooks.constructEvent(rawBody, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET);
+```
+
+If it throws, return a 400 and do nothing else. The library also checks the timestamp in the signature, which stops someone replaying an old genuine event.
+
+### 2. Use the raw body
+
+This is where most "signature verification failed" errors come from. Stripe signs the exact bytes it sent. If your framework has already parsed the JSON, the bytes are gone and verification fails. Developers, and AI assistants, then "fix" it by deleting the check. Instead, read the raw body for that one route: in Next.js route handlers that's `await req.text()`, in Express it's `express.raw({ type: 'application/json' })` on the webhook route.
+
+### 3. Fulfil from the webhook, not the success page
+
+The Checkout success URL is a page in the browser. Anyone can type it. Customers close tabs before it loads. Grant access in the `checkout.session.completed` (or `payment_intent.succeeded`, or `invoice.paid` for subscriptions) handler, after verification, and let the success page just say thanks. Stripe's [fulfilment guide](https://docs.stripe.com/checkout/fulfillment) says the same.
+
+### 4. Expect duplicates
+
+Stripe retries events that weren't acknowledged, for up to three days in live mode, and can occasionally send the same one twice. Store each `event.id` and skip it if you've seen it. Otherwise a slow response becomes two orders, or double credits, which customers notice less often than you'd hope.
+
+### 5. Keep the secrets on the server
+
+The secret key (`sk_live_...`) and webhook secret never go in frontend code, a mobile app or a repo. Only the publishable key is public. We covered how these leak in [API key exposed in frontend code](/blog/api-key-exposed-in-frontend). A restricted key with only the permissions your server needs is better still.
+
+## The other payment bugs we keep finding
+
+- **Prices from the client.** The app sends `amount: 4900` from the browser. Change it to `1` and pay a penny. Prices should come from your server or Stripe Price IDs.
+- **Subscription status written by the app.** If the app can set `isPro: true` in the database, so can a user. In Firebase or Supabase that's a rules problem: see [Firestore test mode rules](/blog/firestore-test-mode-rules) and [check Supabase Row Level Security](/blog/supabase-row-level-security-check).
+- **Ignoring cancellations and refunds.** Handling `customer.subscription.deleted` and `charge.refunded` matters as much as the happy path.
+- **Test keys in production**, or live keys in a staging app someone shared.
+
+## How to test it
+
+On a copy of your app you own, use the Stripe CLI (`stripe listen` and `stripe trigger`) to send real signed events, then send an unsigned request with `curl` and make sure it's rejected with a 400 and changes nothing. If the unsigned one grants anything, you've found the bug before someone else did. Only test systems you own or are authorised to change.
+
+## The honest tradeoff
+
+If your payment code is one webhook handler and you're comfortable reading it, you can check all five points this afternoon with the Stripe docs open. You may not need us at all.
+
+Where we come in is when the payment logic is scattered across an AI-built app: credits written from the client, three webhook routes doing different things, no idea which events matter. Our [fix your vibe-coded app](/fix-vibe-coded-app) work reviews the app you own under a written scope, moves payment logic server-side and tests it with real signed events. On the build side, we've shipped subscription billing in our own apps, including [SCAMalicious](/work/scamalicious). It reduces risk; it doesn't make payments untouchable. The [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist) covers the rest of the app.
+
+A webhook without a signature check isn't an integration. It's a coupon.
+
+*Selling subscriptions or credits from an AI-built app? [Tell us about it](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

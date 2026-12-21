@@ -42,7 +42,7 @@ Next (one or two a week, high search demand, verify every reporting channel befo
 - Phone call scams pretending to be your bank, aka vishing (kw: bank phone scam) ✅ drafted 2026-12-04
 - How to protect elderly parents from scams (kw: protect elderly from scams) ✅ drafted 2026-12-18
 - Deepfake scams explained (kw: deepfake scam)
-- Investment and crypto scams (kw: crypto investment scam)
+- Investment and crypto scams (kw: crypto investment scam) ✅ drafted 2026-12-22
 - Pakistan: JazzCash/Easypaisa wallet scams and how to report (kw: easypaisa scam) — local ✅ drafted 2026-11-27
 
 ## Industry niche series (Chand, 2026-11-28): pain points + what we'd build, per industry
@@ -56,7 +56,7 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 ## Backlog for weeks 5-12 (re-rank with Semrush data)
 - From Chand's LinkedIn opinions (2026-11-20): "AI coding agents won't save a project nobody understands" (intl, mvp-startups, kw: ai coding agents for software development) ✅ drafted 2026-11-24; "Low-code or code for a new app in the AI agent era" (intl, flutterflow, kw: low code vs code ai): folded into /blog/flutterflow-limitations 2026-11-24.
 - Intl: app store rejection reasons and fixes; Supabase vs Firebase for an MVP; AI agents for small business ops; building a marketplace app (Zwipe); expat/city guide apps (Poland Portal); vehicle inspection apps (MainXpert); a dealer app for auctions (AVC Dealer); halal matchmaking app design (Thafath); meditation audio engines (Mindful Mantra); WhatsApp notifications in business software; per-seat SaaS pricing traps; offline-first field apps; hiring a Pakistani developer vs Upwork; what a discovery phase should cost you (third-party figures only); technical SEO checklist for a new site.
-- Local: Google Business Profile for Sialkot businesses; POS systems for Sialkot shops; ecommerce websites for Sialkot sports goods exporters; surgical instruments catalog websites; Urdu/English bilingual software; mobile app ideas for Sialkot businesses; how to brief a software house; domain and hosting basics for a Pakistani business.
+- Local: Google Business Profile for Sialkot businesses; POS systems for Sialkot shops (✅ drafted 2026-12-22, /blog/pos-system-sialkot); ecommerce websites for Sialkot sports goods exporters; surgical instruments catalog websites; Urdu/English bilingual software; mobile app ideas for Sialkot businesses; how to brief a software house; domain and hosting basics for a Pakistani business.
 
 ## FlutterFlow rescue cluster (Chand, 2026-12-01)
 ✅ New landing page /flutterflow-expert (kw: hire flutterflow expert) + posts /blog/flutterflow-project-takeover and /blog/flutterflow-to-flutter-migration (drafted 2026-12-01). Add a real rescue case study when Chand has one.
@@ -64,7 +64,7 @@ Batch 2 (next): auto dealers & vehicle inspections (AVC, MainXpert, Zwipe) · gy
 ## Conversion focus (Chand, 2026-12-03)
 Scam posts bring most clicks but consumer intent: keep them untouched and keep the series going. Grow sales via buyer-intent posts alongside (hire / company / for [industry] / rescue / vs), each with relatedService on a money page.
 ✅ Drafted 2026-12-04: hire a Flutter developer · app development company for startups · vehicle inspection app development (industry batch 2: AVC, MainXpert, Zwipe) · app store rejection reasons (→ /flutterflow-expert) · surgical instruments website development (local) · bank phone scam (scam series).
-Next: rest of industry batch 2 (real estate agency, law firm, coaching apps, Sialkot manufacturing ERP). ✅ Drafted 2026-12-18: gym & salon booking apps (/blog/gym-salon-booking-app-development) · Supabase vs Firebase for an MVP (/blog/supabase-vs-firebase-for-mvp) · hiring a Pakistani developer vs Upwork (/blog/pakistani-developer-vs-upwork).
+Next: rest of industry batch 2 (coaching apps, Sialkot manufacturing ERP). ✅ Drafted 2026-12-22: real estate agency software (/blog/real-estate-agency-software) · law firm case management (/blog/law-firm-case-management-software). ✅ Drafted 2026-12-18: gym & salon booking apps (/blog/gym-salon-booking-app-development) · Supabase vs Firebase for an MVP (/blog/supabase-vs-firebase-for-mvp) · hiring a Pakistani developer vs Upwork (/blog/pakistani-developer-vs-upwork).
 Leads now carry their source: contact-form emails show landing page + pages viewed; WhatsApp chats open with the landing page.
 
 ## Surgical exporters cluster (Chand, 2026-12-07)
@@ -95,10 +95,10 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - Reviewing code written in Cursor: a checklist for founders (kw: cursor ai code review)
 - Security checks for AI-generated Next.js code (kw: ai generated nextjs code security)
 - Exposed API keys in frontend code: find them and rotate them (kw: api key exposed in frontend) ✅ drafted 2026-12-18
-- Leaked Supabase secret or service_role key: the first hour (kw: supabase service role key leaked)
-- Firestore rules left in test mode: how to fix them (kw: firestore test mode rules)
+- Leaked Supabase secret or service_role key: the first hour (kw: supabase service role key leaked) ✅ drafted 2026-12-22
+- Firestore rules left in test mode: how to fix them (kw: firestore test mode rules) ✅ drafted 2026-12-22
 - "Logged in" isn't "allowed": missing authorization in AI-built apps (kw: broken access control ai generated code)
-- Stripe webhook mistakes that cost money (kw: stripe webhook security)
+- Stripe webhook mistakes that cost money (kw: stripe webhook security) ✅ drafted 2026-12-22
 - Production readiness for AI-built apps: monitoring, backups, deploys and costs (kw: vibe coding to production)
 - Vibe coding vs hiring a developer: when to switch (kw: vibe coding vs hiring a developer)
 - Who fixes vibe-coded apps? Agencies, freelancers and tools compared, honestly (kw: best agencies to fix vibe coded apps)
@@ -108,7 +108,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 
 ### Backlog: app security for owners (hub app-security → /app-security-audit, /vulnerability-remediation, /mobile-app-security)
 - What a security audit costs (third-party market figures only) (kw: app security audit cost)
-- The OWASP Top 10 for founders, in plain English (kw: owasp top 10 explained)
+- The OWASP Top 10 for founders, in plain English (kw: owasp top 10 explained) ✅ drafted 2026-12-22
 - How to fix Dependabot alerts without breaking your app (kw: fix dependabot alerts)
 - The 2026 npm worms: how to check your project (kw: shai hulud npm worm check)
 - Secrets in git history: find and remove them (kw: remove secrets from git history)
@@ -129,7 +129,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - Monthly threat watch for app owners (series, first week of each month) (kw: threat watch for app owners)
 
 ### Backlog: AI agent and chatbot security (hub ai-security → /ai-agent-security)
-- Can an AI chatbot leak customer data? (kw: ai chatbot data leak)
+- Can an AI chatbot leak customer data? (kw: ai chatbot data leak) ✅ drafted 2026-12-22
 - MCP security: what connecting tools to your agent exposes (kw: mcp security) ✅ drafted 2026-12-18
 - Least privilege and human approval for AI agents (kw: ai agent permissions)
 - OWASP Top 10 for LLM apps, plainly (kw: owasp top 10 llm)
@@ -145,7 +145,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 ### Backlog: upgrades and end-of-life software (hub upgrades-maintenance → /legacy-software-modernization, /app-maintenance)
 - .NET 8 support ended: moving to .NET 10 (kw: .net 8 end of support) ✅ drafted 2026-12-18
 - Node.js 20 end of life: upgrading to Node 22 or 24 (kw: node 20 end of life) ✅ drafted 2026-12-18
-- SQL Server 2016 end of support (kw: sql server 2016 end of support)
+- SQL Server 2016 end of support (kw: sql server 2016 end of support) ✅ drafted 2026-12-22
 - Supabase legacy API keys: moving to publishable and secret keys (kw: supabase new api keys migration; verify the retirement date first)
 - Laravel end-of-life versions and upgrade paths (kw: laravel end of life)
 - AngularJS migration (kw: angularjs migration)
@@ -176,7 +176,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - Designing dual-approval payment workflows (kw: dual approval payments)
 - Verifying identity on a video call (kw: verify identity on video call)
 - AI-generated fake invoices and receipts (kw: ai generated fake invoices)
-- Payroll diversion fraud (kw: payroll diversion fraud)
+- Payroll diversion fraud (kw: payroll diversion fraud) ✅ drafted 2026-12-22
 - A verify-before-you-pay step in your ERP or CRM (kw: payment verification workflow)
 - Help-desk social engineering and MFA reset attacks (kw: help desk social engineering)
 
@@ -194,7 +194,7 @@ Cadence: 10 posts a week. Deadline and news posts first (a post about a date is 
 - How long you must support your app under the CRA (kw: cra support period)
 - Evidence auditors ask for (kw: security audit evidence)
 - EU AI Act after the Digital Omnibus: the new deadlines (kw: eu ai act digital omnibus)
-- EU AI Act and chatbots: transparency duties (kw: eu ai act chatbot transparency)
+- EU AI Act and chatbots: transparency duties (kw: eu ai act chatbot transparency) ✅ drafted 2026-12-22
 
 Monthly AI-visibility check, security prompts (same method as above):
 1. Who can fix security problems in an app built with Lovable or Bolt?

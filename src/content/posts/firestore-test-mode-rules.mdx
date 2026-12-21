@@ -1,0 +1,102 @@
+---
+title: "Firestore test mode rules: why your database is open (or about to lock)"
+description: "Firestore test mode rules let anyone read and write your whole database until a date, then lock everyone out. How to spot them and replace them with real rules."
+date: 2026-12-22
+tags: ["Security", "Firebase", "Firestore", "Vibe Coding"]
+hub: vibe-coding-security
+targetKeyword: "firestore test mode rules"
+secondaryKeywords: ["firestore security rules test mode", "client access to your cloud firestore database expiring", "firestore rules request.time", "firestore allow read write if true", "firestore production mode rules", "firebase security rules best practices", "flutterflow firestore rules", "firestore database open to public"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "What are Firestore test mode rules?"
+    answer: "The starter rules Firebase offers when you create a database in test mode. They allow anyone to read and write every document until a fixed date written into the rule, usually about 30 days later, and then deny everything. They exist to get you building quickly, not for a live app."
+  - question: "Why did I get an email saying client access to my Firestore database is expiring?"
+    answer: "Your database is still on test mode rules and the date in them is close. When it passes, every read and write from your app will fail. The fix is to write proper rules, not to push the date further into the future."
+  - question: "Is it safe to just change the date in my Firestore test rules?"
+    answer: "No. Extending the date keeps your whole database open to anyone who has your project config, which is shipped inside every copy of your app. It stops the outage but leaves the data readable and writable by strangers."
+  - question: "What should Firestore security rules look like for a real app?"
+    answer: "They should deny everything by default, then allow specific access per collection: users can read and write their own documents, shared data is readable only by signed-in users who belong to it, and fields like roles or balances can't be changed from the client. Test them with the Firebase emulator before deploying."
+  - question: "Does FlutterFlow set Firestore rules for me?"
+    answer: "FlutterFlow can generate and deploy rules from its Firestore settings, but they're only as good as the access settings you choose for each collection. Check what's actually deployed in the Firebase console Rules tab, especially if the project started in test mode."
+---
+
+Firebase sent you an email: "client access to your Cloud Firestore database is expiring". Good news, it's not a hack. Bad news, it means your database has been open to the internet for a month.
+
+Here's the short answer. **Firestore test mode rules** look like `allow read, write: if request.time < timestamp.date(...)`. Until that date, **anyone** with your project config can read, change and delete every document. After it, **everyone**, including your app, gets denied. The fix isn't changing the date. It's replacing those rules with real ones that deny by default and allow each collection on purpose. For most small apps that's an afternoon.
+
+## What test mode actually does
+
+When you create a Firestore database, Firebase asks you to choose production mode (deny everything) or test mode (allow everything, temporarily). Test mode writes a rule like this:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.time < timestamp.date(2027, 1, 21);
+    }
+  }
+}
+```
+
+`{document=**}` means every document in every collection. The only condition is the clock. There's no check for who is asking.
+
+And your project config, the API key and project ID, isn't a secret. It's inside every build of your app and every page of your web app. Firebase is designed that way, with [Security Rules](https://firebase.google.com/docs/firestore/security/get-started) doing the protecting. With test mode on, nothing is.
+
+## Two ways this goes wrong
+
+**The quiet way.** The app ships while the rules are still open. Someone pulls your config from the app, lists your collections and downloads the users table. Or edits it. Researchers keep finding Firebase databases left like this, because it takes one line to check and the default was "open".
+
+**The loud way.** The date passes on a Saturday. Every screen in your app shows a permissions error. Someone panics, extends the date to 2030 and goes back to bed. Now it's the quiet way, with a longer fuse.
+
+## How to check yours
+
+Open the Firebase console, go to Firestore, then the **Rules** tab. Danger signs:
+
+- `if request.time < timestamp.date(...)` with nothing else.
+- `allow read, write: if true;`
+- `allow read, write: if request.auth != null;` on everything. Better, but any signed-up user can read every other user's data. Signing up is usually free.
+- A single `match /{document=**}` covering the whole database.
+
+If you also use Cloud Storage, check its rules too. They have their own test mode.
+
+## What real rules look like
+
+The shape we use on client apps, simplified:
+
+```
+match /users/{userId} {
+  allow read, update: if request.auth != null && request.auth.uid == userId
+    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'credits']);
+  allow create: if request.auth != null && request.auth.uid == userId;
+}
+match /orders/{orderId} {
+  allow read: if request.auth != null && resource.data.ownerId == request.auth.uid;
+  allow write: if false; // created by a Cloud Function, not the client
+}
+```
+
+The principles matter more than the syntax:
+
+1. **Deny by default.** Anything you didn't write a rule for stays closed.
+2. **Ownership checks.** A user gets their own documents, not everybody's.
+3. **Protect the fields that matter.** Roles, balances, subscription status and prices are never writable from the app.
+4. **Move trusted writes to the server.** Payments, credits and admin actions go through Cloud Functions with the Admin SDK.
+5. **Test before deploying.** The [Firebase emulator](https://firebase.google.com/docs/rules/emulator-setup) lets you prove that user A can't read user B's data, before your users find out.
+
+Our [Flutter app security checklist](/blog/flutter-app-security-checklist) covers the rest of the Firebase side: App Check, storage rules and secrets in the app.
+
+## FlutterFlow and AI builders
+
+A lot of the test-mode databases we see started in FlutterFlow or an AI app builder. FlutterFlow can generate rules from the access settings on each collection, which is useful, but "everyone can read" is still a setting someone can pick. Whatever the tool says, the Rules tab in the Firebase console shows what's actually live. If you've inherited a project like this, [taking over a FlutterFlow project](/blog/flutterflow-project-takeover) covers what else to check.
+
+## The honest tradeoff
+
+If your app has three collections and a clear idea of who owns what, you can write these rules yourself today with the Firebase docs and the emulator. Do it before the date in your test rules, not after.
+
+It gets harder when the app was built around open access: screens that query whole collections, admin features with no admin role, payments written straight from the client. Locking the rules then breaks features, and the features need moving to Cloud Functions. That's our [fix your vibe-coded app](/fix-vibe-coded-app) work. We review the app you own under a written scope, write and test the rules, and move trusted logic server-side. It reduces the risk. It's not a guarantee anyone can make.
+
+Test mode was always a countdown. The only question is whether it ends in an outage or a breach.
+
+*Got the "access expiring" email, or rules you're not sure about? [Tell us about the app](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

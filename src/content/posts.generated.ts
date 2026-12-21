@@ -6,6 +6,594 @@ import type { Post } from "@/lib/content/posts";
 
 export const generatedPosts: Post[] = [
   {
+    "slug": "ai-chatbot-data-leak",
+    "title": "Can an AI chatbot leak customer data? Yes, and here's how it usually happens",
+    "description": "How an AI chatbot data leak usually happens: exposed chat logs, over-permissioned tools, prompt injection and oversharing. Real 2026 cases and the controls that reduce the risk.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "AI",
+      "Chatbots",
+      "Data Protection"
+    ],
+    "hub": "ai-security",
+    "targetKeyword": "ai chatbot data leak",
+    "relatedService": "/ai-agent-security",
+    "relatedServiceLabel": "AI agent security",
+    "faqs": [
+      {
+        "question": "Can an AI chatbot leak customer data?",
+        "answer": "Yes. The most common causes are chat logs stored in an unsecured database, a chatbot given access to more customer records than it needs, prompt injection that tricks it into revealing data, and the bot repeating sensitive information from its instructions or documents. Most leaks so far have been basic configuration failures rather than clever AI attacks."
+      },
+      {
+        "question": "How do AI chatbot data leaks happen?",
+        "answer": "Usually in four ways: the conversation logs are stored somewhere publicly accessible, the bot's tools can look up any customer rather than only the signed-in one, an attacker uses prompt injection to make it reveal or send data, or confidential information was put into its system prompt or knowledge base and it repeats it."
+      },
+      {
+        "question": "Is it safe to connect a chatbot to my customer database?",
+        "answer": "It can be done responsibly, but only if the chatbot's access is limited to the signed-in customer's own records, enforced on the server rather than by instructions to the model. Never rely on the prompt to keep data private; assume anything the bot can reach, a determined user can get it to reveal."
+      },
+      {
+        "question": "Are chatbot conversations stored and who can see them?",
+        "answer": "Usually yes, by your app and often by the AI provider, depending on their settings and your contract. Treat chat logs as personal data: store them securely, limit who can read them, set a retention period and check your provider's data use and retention terms."
+      },
+      {
+        "question": "What should I do if my chatbot leaked customer data?",
+        "answer": "Take the bot or the exposed storage offline, preserve logs, work out what data was exposed and to whom, rotate any keys involved, and get legal advice on notification. Under GDPR a personal data breach may need reporting to the regulator within 72 hours of becoming aware."
+      }
+    ],
+    "secondaryKeywords": [
+      "can ai chatbots leak data",
+      "chatbot data breach",
+      "ai chatbot security risks",
+      "customer service chatbot data privacy",
+      "ai chat logs exposed",
+      "llm data leakage",
+      "secure ai chatbot for business",
+      "chatbot prompt injection data exfiltration"
+    ]
+  },
+  {
+    "slug": "crypto-investment-scams",
+    "title": "Crypto investment scams: the warning signs before the 'withdrawal fee'",
+    "description": "How crypto investment scams work, from the friendly stranger to the fake trading app and the withdrawal fee, the warning signs, and what to do if you've already sent money.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Scams",
+      "Crypto",
+      "Investment Fraud",
+      "Safety"
+    ],
+    "hub": "scam-awareness",
+    "targetKeyword": "crypto investment scam",
+    "relatedService": "/work/scamalicious",
+    "relatedServiceLabel": "See the SCAMalicious app we built",
+    "faqs": [
+      {
+        "question": "How do crypto investment scams work?",
+        "answer": "A scammer builds trust, often through a wrong-number text, a dating app, social media or a WhatsApp group, then introduces an investment platform or app. Small early deposits show big gains and may even be withdrawable. When you invest more and try to withdraw, you're asked for taxes or fees, and the money is never returned."
+      },
+      {
+        "question": "What are the warning signs of a crypto scam?",
+        "answer": "Guaranteed or unusually high returns, a stranger or online friend who coaches you on investing, pressure to act quickly, an app or website you can't find in official stores or regulators' registers, being told to keep it secret, and having to pay a fee or tax before you can withdraw."
+      },
+      {
+        "question": "What is a pig butchering scam?",
+        "answer": "A long scam where criminals spend weeks or months building a friendship or romance online before steering the victim into a fake crypto investment. The name comes from the idea of fattening up the victim before taking everything. It's one of the biggest sources of crypto fraud losses."
+      },
+      {
+        "question": "Can I get my money back from a crypto scam?",
+        "answer": "Sometimes, if you act quickly. Contact your bank and the exchange you sent crypto from, and report it to the police and national fraud agencies with transaction details. Be very wary of anyone who contacts you offering to recover your crypto for a fee; recovery scams are common."
+      },
+      {
+        "question": "Where do I report a crypto investment scam?",
+        "answer": "In the US, report to the FBI's IC3 at ic3.gov and the FTC at ReportFraud.ftc.gov. In the UK, use Report Fraud. In Pakistan, report to the National Cyber Crime Investigation Agency (NCCIA). Also report the account to the exchange and the platform where you met the scammer."
+      }
+    ],
+    "secondaryKeywords": [
+      "crypto scam warning signs",
+      "pig butchering scam",
+      "fake crypto trading platform",
+      "crypto withdrawal fee scam",
+      "how to spot a crypto scam",
+      "crypto romance scam",
+      "crypto recovery scam",
+      "is this crypto platform legit"
+    ]
+  },
+  {
+    "slug": "eu-ai-act-chatbot-transparency",
+    "title": "EU AI Act chatbot transparency: what your chatbot must tell users",
+    "description": "EU AI Act chatbot transparency rules under Article 50 have applied since 2 August 2026. What to disclose, AI-generated content labels, and what the Digital Omnibus didn't change.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Compliance",
+      "EU",
+      "AI Act",
+      "AI"
+    ],
+    "hub": "security-compliance",
+    "targetKeyword": "eu ai act chatbot transparency",
+    "relatedService": "/ai-agent-security",
+    "relatedServiceLabel": "AI agent security",
+    "faqs": [
+      {
+        "question": "Does the EU AI Act require chatbots to disclose they are AI?",
+        "answer": "Yes. Under Article 50, an AI system that interacts directly with people must be designed so they're told they are dealing with AI, unless it's obvious from the context to a reasonably well-informed person. This has applied since 2 August 2026."
+      },
+      {
+        "question": "Did the Digital Omnibus delay the AI Act transparency rules?",
+        "answer": "No, not the chatbot disclosure. The Digital Omnibus postponed obligations for stand-alone high-risk AI systems to December 2027, but the Article 50 transparency duties still applied from 2 August 2026. It only gave systems already on the market until 2 December 2026 for machine-readable marking of generated content."
+      },
+      {
+        "question": "What does a chatbot disclosure under the AI Act need to look like?",
+        "answer": "Clear and given at the latest at the first interaction. A plain line such as 'You're chatting with an AI assistant' at the start of the conversation is the usual approach. It should be accessible, not hidden in terms and conditions or a tooltip."
+      },
+      {
+        "question": "Do AI-generated images and text need to be labelled under the EU AI Act?",
+        "answer": "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes, or AI-generated text meant to inform the public on matters of public interest, must disclose that it's artificial, with some exceptions."
+      },
+      {
+        "question": "Does the EU AI Act apply to companies outside the EU?",
+        "answer": "It can. The Act applies to providers placing AI systems on the EU market and to deployers whose AI output is used in the EU, wherever they're based. If you serve EU users, assume it's relevant and get legal advice on your specific case."
+      }
+    ],
+    "secondaryKeywords": [
+      "eu ai act article 50",
+      "ai act chatbot disclosure",
+      "do i need to tell users they are talking to ai",
+      "eu ai act transparency obligations",
+      "ai generated content labelling eu",
+      "eu ai act digital omnibus article 50",
+      "ai act chatbot requirements",
+      "deepfake disclosure eu ai act"
+    ]
+  },
+  {
+    "slug": "firestore-test-mode-rules",
+    "title": "Firestore test mode rules: why your database is open (or about to lock)",
+    "description": "Firestore test mode rules let anyone read and write your whole database until a date, then lock everyone out. How to spot them and replace them with real rules.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "Firebase",
+      "Firestore",
+      "Vibe Coding"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "firestore test mode rules",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "What are Firestore test mode rules?",
+        "answer": "The starter rules Firebase offers when you create a database in test mode. They allow anyone to read and write every document until a fixed date written into the rule, usually about 30 days later, and then deny everything. They exist to get you building quickly, not for a live app."
+      },
+      {
+        "question": "Why did I get an email saying client access to my Firestore database is expiring?",
+        "answer": "Your database is still on test mode rules and the date in them is close. When it passes, every read and write from your app will fail. The fix is to write proper rules, not to push the date further into the future."
+      },
+      {
+        "question": "Is it safe to just change the date in my Firestore test rules?",
+        "answer": "No. Extending the date keeps your whole database open to anyone who has your project config, which is shipped inside every copy of your app. It stops the outage but leaves the data readable and writable by strangers."
+      },
+      {
+        "question": "What should Firestore security rules look like for a real app?",
+        "answer": "They should deny everything by default, then allow specific access per collection: users can read and write their own documents, shared data is readable only by signed-in users who belong to it, and fields like roles or balances can't be changed from the client. Test them with the Firebase emulator before deploying."
+      },
+      {
+        "question": "Does FlutterFlow set Firestore rules for me?",
+        "answer": "FlutterFlow can generate and deploy rules from its Firestore settings, but they're only as good as the access settings you choose for each collection. Check what's actually deployed in the Firebase console Rules tab, especially if the project started in test mode."
+      }
+    ],
+    "secondaryKeywords": [
+      "firestore security rules test mode",
+      "client access to your cloud firestore database expiring",
+      "firestore rules request.time",
+      "firestore allow read write if true",
+      "firestore production mode rules",
+      "firebase security rules best practices",
+      "flutterflow firestore rules",
+      "firestore database open to public"
+    ]
+  },
+  {
+    "slug": "law-firm-case-management-software",
+    "title": "Law firm case management software: off the shelf or custom?",
+    "description": "Law firm case management software for small firms: what it must do, when an established practice management tool is enough, and when a custom system makes sense.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Legal",
+      "Custom Software",
+      "Case Management",
+      "Practice Management"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "law firm case management software",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "Custom software development",
+    "faqs": [
+      {
+        "question": "What does law firm case management software do?",
+        "answer": "It keeps everything about each matter in one place: clients, contacts, documents, deadlines and court dates, tasks, notes, time recorded and billing. Good systems add a client portal, conflict checks, templates and an audit trail of who did what."
+      },
+      {
+        "question": "Should a small law firm build custom case management software?",
+        "answer": "Usually not at first. Established practice management tools cover standard workflows, billing and compliance well. Custom makes sense for unusual practice areas, high-volume work with a repeatable process, an existing system that can't be replaced cleanly, or a client-facing portal or app the tools don't offer."
+      },
+      {
+        "question": "How long does it take to build legal case management software?",
+        "answer": "A focused system covering matters, documents, deadlines and a client portal typically takes 2 to 4 weeks. Larger systems with billing integration, complex workflows and migration of old data take 3 to 6 weeks. A narrow MVP, such as a client intake and portal, can be ready in 1 to 3 weeks."
+      },
+      {
+        "question": "Is custom legal software secure enough for client data?",
+        "answer": "It can be, if it's built with role-based permissions, encryption, audit logs, backups and regular updates, and hosted in a region that suits your data protection obligations. Ask any developer how access, logging and backups work before you commit, and check your regulator's guidance on technology and confidentiality."
+      },
+      {
+        "question": "Can case management software integrate with Outlook and accounting tools?",
+        "answer": "Usually yes. Microsoft 365 and Google Workspace have APIs for email and calendars, and most accounting tools offer integrations for invoices and payments. Plan integrations at the scope stage, because they affect how matters and contacts are stored."
+      }
+    ],
+    "secondaryKeywords": [
+      "legal case management software development",
+      "custom legal software",
+      "practice management software for small law firms",
+      "client portal for law firms",
+      "legal document management software",
+      "law firm software development",
+      "matter management software",
+      "legal deadline tracking software"
+    ]
+  },
+  {
+    "slug": "owasp-top-10-explained",
+    "title": "OWASP Top 10 explained for app owners (the 2025 list, in plain English)",
+    "description": "The OWASP Top 10 explained without jargon: what each of the 2025 categories means for a real app, the example you'll recognise, and what to ask your developer.",
+    "date": "2026-12-22",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "OWASP",
+      "Web Apps",
+      "App Security"
+    ],
+    "hub": "app-security",
+    "targetKeyword": "owasp top 10 explained",
+    "relatedService": "/app-security-audit",
+    "relatedServiceLabel": "App security audit",
+    "faqs": [
+      {
+        "question": "What is the OWASP Top 10?",
+        "answer": "A list of the ten most critical security risks to web applications, published by the OWASP Foundation, a non-profit, and built from real vulnerability data and practitioner surveys. It's widely used as a baseline for security reviews, developer training and customer security questionnaires."
+      },
+      {
+        "question": "What changed in the OWASP Top 10 2025?",
+        "answer": "Broken Access Control stayed at number one. Security Misconfiguration rose to second. Two categories are new: Software Supply Chain Failures, which grew out of the old vulnerable components category, and Mishandling of Exceptional Conditions. Server-side request forgery was folded into Broken Access Control."
+      },
+      {
+        "question": "What is the number one OWASP Top 10 risk?",
+        "answer": "Broken Access Control: users being able to see or do things they shouldn't, such as reading another customer's invoice by changing a number in the URL. It has been number one since 2021 and it's the most common serious issue we see in AI-built apps."
+      },
+      {
+        "question": "Is my app compliant if it covers the OWASP Top 10?",
+        "answer": "The OWASP Top 10 is an awareness document, not a certification or a full standard. Covering it is a sensible baseline. For a detailed checklist, OWASP's Application Security Verification Standard (ASVS) goes much further, and regulated industries may have their own requirements."
+      },
+      {
+        "question": "Does the OWASP Top 10 apply to mobile apps?",
+        "answer": "Mostly, because mobile apps talk to the same kinds of APIs and backends. OWASP also publishes a separate Mobile Top 10 and the Mobile Application Security Verification Standard (MASVS) for risks specific to the app on the phone."
+      }
+    ],
+    "secondaryKeywords": [
+      "owasp top 10 2025",
+      "owasp top 10 for beginners",
+      "what is owasp top 10",
+      "owasp top 10 broken access control",
+      "owasp top 10 2025 changes",
+      "software supply chain failures owasp",
+      "owasp top 10 for business owners",
+      "owasp top 10 list"
+    ]
+  },
+  {
+    "slug": "payroll-diversion-fraud",
+    "title": "Payroll diversion fraud: when 'please update my bank details' isn't your employee",
+    "description": "Payroll diversion fraud explained: how criminals redirect salaries with spoofed emails or hijacked HR logins, the warning signs, and a verification process that stops it.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Fraud",
+      "Business Email Compromise",
+      "Payroll",
+      "HR"
+    ],
+    "hub": "business-fraud",
+    "targetKeyword": "payroll diversion fraud",
+    "relatedService": "/deepfake-fraud-prevention",
+    "relatedServiceLabel": "Deepfake fraud prevention",
+    "faqs": [
+      {
+        "question": "What is payroll diversion fraud?",
+        "answer": "A scam where criminals redirect an employee's salary to an account they control. They either email HR or payroll pretending to be the employee and ask to change bank details, or they steal the employee's login to the HR portal and change the details themselves."
+      },
+      {
+        "question": "How does a payroll diversion scam work?",
+        "answer": "The fraudster sends a convincing email from a spoofed or lookalike address, or from the employee's own hacked account, asking for direct deposit details to be updated before the next payday. If HR makes the change without verifying it, the next salary goes to the criminal, often to a prepaid card or a mule account."
+      },
+      {
+        "question": "How can I verify a direct deposit change request?",
+        "answer": "Call the employee on a number already in your HR records, not one in the email, or confirm in person. Require changes to go through your HR system with two-step verification, notify the employee's old contact details whenever bank details change, and hold changes made close to payday for a second check."
+      },
+      {
+        "question": "What are the warning signs of payroll diversion fraud?",
+        "answer": "A bank detail change requested by email shortly before payday, urgency, a slightly different email address, the request coming from a personal email, a new bank the employee hasn't used before, a prepaid card account, and the 'employee' being unavailable to talk on the phone."
+      },
+      {
+        "question": "What should I do if a salary was paid to a fraudster?",
+        "answer": "Contact your bank and the receiving bank immediately to try to recall the payment, secure any compromised email or HR accounts, pay the employee, and report it: to the FBI's IC3 in the US, Report Fraud in the UK, or NCCIA in Pakistan. Then fix the process that allowed the change."
+      }
+    ],
+    "secondaryKeywords": [
+      "payroll diversion scam",
+      "direct deposit change scam",
+      "employee bank details change scam",
+      "hr payroll phishing",
+      "payroll fraud prevention",
+      "how to verify direct deposit change",
+      "salary redirection fraud",
+      "payroll email scam"
+    ]
+  },
+  {
+    "slug": "pos-system-sialkot",
+    "title": "POS system in Sialkot: what your shop actually needs before you buy one",
+    "description": "Choosing a POS system in Sialkot: what a shop, restaurant or wholesaler needs, FBR integration, stock and udhaar, and when ready-made POS software is enough.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Sialkot",
+      "POS",
+      "Retail",
+      "Small Business"
+    ],
+    "hub": "sialkot-business",
+    "targetKeyword": "pos system sialkot",
+    "relatedService": "/software-development-sialkot",
+    "relatedServiceLabel": "Custom software development in Sialkot",
+    "faqs": [
+      {
+        "question": "What is the best POS system for a shop in Sialkot?",
+        "answer": "The one that matches how your shop actually sells. For a simple retail counter, a reputable ready-made POS with stock tracking and support is usually enough. If you sell wholesale and retail, give credit to regular customers, run several branches or need FBR integration done properly, check those features first, or consider a custom system."
+      },
+      {
+        "question": "Does my POS need to be integrated with FBR?",
+        "answer": "If you're a Tier-1 retailer under Pakistan's sales tax rules, FBR requires your point of sale to be integrated with its system so invoices are reported, and enforcement tightened in 2026. Smaller shops may not be covered. Check your status with your tax adviser before choosing software."
+      },
+      {
+        "question": "Can a POS system handle udhaar and credit customers?",
+        "answer": "Good ones can: a customer ledger, credit limits, partial payments and reminders. Many cheap POS packages don't, which is why so many shops still keep a separate udhaar register next to the computer. Ask to see this feature working before you pay."
+      },
+      {
+        "question": "Should I buy POS software or get one built?",
+        "answer": "Buy if you run one counter with straightforward selling. Build if you sell retail and wholesale from the same stock, run several branches or a factory outlet, need it connected to your inventory or accounts, or want a customer app or WhatsApp receipts. A custom POS is a bigger investment, so only do it when the ready-made ones keep forcing workarounds."
+      },
+      {
+        "question": "Does a POS system work without internet?",
+        "answer": "It should. Load shedding and patchy internet are normal, so a good POS keeps selling offline and syncs when the connection returns. Ask any vendor what happens to sales and stock when the internet drops for an hour."
+      }
+    ],
+    "secondaryKeywords": [
+      "pos software sialkot",
+      "point of sale system pakistan",
+      "pos system for shop pakistan",
+      "fbr integrated pos software",
+      "restaurant pos sialkot",
+      "billing software sialkot",
+      "pos with inventory pakistan",
+      "custom pos software pakistan"
+    ]
+  },
+  {
+    "slug": "real-estate-agency-software",
+    "title": "Real estate agency software: buy a CRM or build your own?",
+    "description": "Real estate agency software for agents and brokers: what a listings and leads system needs, when an off-the-shelf CRM is enough, and when a custom build pays off.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Real Estate",
+      "Custom Software",
+      "CRM",
+      "Mobile Apps"
+    ],
+    "hub": "industry-software",
+    "targetKeyword": "real estate agency software",
+    "relatedService": "/services/custom-software",
+    "relatedServiceLabel": "Custom software development",
+    "faqs": [
+      {
+        "question": "What software does a real estate agency need?",
+        "answer": "At minimum: a listings database, a lead and contact manager, viewing scheduling, and a way to publish listings to your website and the big portals. Many agencies add a client app, document handling for offers and contracts, and reporting on which agents and sources bring deals."
+      },
+      {
+        "question": "Should a real estate agency build custom software or use a CRM?",
+        "answer": "Start with an established real estate CRM if your process is standard and it integrates with the portals you use. Build custom when you're paying for several tools that don't talk to each other, your process is unusual, such as off-plan sales or rentals plus sales, or you want your own branded app and lead flow."
+      },
+      {
+        "question": "How long does it take to build real estate software?",
+        "answer": "A focused version one, such as listings, leads and a branded app or website, typically takes 2 to 4 weeks. A larger platform with portal feeds, offers and document workflows takes 3 to 6 weeks. A narrow MVP can be ready in 1 to 3 weeks."
+      },
+      {
+        "question": "Can custom real estate software publish to property portals?",
+        "answer": "Usually yes. Most major portals accept listings through a data feed or API, though access often requires being a registered agent with them. Check each portal's feed requirements early, because they shape how your listing data is stored."
+      },
+      {
+        "question": "What features should a real estate app have?",
+        "answer": "Search and filters that match how buyers actually look, saved searches with alerts, rich listing pages with photos and maps, viewing requests, chat or WhatsApp contact with the agent, and favourites. For agents, a mobile view of leads, viewings and notes."
+      }
+    ],
+    "secondaryKeywords": [
+      "real estate crm development",
+      "real estate app development",
+      "property listing app development",
+      "estate agent software",
+      "real estate lead management software",
+      "custom real estate software",
+      "real estate listing website development",
+      "property portal development"
+    ]
+  },
+  {
+    "slug": "sql-server-2016-end-of-support",
+    "title": "SQL Server 2016 end of support: your options now it's passed",
+    "description": "SQL Server 2016 end of support was 14 July 2026. What stopped, what Extended Security Updates cover, and how to plan the move to a supported version or Azure SQL.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "Upgrades",
+      "SQL Server",
+      "Databases"
+    ],
+    "hub": "upgrades-maintenance",
+    "targetKeyword": "sql server 2016 end of support",
+    "relatedService": "/legacy-software-modernization",
+    "relatedServiceLabel": "Legacy software modernization",
+    "faqs": [
+      {
+        "question": "When did SQL Server 2016 support end?",
+        "answer": "Microsoft ended extended support for SQL Server 2016 on 14 July 2026. Since then it gets no regular security updates unless you pay for Extended Security Updates."
+      },
+      {
+        "question": "Will SQL Server 2016 stop working?",
+        "answer": "No. Your databases keep running exactly as before. What stopped is security patching and Microsoft support, so any vulnerability found from now on stays open unless you're on Extended Security Updates or move to a newer version."
+      },
+      {
+        "question": "What do SQL Server 2016 Extended Security Updates cover?",
+        "answer": "Critical security updates only, for Standard and Enterprise editions, for up to three more years: the coverage years end on 13 July 2027, 18 July 2028 and 17 July 2029. They don't include new features, general bug fixes or technical support, and you're billed back to July 2026 if you join late."
+      },
+      {
+        "question": "What should I upgrade SQL Server 2016 to?",
+        "answer": "Usually a current supported version such as SQL Server 2022, or a managed service like Azure SQL Managed Instance if you'd rather not run database servers at all. The right choice depends on what your applications need and how much server management you want to keep."
+      },
+      {
+        "question": "How hard is it to upgrade from SQL Server 2016?",
+        "answer": "The database engine upgrade itself is well-trodden. The work is in testing: compatibility level changes, query plans that behave differently, old drivers and connection strings in your applications, and features or jobs that were deprecated. Restore a copy on the new version and test before you touch production."
+      }
+    ],
+    "secondaryKeywords": [
+      "sql server 2016 end of life",
+      "sql server 2016 extended security updates",
+      "upgrade sql server 2016 to 2022",
+      "sql server 2016 esu",
+      "migrate sql server 2016 to azure",
+      "is sql server 2016 still supported",
+      "sql server 2016 eol date",
+      "sql server upgrade path"
+    ]
+  },
+  {
+    "slug": "stripe-webhook-security",
+    "title": "Stripe webhook security: stop giving away your product for free",
+    "description": "Stripe webhook security for app owners: verify signatures, use the raw body, handle duplicate events, and never trust the success page. The checks AI-built apps skip.",
+    "date": "2026-12-22",
+    "readingTime": "4 min read",
+    "tags": [
+      "Security",
+      "Stripe",
+      "Payments",
+      "Vibe Coding"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "stripe webhook security",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "Why do I need to verify Stripe webhook signatures?",
+        "answer": "Your webhook URL is public. Without signature verification, anyone can send a fake 'payment succeeded' event to it and your app will hand out a subscription, credits or an order that was never paid. Verifying the Stripe-Signature header with your endpoint secret proves the event really came from Stripe."
+      },
+      {
+        "question": "Why does Stripe webhook signature verification fail?",
+        "answer": "The most common cause is that your framework parsed the JSON body before verification. Stripe signs the exact raw bytes, so the handler must read the raw request body. Other causes are using the wrong endpoint secret, such as the test secret in live mode, or a secret from a different endpoint."
+      },
+      {
+        "question": "Is the Stripe Checkout success URL enough to confirm a payment?",
+        "answer": "No. Anyone can visit the success URL directly, and a user can close the tab before reaching it. Fulfil orders from the checkout.session.completed or payment_intent.succeeded webhook, after verifying it, not from the redirect page."
+      },
+      {
+        "question": "Can Stripe send the same webhook event twice?",
+        "answer": "Yes. Stripe retries events that weren't acknowledged and can occasionally deliver the same event more than once. Store the event ID and skip events you've already processed, so a customer doesn't get two orders or double credits."
+      },
+      {
+        "question": "Where should the Stripe secret key and webhook secret be stored?",
+        "answer": "Only on your server, in environment variables or a secrets manager. Never in frontend code, a mobile app or a public repository. The browser and app should only ever see the publishable key."
+      }
+    ],
+    "secondaryKeywords": [
+      "verify stripe webhook signature",
+      "stripe webhook signature verification failed",
+      "stripe webhook raw body",
+      "stripe-signature header",
+      "stripe webhook idempotency",
+      "stripe checkout success url security",
+      "stripe webhook secret whsec",
+      "fake stripe webhook"
+    ]
+  },
+  {
+    "slug": "supabase-service-role-key-leaked",
+    "title": "Supabase service role key leaked: what to do in the next hour",
+    "description": "Supabase service role key leaked in your frontend, repo or logs? Why it bypasses every RLS policy, how to rotate it with new secret keys, and what to check afterwards.",
+    "date": "2026-12-22",
+    "readingTime": "5 min read",
+    "tags": [
+      "Security",
+      "Supabase",
+      "Vibe Coding",
+      "API Keys"
+    ],
+    "hub": "vibe-coding-security",
+    "targetKeyword": "supabase service role key leaked",
+    "relatedService": "/fix-vibe-coded-app",
+    "relatedServiceLabel": "Fix your vibe-coded app",
+    "faqs": [
+      {
+        "question": "What happens if my Supabase service role key is leaked?",
+        "answer": "Anyone with it can read, change and delete everything in your database, because the service role key bypasses Row Level Security entirely. Treat it like a leaked admin password: replace it immediately, then check what was accessed."
+      },
+      {
+        "question": "Is it safe to put the Supabase service role key in my frontend?",
+        "answer": "No, never. Anything shipped to a browser or a mobile app can be extracted. The frontend should only use the anon key or the newer publishable key, with Row Level Security doing the protecting. The service role or secret key belongs only on a server."
+      },
+      {
+        "question": "How do I rotate a leaked Supabase service role key?",
+        "answer": "Create a new secret key under Settings, API Keys in the Supabase dashboard, move your servers and functions to it, then delete the compromised key. If the leaked key was a legacy service_role key, Supabase's guidance is to move to the new keys, deactivate the legacy anon and service_role keys and revoke the legacy JWT secret."
+      },
+      {
+        "question": "What's the difference between the Supabase anon key and service role key?",
+        "answer": "The anon key, now called the publishable key, is meant to be public and only gets what your Row Level Security policies allow. The service role key, now the secret key, skips those policies and has full access. One is a visitor pass, the other is the master key."
+      },
+      {
+        "question": "How do I know if someone used my leaked Supabase key?",
+        "answer": "Check your project's API and database logs for unusual requests, unfamiliar IP addresses, bulk reads or deletes around and after the time of the leak. Also check for new users, changed rows and new storage files. If personal data may have been accessed, you may have notification duties."
+      }
+    ],
+    "secondaryKeywords": [
+      "supabase service role key exposed",
+      "rotate supabase service role key",
+      "supabase secret key leaked",
+      "supabase service_role key in frontend",
+      "supabase sb_secret key",
+      "supabase anon key vs service role key",
+      "supabase legacy api keys",
+      "supabase publishable key"
+    ]
+  },
+  {
     "slug": "api-key-exposed-in-frontend",
     "title": "API key exposed in frontend code: how to find it and rotate it",
     "description": "An API key exposed in frontend code is readable by every visitor. Which keys are safe to ship, how to find the ones that aren't, and the rotate-and-move fix.",

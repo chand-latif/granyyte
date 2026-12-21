@@ -1,0 +1,74 @@
+---
+title: "EU AI Act chatbot transparency: what your chatbot must tell users"
+description: "EU AI Act chatbot transparency rules under Article 50 have applied since 2 August 2026. What to disclose, AI-generated content labels, and what the Digital Omnibus didn't change."
+date: 2026-12-22
+tags: ["Compliance", "EU", "AI Act", "AI"]
+hub: security-compliance
+targetKeyword: "eu ai act chatbot transparency"
+secondaryKeywords: ["eu ai act article 50", "ai act chatbot disclosure", "do i need to tell users they are talking to ai", "eu ai act transparency obligations", "ai generated content labelling eu", "eu ai act digital omnibus article 50", "ai act chatbot requirements", "deepfake disclosure eu ai act"]
+relatedService: "/ai-agent-security"
+relatedServiceLabel: "AI agent security"
+faqs:
+  - question: "Does the EU AI Act require chatbots to disclose they are AI?"
+    answer: "Yes. Under Article 50, an AI system that interacts directly with people must be designed so they're told they are dealing with AI, unless it's obvious from the context to a reasonably well-informed person. This has applied since 2 August 2026."
+  - question: "Did the Digital Omnibus delay the AI Act transparency rules?"
+    answer: "No, not the chatbot disclosure. The Digital Omnibus postponed obligations for stand-alone high-risk AI systems to December 2027, but the Article 50 transparency duties still applied from 2 August 2026. It only gave systems already on the market until 2 December 2026 for machine-readable marking of generated content."
+  - question: "What does a chatbot disclosure under the AI Act need to look like?"
+    answer: "Clear and given at the latest at the first interaction. A plain line such as 'You're chatting with an AI assistant' at the start of the conversation is the usual approach. It should be accessible, not hidden in terms and conditions or a tooltip."
+  - question: "Do AI-generated images and text need to be labelled under the EU AI Act?"
+    answer: "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes, or AI-generated text meant to inform the public on matters of public interest, must disclose that it's artificial, with some exceptions."
+  - question: "Does the EU AI Act apply to companies outside the EU?"
+    answer: "It can. The Act applies to providers placing AI systems on the EU market and to deployers whose AI output is used in the EU, wherever they're based. If you serve EU users, assume it's relevant and get legal advice on your specific case."
+---
+
+Your support chat has a friendly name, a stock photo and a typing indicator. It's also a language model. Since August, the EU expects you to mention that.
+
+Here's the short answer. Under **Article 50 of the EU AI Act**, an AI system that talks directly with people must tell them they're dealing with AI, at the latest at the first interaction, unless that's already obvious. This has applied since **2 August 2026**, and the Digital Omnibus deal that delayed the high-risk rules **didn't delay it**. If your product generates images, audio, video or text, there are labelling duties too.
+
+This is a plain-English explainer, not legal advice. For your specific product, talk to a lawyer who works on the AI Act.
+
+## What Article 50 asks for
+
+The transparency rules in [Article 50](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) cover four situations:
+
+1. **Chatbots and AI that interacts with people.** Providers must design the system so people are informed they're interacting with AI, unless it's obvious from the context.
+2. **Generated content.** Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable format, so it can be detected as AI-generated.
+3. **Emotion recognition and biometric categorisation.** Deployers must tell the people exposed to it.
+4. **Deepfakes and public-interest text.** Deployers who publish deepfakes, or AI-generated text meant to inform the public on matters of public interest, must disclose that it's artificial. There are exceptions, such as clearly artistic or satirical work, and text that went through human editorial review.
+
+The information has to be clear, distinguishable and given at the latest at the first interaction or exposure. It also has to be accessible.
+
+## What the Digital Omnibus changed, and didn't
+
+The headlines said "AI Act delayed". That's half true. The Digital Omnibus, which entered into force in July 2026, moved the obligations for stand-alone high-risk AI systems from August 2026 to December 2027. It **didn't** move the chatbot disclosure. Article 50 still applied from 2 August 2026.
+
+The one transition concerned machine-readable marking: systems already on the market before 2 August 2026 had until 2 December 2026 to comply. That date has now passed too. New systems had to comply from day one. The European Commission's [AI Act pages](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) track the timeline and guidance.
+
+## What this looks like in a real product
+
+For most products with a support bot or an AI assistant, compliance is a design task measured in hours, not a project:
+
+- **Say it at the start.** "You're chatting with an AI assistant. You can ask for a person at any time." First message, plain words.
+- **Don't fake a human.** A human name and photo on a bot is exactly the kind of context that makes AI non-obvious. Pick a name that doesn't pretend.
+- **Keep it visible.** A disclosure in the terms and conditions, or only in a tooltip, doesn't meet "clear and distinguishable".
+- **Voice counts.** An AI phone agent should say so at the start of the call.
+- **Offer a person** where it matters, like complaints, refunds or anything sensitive. That's not strictly what Article 50 requires, but it's what users expect once they know it's a bot.
+- **Label generated media.** If your app creates images or audio, use the provider's watermarking or content credentials where available, and keep them intact when you process files.
+
+## Transparency isn't security
+
+Telling people it's a bot doesn't stop the bot from leaking data or being talked into things. A chatbot connected to customer records needs its own safeguards: who it can look up, what it can reveal, and how it handles instructions hidden in user messages. We covered the main risks in [prompt injection, explained](/blog/prompt-injection-explained) and [can an AI chatbot leak customer data](/blog/ai-chatbot-data-leak).
+
+## Who it applies to
+
+The Act reaches providers placing AI systems on the EU market and deployers whose AI output is used in the EU, wherever they're based. So a US or Pakistani company with EU customers can be in scope. Which duties apply depends on whether you count as a "provider" or a "deployer" for a particular feature, and that's a question for your lawyer, especially if you build on top of someone else's model.
+
+## The honest tradeoff
+
+If you run a straightforward support chatbot, you don't need a compliance consultant for Article 50. Add a clear disclosure to the first message, stop the bot pretending to be human, and document what you did. That's most of it.
+
+The work gets bigger when the AI is the product: generating content at scale, making decisions about people, or acting with access to customer data. That's where our [AI agent security](/ai-agent-security) work comes in, on the engineering side: limiting what the assistant can reach, adding guardrails and logging, and testing it on your own systems under a written scope. For high-risk classification, scope and penalties, you'll want legal advice. If you're adding AI to an app in the first place, [adding an AI chat assistant to a mobile app](/blog/ai-chatbot-in-mobile-app) covers the build side.
+
+The rule is simple enough to fit in a chat bubble. Which is, conveniently, where it goes.
+
+*Adding AI to your product and want the disclosure and safeguards done properly? [Tell us what it does](/ai-agent-security) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

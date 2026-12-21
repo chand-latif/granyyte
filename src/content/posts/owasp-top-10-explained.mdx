@@ -1,0 +1,107 @@
+---
+title: "OWASP Top 10 explained for app owners (the 2025 list, in plain English)"
+description: "The OWASP Top 10 explained without jargon: what each of the 2025 categories means for a real app, the example you'll recognise, and what to ask your developer."
+date: 2026-12-22
+tags: ["Security", "OWASP", "Web Apps", "App Security"]
+hub: app-security
+targetKeyword: "owasp top 10 explained"
+secondaryKeywords: ["owasp top 10 2025", "owasp top 10 for beginners", "what is owasp top 10", "owasp top 10 broken access control", "owasp top 10 2025 changes", "software supply chain failures owasp", "owasp top 10 for business owners", "owasp top 10 list"]
+relatedService: "/app-security-audit"
+relatedServiceLabel: "App security audit"
+faqs:
+  - question: "What is the OWASP Top 10?"
+    answer: "A list of the ten most critical security risks to web applications, published by the OWASP Foundation, a non-profit, and built from real vulnerability data and practitioner surveys. It's widely used as a baseline for security reviews, developer training and customer security questionnaires."
+  - question: "What changed in the OWASP Top 10 2025?"
+    answer: "Broken Access Control stayed at number one. Security Misconfiguration rose to second. Two categories are new: Software Supply Chain Failures, which grew out of the old vulnerable components category, and Mishandling of Exceptional Conditions. Server-side request forgery was folded into Broken Access Control."
+  - question: "What is the number one OWASP Top 10 risk?"
+    answer: "Broken Access Control: users being able to see or do things they shouldn't, such as reading another customer's invoice by changing a number in the URL. It has been number one since 2021 and it's the most common serious issue we see in AI-built apps."
+  - question: "Is my app compliant if it covers the OWASP Top 10?"
+    answer: "The OWASP Top 10 is an awareness document, not a certification or a full standard. Covering it is a sensible baseline. For a detailed checklist, OWASP's Application Security Verification Standard (ASVS) goes much further, and regulated industries may have their own requirements."
+  - question: "Does the OWASP Top 10 apply to mobile apps?"
+    answer: "Mostly, because mobile apps talk to the same kinds of APIs and backends. OWASP also publishes a separate Mobile Top 10 and the Mobile Application Security Verification Standard (MASVS) for risks specific to the app on the phone."
+---
+
+Every security questionnaire asks "do you address the OWASP Top 10?" and every developer says yes. Fewer of them could name number six.
+
+Here's the short answer. The **OWASP Top 10** is a list of the ten most serious web application security risks, published by the non-profit OWASP Foundation and built from real vulnerability data. The current version is the [2025 list](https://owasp.org/Top10/2025/). Number one is still **Broken Access Control**: people seeing or changing data that isn't theirs. Below is each category explained in plain English, the example you'll recognise, and the question worth asking whoever built your app.
+
+## The OWASP Top 10, explained one by one
+
+### A01: Broken Access Control
+
+**What it means:** the app doesn't properly check whether *this* user is allowed to do *this* thing.
+**The example:** change `/invoice/1043` to `/invoice/1044` and see someone else's invoice. Or an API that returns every user if you leave off the filter.
+**Ask:** "Is every request checked on the server, not just hidden in the interface?"
+It's also the most common serious problem in AI-built apps, which is why we wrote [check Supabase Row Level Security](/blog/supabase-row-level-security-check). Server-side request forgery (making your server fetch internal URLs) now lives here too.
+
+### A02: Security Misconfiguration
+
+**What it means:** the software is fine, the settings aren't.
+**The example:** a database left on test-mode rules, a storage bucket that's public, debug mode on in production, default admin passwords.
+**Ask:** "Who checked the production settings, and against what?"
+
+### A03: Software Supply Chain Failures
+
+**What it means:** the problem comes in through something you depend on: a library, a package, a build tool, a plugin.
+**The example:** an outdated package with a known flaw, or a malicious package installed because its name looked right. New in 2025, and it covers far more than "update your dependencies".
+**Ask:** "How do we find out when a dependency has a vulnerability, and how fast do we patch?"
+
+### A04: Cryptographic Failures
+
+**What it means:** sensitive data isn't properly protected, in transit or at rest.
+**The example:** passwords stored with a fast hash, or none. Personal data sent over plain HTTP. Encryption keys committed to the repo.
+**Ask:** "How are passwords and personal data stored?"
+
+### A05: Injection
+
+**What it means:** user input is treated as code.
+**The example:** the classic SQL injection, where a search box ends up running database commands. Also cross-site scripting, where someone's "name" is a script that runs in other users' browsers. With AI features, [prompt injection](/blog/prompt-injection-explained) is the new cousin.
+**Ask:** "Do we use parameterised queries and output encoding everywhere?"
+
+### A06: Insecure Design
+
+**What it means:** the flaw is in the plan, not the code.
+**The example:** a password reset that only asks for an email address and a birthday. A checkout that trusts the price sent from the browser. No rate limits on a "send code" button.
+**Ask:** "What did we decide could go wrong before building this?"
+
+### A07: Authentication Failures
+
+**What it means:** logging in, staying logged in and logging out don't work safely.
+**The example:** no limit on password guesses, sessions that never expire, no two-step option for admins.
+**Ask:** "What stops someone guessing passwords, and how do admins sign in?"
+
+### A08: Software or Data Integrity Failures
+
+**What it means:** the app trusts code or data without checking it hasn't been tampered with.
+**The example:** auto-updates downloaded without a signature check, or a payment webhook accepted without verifying it came from the provider, which we covered in [Stripe webhook security](/blog/stripe-webhook-security).
+**Ask:** "What do we accept from outside without verifying it?"
+
+### A09: Logging and Alerting Failures
+
+**What it means:** something bad happens and nobody finds out.
+**The example:** thousands of failed logins at 3am, and no alert. A breach discovered months later from a customer email. IBM's [Cost of a Data Breach 2026](https://www.ibm.com/reports/data-breach) report put the average time to identify and contain a breach at 247 days.
+**Ask:** "If someone was attacking us right now, who would know?"
+
+### A10: Mishandling of Exceptional Conditions
+
+**What it means:** the app behaves badly when something unexpected happens.
+**The example:** an error page that prints the database query and a stack trace. A payment that "fails open" and grants access when the provider times out. Also new in 2025.
+**Ask:** "When something errors, does it fail safely?"
+
+## What to actually do with this list
+
+The Top 10 is an awareness document, not a certificate. Useful ways to use it:
+
+- **As a review agenda.** A decent [security review](/blog/what-a-security-audit-should-include) covers every category, with findings tied to them.
+- **As a hiring filter.** Ask a developer to explain A01 with an example from their own work.
+- **As a starting point.** OWASP's [ASVS](https://owasp.org/www-project-application-security-verification-standard/) is the detailed checklist when a customer wants more than "yes".
+
+## The honest tradeoff
+
+If you have an experienced developer who already thinks in these terms, you probably don't need an outside review for an internal tool with ten users. Ask them the ten questions above. Good answers are a good sign.
+
+Where an [app security audit](/app-security-audit) earns its keep is before a launch, a funding round or a big customer's security questionnaire, or when the app was built fast by AI tools or a freelancer who's moved on. We review only systems you own or are authorised to have reviewed, under a written scope, and the report maps findings to these categories with a fix for each. We don't sell certified penetration tests; if you already have a report from one, we fix what it found. And no honest review makes an app unhackable. It makes it a lot harder.
+
+Ten risks, one list, and number one is still "check who's asking".
+
+*Want your app checked against the OWASP Top 10 before a customer asks? [Tell us about it](/app-security-audit) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*

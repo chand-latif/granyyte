@@ -1,0 +1,83 @@
+---
+title: "Payroll diversion fraud: when 'please update my bank details' isn't your employee"
+description: "Payroll diversion fraud explained: how criminals redirect salaries with spoofed emails or hijacked HR logins, the warning signs, and a verification process that stops it."
+date: 2026-12-22
+tags: ["Fraud", "Business Email Compromise", "Payroll", "HR"]
+hub: business-fraud
+targetKeyword: "payroll diversion fraud"
+secondaryKeywords: ["payroll diversion scam", "direct deposit change scam", "employee bank details change scam", "hr payroll phishing", "payroll fraud prevention", "how to verify direct deposit change", "salary redirection fraud", "payroll email scam"]
+relatedService: "/deepfake-fraud-prevention"
+relatedServiceLabel: "Deepfake fraud prevention"
+faqs:
+  - question: "What is payroll diversion fraud?"
+    answer: "A scam where criminals redirect an employee's salary to an account they control. They either email HR or payroll pretending to be the employee and ask to change bank details, or they steal the employee's login to the HR portal and change the details themselves."
+  - question: "How does a payroll diversion scam work?"
+    answer: "The fraudster sends a convincing email from a spoofed or lookalike address, or from the employee's own hacked account, asking for direct deposit details to be updated before the next payday. If HR makes the change without verifying it, the next salary goes to the criminal, often to a prepaid card or a mule account."
+  - question: "How can I verify a direct deposit change request?"
+    answer: "Call the employee on a number already in your HR records, not one in the email, or confirm in person. Require changes to go through your HR system with two-step verification, notify the employee's old contact details whenever bank details change, and hold changes made close to payday for a second check."
+  - question: "What are the warning signs of payroll diversion fraud?"
+    answer: "A bank detail change requested by email shortly before payday, urgency, a slightly different email address, the request coming from a personal email, a new bank the employee hasn't used before, a prepaid card account, and the 'employee' being unavailable to talk on the phone."
+  - question: "What should I do if a salary was paid to a fraudster?"
+    answer: "Contact your bank and the receiving bank immediately to try to recall the payment, secure any compromised email or HR accounts, pay the employee, and report it: to the FBI's IC3 in the US, Report Fraud in the UK, or NCCIA in Pakistan. Then fix the process that allowed the change."
+---
+
+The email from Sarah in accounts is polite, urgent and two days before payday. She's changed banks. Could you update her details? Sarah, as it turns out, hasn't changed banks. Sarah didn't send it.
+
+Here's the short answer. **Payroll diversion fraud** is when criminals redirect an employee's salary to their own account, either by **emailing HR pretending to be the employee**, or by **stealing the employee's HR portal login** and changing the bank details themselves. The FBI's IC3 has warned about it for years. The fix isn't software, it's a rule: **no bank detail change without verification through a channel you already trust**, plus two-step login on the HR system.
+
+## How it works
+
+The FBI's IC3 describes two versions in its [payroll diversion warning](https://www.ic3.gov/PSA/2018/PSA180918) and its wider [business email compromise guidance](https://www.ic3.gov/PSA/2019/PSA190910):
+
+**The impersonation version.** HR or payroll gets an email that appears to come from an employee, asking to change their direct deposit before the next pay run. The address might be a lookalike, a personal Gmail ("my work email isn't working"), or the employee's real account after it was hacked. The new account is often a prepaid card or a money mule.
+
+**The login version.** The employee gets a phishing email that leads to a fake copy of the HR or payroll portal. They type their password. The criminal logs in, changes the bank details, and often changes the notification settings too, so the employee never gets the "your details were updated" email.
+
+Either way, nobody notices until payday, when a real person doesn't get paid and a fake one does.
+
+## Why it's still working
+
+It's business email compromise at small scale, which is exactly why it gets through. The FBI's [2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) recorded about $3.04 billion in BEC losses that year. Payroll diversion is one of the less glamorous versions: one salary at a time, often below anyone's radar, with an email that looks like routine HR admin. And now that AI can write a perfect email in anyone's tone, "the English was off" isn't a warning sign any more.
+
+It's the same trick as [vendor bank details change fraud](/blog/vendor-bank-details-change-fraud), pointed at your own staff instead of your suppliers.
+
+## The warning signs
+
+- A bank change request **by email**, especially close to payday.
+- **Urgency**: "before Friday's run, please".
+- An address that's **almost right**, or a personal email.
+- The person is **"in meetings all day"** or abroad and can't take a call.
+- A new account at a bank they've never used, or a **prepaid card**.
+- Several staff asking for changes in the same week.
+
+## A process that stops it
+
+You don't need new software for most of this. You need everyone in HR and payroll to follow the same rules:
+
+1. **Never change bank details from an email alone.** Not even from the CEO. Especially not from the CEO.
+2. **Call back on a number already in your HR records**, never the one in the email or its signature. Or confirm face to face.
+3. **Changes only through the HR system**, by the employee, with two-step verification on their account.
+4. **Notify the old contact details** whenever bank details change: "Your bank details were updated. Not you? Call HR." Send it to the employee's existing email and phone.
+5. **Hold changes made in the last few days before payday** for a second check.
+6. **Watch for oddities**: logins from new countries, logins out of hours, notification settings being switched off.
+7. **Train the people who process payroll.** Ten minutes, once a quarter, with a real example. Show them this post if you like.
+
+If your business handles larger payments as well, the same callback rule protects you against [deepfake CEO fraud](/blog/deepfake-ceo-fraud), where the "boss" is on a video call.
+
+## If it's already happened
+
+1. **Call your bank** and ask them to recall the payment. Speed matters.
+2. **Secure the accounts**: reset the employee's email and HR passwords, turn on two-step verification, check for forwarding rules.
+3. **Pay your employee.** It's not their fault, and they still have rent.
+4. **Report it**: [IC3](https://www.ic3.gov/) in the US, [Report Fraud](https://www.reportfraud.police.uk/) in the UK, NCCIA in Pakistan.
+5. **Find out how it got through** and fix that step.
+
+## The honest tradeoff
+
+For most small companies, this is a policy problem, not a technology one. A written callback rule and two-step login on your HR system will stop the large majority of attempts, and they cost nothing. You don't need to hire anyone for that.
+
+Where we come in is the system side, on software you own: adding verification and change notifications to an in-house HR or finance tool, building an approval step for bank changes, or reviewing who can change what. That's part of our [deepfake fraud prevention](/deepfake-fraud-prevention) work, which covers payment fraud processes as well as deepfakes. It reduces the risk; no process can promise to stop every scam.
+
+Sarah got paid in the end. The process got changed the same week.
+
+*Want bank detail changes checked properly in your own systems? [Tell us how payments work today](/deepfake-fraud-prevention) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

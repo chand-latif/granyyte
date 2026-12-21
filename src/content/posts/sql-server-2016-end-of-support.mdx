@@ -1,0 +1,76 @@
+---
+title: "SQL Server 2016 end of support: your options now it's passed"
+description: "SQL Server 2016 end of support was 14 July 2026. What stopped, what Extended Security Updates cover, and how to plan the move to a supported version or Azure SQL."
+date: 2026-12-22
+tags: ["Security", "Upgrades", "SQL Server", "Databases"]
+hub: upgrades-maintenance
+targetKeyword: "sql server 2016 end of support"
+secondaryKeywords: ["sql server 2016 end of life", "sql server 2016 extended security updates", "upgrade sql server 2016 to 2022", "sql server 2016 esu", "migrate sql server 2016 to azure", "is sql server 2016 still supported", "sql server 2016 eol date", "sql server upgrade path"]
+relatedService: "/legacy-software-modernization"
+relatedServiceLabel: "Legacy software modernization"
+faqs:
+  - question: "When did SQL Server 2016 support end?"
+    answer: "Microsoft ended extended support for SQL Server 2016 on 14 July 2026. Since then it gets no regular security updates unless you pay for Extended Security Updates."
+  - question: "Will SQL Server 2016 stop working?"
+    answer: "No. Your databases keep running exactly as before. What stopped is security patching and Microsoft support, so any vulnerability found from now on stays open unless you're on Extended Security Updates or move to a newer version."
+  - question: "What do SQL Server 2016 Extended Security Updates cover?"
+    answer: "Critical security updates only, for Standard and Enterprise editions, for up to three more years: the coverage years end on 13 July 2027, 18 July 2028 and 17 July 2029. They don't include new features, general bug fixes or technical support, and you're billed back to July 2026 if you join late."
+  - question: "What should I upgrade SQL Server 2016 to?"
+    answer: "Usually a current supported version such as SQL Server 2022, or a managed service like Azure SQL Managed Instance if you'd rather not run database servers at all. The right choice depends on what your applications need and how much server management you want to keep."
+  - question: "How hard is it to upgrade from SQL Server 2016?"
+    answer: "The database engine upgrade itself is well-trodden. The work is in testing: compatibility level changes, query plans that behave differently, old drivers and connection strings in your applications, and features or jobs that were deprecated. Restore a copy on the new version and test before you touch production."
+---
+
+SQL Server 2016 retired on 14 July 2026. It's still running your invoicing system, because nobody told the invoicing system.
+
+Here's the short answer. Microsoft ended extended support for SQL Server 2016 that day, so it [no longer gets regular security updates](https://www.microsoft.com/en-us/sql-server/blog/2026/07/14/sql-server-2016-end-of-support-is-here-plan-your-next-steps/). Your databases keep working. You now have three choices: **pay for Extended Security Updates** to buy time, **upgrade in place** to a supported version like SQL Server 2022, or **move to a managed service** such as Azure SQL. For most small and mid-sized systems, the upgrade is less dramatic than its reputation. The testing is the real work.
+
+## What actually stopped
+
+- **Security patches.** A vulnerability published next month won't be fixed for SQL Server 2016, unless you're paying for ESUs.
+- **Support.** No Microsoft support cases.
+- **Nothing else, today.** Queries run, backups run, reports run. That's exactly why it stays on the to-do list until an auditor, an insurer or a customer's security questionnaire asks "is all your software supported?"
+
+If the server sits on Windows Server 2016 as well, you've got two of these at once. We covered the other one in [Windows Server 2016 end of support](/blog/windows-server-2016-end-of-support).
+
+## Option 1: Extended Security Updates
+
+Microsoft's [ESU programme](https://learn.microsoft.com/en-us/lifecycle/faq/sql-server-extended-security-updates) is a paid bridge, not a new support period:
+
+- **Covers:** critical security updates only, for Standard and Enterprise editions.
+- **Runs:** up to three more years, with coverage years ending 13 July 2027, 18 July 2028 and 17 July 2029.
+- **Doesn't cover:** new features, ordinary bug fixes or technical support.
+- **Late joiners pay back.** Sign up in January 2027 and you're billed for July to December 2026 too.
+
+ESUs make sense when an upgrade truly can't happen yet: a vendor application certified only on 2016, a code freeze, or a migration already scheduled. Microsoft's own FAQ calls it a "last resort". They're the wrong choice if the only reason is that nobody has looked at the upgrade.
+
+## Option 2: Upgrade in place
+
+Moving to a current version such as SQL Server 2022 keeps everything on your own servers. The steps we'd follow on a client system:
+
+1. **Inventory.** Every database, every SQL Agent job, every linked server, every SSIS package and every application that connects. The forgotten nightly export always turns up here.
+2. **Check what your applications support.** Third-party software often lists the SQL Server versions it's certified on. Your own code may use old drivers or connection strings.
+3. **Restore a copy onto the new version** and run your applications against it. Not against production. A copy.
+4. **Mind the compatibility level.** A restored database keeps its old compatibility level until you change it. Raising it can change query plans, so test your heaviest reports before and after.
+5. **Watch performance.** Query Store, available since 2016, helps compare plans and catch anything that regresses.
+6. **Plan the cut-over** for a quiet window, with a tested rollback: the old server stays untouched until the new one has run a full business cycle.
+
+For a handful of databases behind one or two applications, that's days of work and a careful weekend, not months.
+
+## Option 3: Move to a managed service
+
+If running database servers isn't something you want to keep doing, Azure SQL Managed Instance (or a managed SQL Server on another cloud) takes patching and backups off your plate. It's a bigger change: networking, logins, jobs and cost model all move. It's worth it when the server is old, the hardware is due and nobody internal wants to own it. It's overkill for one small database that a supported version on existing hardware would handle fine.
+
+## The real risk is usually the application
+
+The database upgrade is rarely what goes wrong. What goes wrong is the 2013 desktop app with a hard-coded connection string, the report built on a deprecated feature, or the vendor who went out of business. If an application can't move with the database, that's not a SQL Server project any more, it's a modernization project. Our posts on [replacing old business software](/blog/custom-software-vs-off-the-shelf) and [PHP 8.2 end of life](/blog/php-8-2-end-of-life) cover the same pattern on other stacks.
+
+## The honest tradeoff
+
+If you have a DBA or a sysadmin who's done SQL Server upgrades before, this is their job and they'll do it well. Microsoft's documentation is good. You don't need an agency for a version upgrade.
+
+Where we help is when the database is the easy part and the applications around it aren't: old code nobody understands, vendor software with no upgrade path, reports that only one person knows how to run. That's [legacy software modernization](/legacy-software-modernization), and it's work we've done on client systems, where the hard part was finding out what the old setup actually did before replacing it. If you're planning several upgrades at once, [the 2027 maintenance deadlines](/blog/app-maintenance-2027-deadlines) will tell you what's next.
+
+SQL Server 2016 still answers every query. It just doesn't answer to anyone any more.
+
+*Running SQL Server 2016 behind applications nobody wants to touch? [Tell us about the setup](/legacy-software-modernization) and you'll get a written review first, then a fixed-price proposal within 1 to 2 days.*

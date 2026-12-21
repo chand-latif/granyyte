@@ -1,0 +1,77 @@
+---
+title: "Supabase service role key leaked: what to do in the next hour"
+description: "Supabase service role key leaked in your frontend, repo or logs? Why it bypasses every RLS policy, how to rotate it with new secret keys, and what to check afterwards."
+date: 2026-12-22
+tags: ["Security", "Supabase", "Vibe Coding", "API Keys"]
+hub: vibe-coding-security
+targetKeyword: "supabase service role key leaked"
+secondaryKeywords: ["supabase service role key exposed", "rotate supabase service role key", "supabase secret key leaked", "supabase service_role key in frontend", "supabase sb_secret key", "supabase anon key vs service role key", "supabase legacy api keys", "supabase publishable key"]
+relatedService: "/fix-vibe-coded-app"
+relatedServiceLabel: "Fix your vibe-coded app"
+faqs:
+  - question: "What happens if my Supabase service role key is leaked?"
+    answer: "Anyone with it can read, change and delete everything in your database, because the service role key bypasses Row Level Security entirely. Treat it like a leaked admin password: replace it immediately, then check what was accessed."
+  - question: "Is it safe to put the Supabase service role key in my frontend?"
+    answer: "No, never. Anything shipped to a browser or a mobile app can be extracted. The frontend should only use the anon key or the newer publishable key, with Row Level Security doing the protecting. The service role or secret key belongs only on a server."
+  - question: "How do I rotate a leaked Supabase service role key?"
+    answer: "Create a new secret key under Settings, API Keys in the Supabase dashboard, move your servers and functions to it, then delete the compromised key. If the leaked key was a legacy service_role key, Supabase's guidance is to move to the new keys, deactivate the legacy anon and service_role keys and revoke the legacy JWT secret."
+  - question: "What's the difference between the Supabase anon key and service role key?"
+    answer: "The anon key, now called the publishable key, is meant to be public and only gets what your Row Level Security policies allow. The service role key, now the secret key, skips those policies and has full access. One is a visitor pass, the other is the master key."
+  - question: "How do I know if someone used my leaked Supabase key?"
+    answer: "Check your project's API and database logs for unusual requests, unfamiliar IP addresses, bulk reads or deletes around and after the time of the leak. Also check for new users, changed rows and new storage files. If personal data may have been accessed, you may have notification duties."
+---
+
+There are two Supabase keys. One is designed to be public. The other opens every table you own. Guess which one the AI pasted into `NEXT_PUBLIC_`.
+
+Here's the short answer. If your **Supabase service role key** has leaked, in frontend code, a public repo, a screenshot or a log, assume someone has full access to your database, because that key **bypasses Row Level Security completely**. Create a new **secret key** in the dashboard, move your servers to it, delete the old one, and if it was a legacy `service_role` key, follow Supabase's steps to **deactivate the legacy keys and revoke the legacy JWT secret**. Then check the logs. In that order.
+
+## Why this key is different
+
+Supabase gives you two kinds of key ([docs](https://supabase.com/docs/guides/api/api-keys)):
+
+- **The anon key, now the publishable key.** Meant for browsers and apps. It only gets what your RLS policies allow. Public by design.
+- **The service role key, now the secret key.** Meant for servers. It ignores RLS. Every row, every table, read and write.
+
+So a leaked anon key is normal. A leaked service role key means every policy you wrote has stopped mattering. We covered the first half of this in [check Supabase Row Level Security](/blog/supabase-row-level-security-check). This post is the half where RLS can't help you.
+
+## Where it usually leaks
+
+From what we see fixing AI-built apps for clients:
+
+- **A frontend env var.** `NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY` or `VITE_SUPABASE_SERVICE_KEY`. Those prefixes literally mean "ship this to the browser". The AI used it because a query failed with RLS on, and the service key made the error go away.
+- **A mobile app bundle.** Anything inside an app can be pulled out of it.
+- **A public GitHub repo**, sometimes in a commit that was "deleted" later. Git remembers.
+- **Logs and screenshots.** A debug print, an error tracker, a Loom video of the settings page.
+
+GitGuardian's [2026 State of Secrets Sprawl](https://www.gitguardian.com/state-of-secrets-sprawl-report-2026) report counted 28.65 million new secrets leaked on public GitHub in 2025. Bots scan for these continuously. "Nobody will find it" isn't a plan. Our general guide to [API keys exposed in frontend code](/blog/api-key-exposed-in-frontend) covers the other keys in the same bundle.
+
+## The next hour
+
+1. **Create a new secret key.** In the dashboard: Settings, API Keys. Supabase's own guide is [Rotate a leaked or compromised API key](https://supabase.com/docs/guides/security/rotate-leaked-api-keys).
+2. **Move every server-side caller to it.** Edge Functions, your backend, cron jobs, webhooks. If a Database Webhook or `pg_net` call sent the old key, update that too.
+3. **Delete the compromised key** once nothing uses it.
+4. **If it was a legacy `service_role` key:** Supabase's guidance is to switch to the new publishable and secret keys, deactivate the legacy `anon` and `service_role` keys, and revoke the legacy JWT secret. Legacy keys are JWTs signed by that secret, so anything still trusting it could still accept the leaked key. Plan this one: your frontend has to move to the publishable key at the same moment, or the app stops working.
+5. **Remove the key from the code properly.** Delete it from the frontend, rebuild, redeploy. If it was committed, removing it from history is tidy, but rotation is what actually fixes it.
+
+Supabase has also announced that the legacy keys are being deprecated, so if you're still on them, this is a good moment to move anyway. Check their [migration guide](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys) for the current date.
+
+## Then find out what happened
+
+- **Logs.** Look for unusual API traffic, bulk selects, deletes or updates, and unfamiliar IP addresses around and after the leak.
+- **Data.** New admin users, changed roles, edited prices or balances, unexpected files in storage.
+- **Auth.** Anyone with the service key can create users and change passwords. Check for accounts you don't recognise.
+- **Duties.** If personal data was readable, you may need to notify a regulator or users. Under GDPR that can be within 72 hours of becoming aware. Our post on [the first 24 hours after a hack](/blog/app-hacked-first-24-hours) covers this, and a lawyer should confirm it for your case.
+
+## Fix the reason it was there
+
+The key ended up in the frontend because something needed more access than RLS gave it. Don't just rotate and move on, or the next prompt will put the new key in the same place. Move that operation to a server-side function, an Edge Function or an API route, which checks who the user is and then uses the secret key. Then write the RLS policy the AI skipped.
+
+## The honest tradeoff
+
+If you're comfortable in the Supabase dashboard, steps 1 to 3 are a twenty-minute job, and you should do them now rather than book anyone. The docs are clear.
+
+Where it gets harder is the legacy JWT migration on a live app, finding every place the old key was used, and rewriting the features that only worked because RLS was bypassed. That's what our [fix your vibe-coded app](/fix-vibe-coded-app) work covers: we review the app you own under a written scope, move the privileged calls server-side, write the policies and test them. We've done this kind of fix on client apps. It reduces risk. It doesn't make anything unbreakable, and nobody honest will tell you otherwise. The [vibe-coded app security checklist](/blog/vibe-coded-app-security-checklist) is the wider list.
+
+The service role key is called that because it serves whoever holds it. Make sure that's only you.
+
+*Found a service role key where it shouldn't be? [Tell us about the app](/fix-vibe-coded-app) and you'll get a written review first, then a fixed-price proposal for the fixes within 1 to 2 days.*
